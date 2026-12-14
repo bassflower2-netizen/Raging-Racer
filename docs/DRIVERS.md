@@ -7,8 +7,8 @@ Quelle: Nutzertext (12 Fahrer, Lebensläufe, Stärken/Schwächen, sechs Prozentw
 | D01 | Finan „Sandfuchs“ Vance | V01 | P01 | +15 % | +10 % | +20 % | +15 % | +10 % | -5 % |
 | D02 | Conky „Frostbiss“ Kael | V02 | P02 | +5 % | +5 % | +25 % | +10 % | +15 % | +10 % |
 | D03 | Frank „Sumpf-Bulle“ Hagen | V03 | P03 | -5 % | -10 % | +20 % | +10 % | +15 % | +25 % |
-| D04 | Kaelen „Schlacke“ Roth | V04 | P04 | 0 % | +5 % | +10 % | +20 % | +20 % | +20 % |
-| D05 | Tarik „Flutwelle“ Voss | V05 | P05 | +20 % | +15 % | +20 % | +10 % | +10 % | 0 % |
+| D04 | GameBlamer „Schlacke“ Roth | V04 | P04 | 0 % | +5 % | +10 % | +20 % | +20 % | +20 % |
+| D05 | Dennis „Flutwelle“ Voss | V05 | P05 | +20 % | +15 % | +20 % | +10 % | +10 % | 0 % |
 | D06 | Soren „Windläufer“ Vance | V06 | P06 | +15 % | +25 % | +15 % | +15 % | +10 % | +5 % |
 | D07 | Viktor „Ätzgas“ Kranz | V07 | P07 | +5 % | 0 % | +10 % | +20 % | +25 % | +10 % |
 | D08 | Bram „Amboss“ Lind | V08 | P08 | -10 % | -10 % | +15 % | +15 % | +20 % | +30 % |
@@ -48,7 +48,7 @@ Quelle: Nutzertext (12 Fahrer, Lebensläufe, Stärken/Schwächen, sechs Prozentw
 - Defensive-Hinweis: keine zusätzliche Einschränkung angegeben.
 - Visuelle Referenz: Sehr kurzes Haar, finsterer Blick, olivgrüne schwere Schutzrüstung mit Funkgerät.
 
-### D04 — Kaelen „Schlacke“ Roth
+### D04 — GameBlamer „Schlacke“ Roth
 - Signatur: V04; Heimat: P04.
 - Lebenslauf: Einst Hochofen-Spezialist und Testpilot auf dem vulkanisch aktiven Planeten Vulcanis, wo er extreme Hitze und Aschestürme überlebte. Seine kalte, unerschütterliche Ruhe im Cockpit macht ihn selbst unter schwerstem Beschuss eiskalt berechnend.
 - Stärken: Extrem hitzeresistent, durchbricht dichte Hindernisse und liefert verheerende Flächenschäden mit Raketen und Annäherungsminen.
@@ -58,7 +58,7 @@ Quelle: Nutzertext (12 Fahrer, Lebensläufe, Stärken/Schwächen, sechs Prozentw
 - Defensive-Hinweis: keine zusätzliche Einschränkung angegeben.
 - Visuelle Referenz: Sehr kurzes Haar, ernster Ausdruck, dunkle Rüstung mit orange glühenden Elementen, sichtbare Arm-Tätowierungen.
 
-### D05 — Tarik „Flutwelle“ Voss
+### D05 — Dennis „Flutwelle“ Voss
 - Signatur: V05; Heimat: P05.
 - Lebenslauf: Ehemaliger Sturmboot-Pilot und Unterwasser-Kurier zwischen den Archipelen von Pelagia. Er beherrscht Aquaplaning, Monsunböen und nasse Fahrbahnen wie kaum ein anderer und schlägt aus dem Hinterhalt zu.
 - Stärken: Rasante Beschleunigung, messerscharfe Linie bei Nässe und hohe Treffsicherheit mit Impuls-Lasern bei hohem Tempo.

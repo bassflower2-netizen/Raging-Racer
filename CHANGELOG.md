@@ -111,3 +111,6 @@
 - 0.0.17: CI 49419929387 vollständig erfolgreich (elf Testgruppen, Windows-Export/Upload).
 - Zwölf unabhängige Fahrerprofile, Lebensläufe, Stärken/Schwächen, 72 exakte Prozentwerte und visuelle Referenzzuordnungen als verbindlicher Kanon aufgenommen. P01-Arbeitsname beibehalten, D09 Text/Bild-Abweichung notiert. Daten und Dokumentation, keine öffentlichen Bilddateien.
 - Skill v0.1.18; drei Auswahldimensionen, 1.728 theoretische Kombinationen. Vorgeschlagene multiplikative Komposition, keine aktive Fahrerphysik, keine neue Spielversion. Laufzeitintegration folgt separat.
+
+### Fahrer-Namenskorrektur — 2026-12-15
+- Auf Nutzeranweisung D04: GameBlamer „Schlacke“ Roth; D05: Dennis „Flutwelle“ Voss. Nur Vornamen/Anzeigenamenbestandteil geändert; Beiname, Nachname, IDs, Referenzen, Biografien und sämtliche Bonuswerte unverändert. Kein Gameplay- oder Versionswechsel.
