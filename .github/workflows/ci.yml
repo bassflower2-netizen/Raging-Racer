@@ -1,0 +1,36 @@
+name: Godot smoke and regression tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GODOT_VERSION: 4.5.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download official Godot release
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          curl --fail --location --retry 3 "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/${file}.zip" -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          chmod +x "$RUNNER_TEMP/$file"
+          echo "GODOT=$RUNNER_TEMP/$file" >> "$GITHUB_ENV"
+      - name: Import, regression tests and scene smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_checked() {
+            "$GODOT" --headless --path . "$@" 2>&1 | tee "$RUNNER_TEMP/godot.log"
+            if grep -Eq 'SCRIPT ERROR:|(^|[[:space:]])ERROR:|Parse Error:|FAIL:' "$RUNNER_TEMP/godot.log"; then return 1; fi
+          }
+          run_checked --editor --import
+          run_checked --script res://tests/test_race_progress.gd
+          grep -F 'PASS: race progress tests' "$RUNNER_TEMP/godot.log"
+          run_checked --quit-after 120

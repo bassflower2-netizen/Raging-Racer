@@ -1,0 +1,9 @@
+# GameBlamer Entwicklungsregeln 0.1
+- Vor jeder Änderung README, docs/ROADMAP.md, CHANGELOG.md, SKILL.md und rules/intellectual_property.md lesen.
+- Originalbeobachtung, Hypothesen und Designentscheidungen getrennt dokumentieren. Keine nicht beobachteten Originalmechaniken als Fakten ausgeben.
+- Spielgefühl und isometrische Lesbarkeit haben Vorrang vor Effekten; zuerst einen Vertical Slice bauen.
+- Jede Aufgabe mit messbaren Akzeptanzkriterien bearbeiten. Keine großen ungetesteten Sammeländerungen.
+- Nach Änderungen Import-/Starttest sowie relevante Regressionstests ausführen; visuelle Tests und Fahrgefühl separat prüfen. Nicht ausgeführte Tests ausdrücklich kennzeichnen.
+- Git: kleine nachvollziehbare Commits; keine ROMs, Geheimnisse oder geschützte Originalassets einchecken. Keine fremden Projekte überschreiben.
+- Öffentliche Entwicklungscommits sind erlaubt. Keine kommerziellen Releases ohne Nutzerfreigabe und Rechteprüfung.
+- Vor jedem Commit öffentliche Weitergaberechte prüfen; keine Projektlizenz ohne ausdrückliche Entscheidung.
