@@ -52,6 +52,8 @@ jobs:
           grep -F 'PASS: arc pulse tests' "$RUNNER_TEMP/godot.log"
           run_checked --script res://tests/test_vehicle_lifecycle.gd
           grep -F 'PASS: vehicle lifecycle tests' "$RUNNER_TEMP/godot.log"
+          run_checked --script res://tests/test_content_catalog.gd
+          grep -F 'PASS: content catalog tests' "$RUNNER_TEMP/godot.log"
           run_checked --quit-after 120
       - name: Install matching Windows export template
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

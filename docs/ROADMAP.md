@@ -25,10 +25,11 @@
 - [x] Eigenständigen Arc-Pulse-Prototyp und Testkriterien spezifiziert (docs/COMBAT_DESIGN.md; noch kein Gameplay-Code).
 - [x] Arc-Pulse-Projektil, Feuersteuerung, Schildtreffer und HUD implementiert (0.0.13; Regression und Export bestanden).
 - [ ] Praktischer Test von F/X und sichtbaren Treffern.
-- [x] Vorläufiger Fahrzeug-Lifecycle mit stationärem Systemausfall und automatischem Neustart (0.0.14; CI ausstehend).
+- [x] Vorläufiger Fahrzeug-Lifecycle mit stationärem Systemausfall und automatischem Neustart (0.0.14; CI bestanden).
 - [ ] Zerstörungseffekte, KI-Kampf und Rage separat entwickeln; KI und Kampfschnittstellen für individuelle Fahrzeugausrüstung auslegen.
 - [x] Nutzerkanon: zwölf Fahrzeugidentitäten und zwölf Heimatwelten verbindlich dokumentiert.
-- [ ] Datengesteuerte Fahrzeug-/Weltprofile und erste unterschiedliche Antriebs-/Ausstattungsprofile; neutrale Greybox-Regression erhalten.
+- [x] Datengesteuerter Katalog mit zwölf Fahrzeugen und zwölf Welten, qualitative 144-Paar-Matrix (0.0.15; CI ausstehend).
+- [ ] Fahrzeugauswahl und erste getestete unterschiedliche Fahrprofile für Radfahrzeuge auf Sand/Schotter; anschließend Spezialantriebe und individuelle Ausstattung; neutrale Greybox-Regression erhalten.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.
 ## M3 — Moderner Grafikstil

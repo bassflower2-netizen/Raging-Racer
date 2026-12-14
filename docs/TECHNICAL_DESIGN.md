@@ -22,3 +22,5 @@ scripts/arc_pulse.gd: getrennte Kampfzustände, typisierte Feueranweisung, Physi
 
 ## Zielarchitektur gemäß Nutzerkanon
 Fahrzeugdefinitionen und Planeten-/Oberflächenprofile getrennt mit stabilen IDs V01–V12/P01–P12; gemeinsame Fahr- und Waffen-Schnittstellen, pro Fahrzeug austauschbare Antriebs-, Schutz- und Ausstattungsprofile. Später Gravitation, Wind, Wasser, Temperatur, Korrosion, Sicht und Höhenbewegung implementieren. Bestehende planare Regressionen als neutrale Testfixture erhalten. Keine bereits implementierten Profile behaupten. Maßgeblich: docs/VEHICLES_AND_WORLDS.md.
+
+0.0.15: scripts/content_catalog.gd enthält kompilierbare GDScript-Datenprofile, Lookup mit tiefen Kopien und qualitative Paarbewertung. tests/test_content_catalog.gd prüft 12+12 IDs, Ausstattung, Referenzen, Mutation und 144 Paarungen. Keine Anwendung auf Fahrphysik oder KI; aktuelle Greybox unverändert.

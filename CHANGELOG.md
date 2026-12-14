@@ -91,3 +91,8 @@
 ### Verbindlicher Fahrzeug-/Weltenkanon (2026-12-15)
 - Zwölf Nutzerfahrzeuge, zwölf Heimatwelten, individuelle Antriebe, Optik, offensive und defensive Ausstattung in docs/VEHICLES_AND_WORLDS.md festgeschrieben; P01 neutraler öffentlicher Arbeitscode wegen Namensrisiko. Bildreferenz verbleibt im Chat.
 - AGENTS, Skill v0.1.14, Game Design, Technik, Combat-Spezifikation und Roadmap auf Nutzerkanon ausgerichtet. Konkrete 12×12-Balance, Sondertraversierung und Asset-Freigaben offen. Nur Dokumentation; keine Gameplay-/Versionsänderung, kein neuer Testlauf erforderlich.
+
+## 0.0.15 — 2026-12-15
+- CI 49417155987 erfolgreich: acht Testgruppen einschließlich Lifecycle, Windows-Export und Upload bestanden.
+- Nutzerkanon als GDScript-Datenkatalog mit zwölf Fahrzeugen, zwölf Welten, Antrieb, Optik, separaten Ausstattungs-IDs und vollständigen Beschreibungen übertragen. Baryon-Gravitation 3× als Kanonwert, übrige konkrete Gravitation nicht festgelegt.
+- 144 Paarungen qualitativ erfasst: 19 vorgeschlagene Vorteile, 29 vorgeschlagene Nachteile, 96 unbewertet. Keine Physikmodifier oder Befahrbarkeitszusage. Katalogregression hinzugefügt, Skill v0.1.15; CI ausstehend. Gameplay außer Versionsanzeige unverändert.

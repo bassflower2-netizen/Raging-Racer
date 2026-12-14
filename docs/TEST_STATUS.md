@@ -1,4 +1,4 @@
-# Prüfstand 0.0.14
+# Prüfstand 0.0.15
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -23,4 +23,6 @@
 - 0.0.12: nach 60 s 693.577 / 773.123 / 842.207 m Fahrstrecke, je drei gültige Runden, keine Recoveries. Ein Szenario ohne Spielerfahrbefehle; kein allgemeiner KI-Nachweis.
 - 0.0.13: Arc Pulse, Input-Erweiterung und Szenenregression: CI 49416748850 Regression und Windows-Export bestanden; Artefakt-Upload bei erster Prüfung laufend. Bestehende Fahrbelegung bleibt erhalten; F/X sowie Effekte noch nicht praktisch abgenommen. Null Schild hatte in 0.0.13 noch keine Fahrwirkung.
 
-- 0.0.14: Lifecycle-Code und neue Regression statisch geprüft; CI ausstehend. Kein Nachweis praktischer Kampfqualität oder KI-Kampf. Keine Änderung der Eingabebelegung.
+- 0.0.14: CI 49417155987 erfolgreich; acht Testgruppen, Windows-Export und Upload bestanden. Kein Nachweis praktischer Kampfqualität oder KI-Kampf. Keine Änderung der Eingabebelegung.
+
+- 0.0.15: Katalog aus Nutzerkanon statisch abgeglichen, 12+12 IDs und 144 Paarungen bei Erstellung geprüft; GDScript-Katalogregression noch ausstehend. Qualitative Eignung ist Hypothese, keine gemessene Leistung; keine neuen spielbaren Fahrzeuge oder Welten.

@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.14
+# GameBlamer Game Developer Skill v0.1.15
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -84,3 +84,8 @@
 - Fahrzeug- und Umweltprofile datengesteuert und getrennt entwickeln; jede Kombination mit Vor-/Nachteilen betrachten. Balancing und Sondertraversierung als Vorschläge markieren und testen, nicht als Nutzerfestlegung ausgeben.
 - Gemeinsame Arc-Pulse- und Fahrphysiktests erhalten, aber nicht mit finaler Ausstattung gleichsetzen. Neue Kampf-KI muss auf fahrzeugspezifische Fähigkeiten ausgerichtet sein. Physik muss künftig Rad-, Ketten-, Kufen-, amphibische und Antigrav-Antriebe unterstützen.
 - Nutzertext ist maßgeblich bei Bildabweichungen; Originalkonzept nicht durch generierte Alternativen ersetzen. Arbeitsnamen und Asset-Rechte vor externer Vermarktung prüfen. Kein Upload ungeklärter Bildreferenzen ins öffentliche Repo.
+
+## Datengesteuerte Inhalte
+- Nutzerkanon mechanisch in stabile Fahrzeug-/Welt-IDs übertragen; vollständige Originalbeschreibungen im Datenprofil erhalten. Fähigkeiten getrennt nach Antrieb, Offensive, Defensive und Heckausrüstung modellieren. Kein Ersatz durch einheitliche Ausrüstung.
+- Qualitative Eignung von gemessenen Physikparametern trennen. Nicht bewertete Kombinationen als unassessed kennzeichnen; keine automatische Neutralität, Fahrbarkeit oder finale Balance ableiten.
+- Katalog auf Eindeutigkeit, Referenzen, vollständige Ausstattung, Heimatwelt-Eignung, nicht widersprüchliche Tags und sämtliche 144 Paarungen prüfen. Kopien gegen Mutation schützen. Neutrale Gameplay-Regression unverändert erhalten.

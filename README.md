@@ -1,7 +1,7 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.14 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.15 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
@@ -11,7 +11,7 @@ Eigenständige Arcade-Fahrdynamik mit seitlicher Trägheit, Geschwindigkeitslenk
 Nach erfolgreichem Main-Workflow unter Actions das Artefakt Raging-Racer-Windows-x64 herunterladen und vollständig entpacken; EXE und PCK zusammenlassen. Siehe docs/WINDOWS_BUILD.md. Kein kommerzielles Release.
 
 ## Tests
-GitHub Actions: Import, Rundenlogik-Regressionstest und Headless-Szenenstart. Headless-Tests einschließlich Controller-Hotfix-Regression und Windows-x64-Export für 0.0.8 bestanden (Runs 49413501926 und 49413977094). KI-Regression 0.0.9 scheiterte an physischer Szenenbewegung (Run 49414671431); 0.0.10 erweitert Ausweichabstand, Verkehrsbewertung, Startabstände und Tests. 0.0.10 scheiterte am Typinferenzfehler im KI-Test (Run 49415582110); 0.0.11 korrigiert die Testtypisierung, ergänzt Typprüfungen und KI-Diagnose. 0.0.11 bestand sämtliche Tests und Windows-Export (Run 49415817621); alle Rivalen erreichten in 15 s gültige Tore. 0.0.12 bestand Fahrzeugimpulse, 60-s-KI-Test und Windows-Export (Run 49416204456); alle drei Rivalen erreichten drei Runden ohne Recovery. 0.0.13: Arc-Pulse-Regression und Windows-Export erfolgreich (Run 49416748850, Artefakt-Upload bei Prüfung noch laufend). 0.0.14 ergänzt Fahrzeug-Lifecycle-Regression; neuer Lauf ausstehend. Die Platzierung zwischen Toren ist eine Näherung; bei Spielerfinish wird der Lauf eingefroren. Details in docs/TEST_STATUS.md.
+GitHub Actions: Import, Rundenlogik-Regressionstest und Headless-Szenenstart. Headless-Tests einschließlich Controller-Hotfix-Regression und Windows-x64-Export für 0.0.8 bestanden (Runs 49413501926 und 49413977094). KI-Regression 0.0.9 scheiterte an physischer Szenenbewegung (Run 49414671431); 0.0.10 erweitert Ausweichabstand, Verkehrsbewertung, Startabstände und Tests. 0.0.10 scheiterte am Typinferenzfehler im KI-Test (Run 49415582110); 0.0.11 korrigiert die Testtypisierung, ergänzt Typprüfungen und KI-Diagnose. 0.0.11 bestand sämtliche Tests und Windows-Export (Run 49415817621); alle Rivalen erreichten in 15 s gültige Tore. 0.0.12 bestand Fahrzeugimpulse, 60-s-KI-Test und Windows-Export (Run 49416204456); alle drei Rivalen erreichten drei Runden ohne Recovery. 0.0.13: Arc-Pulse-Regression und Windows-Export erfolgreich (Run 49416748850, Artefakt-Upload bei Prüfung noch laufend). 0.0.14: acht Testgruppen, Windows-Export und Artefakt-Upload bestanden (Run 49417155987). 0.0.15 ergänzt Datenkatalog-Regression; neuer Lauf ausstehend. Die Platzierung zwischen Toren ist eine Näherung; bei Spielerfinish wird der Lauf eingefroren. Details in docs/TEST_STATUS.md.
 
 ## Entwicklung und Rechte
 Siehe AGENTS.md, SKILL.md, docs/ROADMAP.md und rules/intellectual_property.md.
@@ -19,3 +19,5 @@ Keine Original-ROMs, extrahierten Daten, fremden Spielassets oder Zugangsdaten v
 
 ## Verbindlicher Zielumfang
 12 vom Nutzer definierte Fahrzeuge und 12 Heimatwelten mit unterschiedlichen Antrieben, offensiven/defensiven Ausstattungen und umweltabhängigen Vor-/Nachteilen. Siehe docs/VEHICLES_AND_WORLDS.md. Der derzeitige Vierfahrer-Greybox ist eine technische Testbasis, kein finaler Fahrzeugkatalog.
+
+0.0.15: zwölf Fahrzeug- und zwölf Weltdefinitionen als GDScript-Datenkatalog mit getrennten Offensiv-/Defensiv-/Hecksystem-IDs und vorläufiger qualitativer 144-Paar-Matrix. Noch keine Fahrzeugauswahl, unterschiedliche Fahrphysik oder neue Strecken. Siehe docs/COMPATIBILITY_MATRIX.md.
