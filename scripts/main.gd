@@ -3,6 +3,7 @@ extends Node3D
 const RaceDirector = preload("res://scripts/race_director.gd")
 const ArcadeDrive = preload("res://scripts/arcade_drive.gd")
 const RaceInput = preload("res://scripts/race_input.gd")
+const RivalBrain = preload("res://scripts/rival_brain.gd")
 const N: int = 80
 const RX: float = 35.0
 const RZ: float = 23.0
@@ -13,7 +14,9 @@ const WALL_LAYER: int = 1
 var track: Array[Vector3] = []
 var player: CharacterBody3D
 var rivals: Array[CharacterBody3D] = []
-var rival_distance: Array[float] = [-3.0, -6.0, -9.0]
+const GRID_OFFSETS: Array[float] = [-3.0, -6.0, -9.0]
+var rival_drives: Array[ArcadeDrive] = []
+var rival_brains: Array[RivalBrain] = []
 var camera: Camera3D
 var hud: Label
 var drive := ArcadeDrive.new()
@@ -61,6 +64,8 @@ func _ready() -> void:
 	player = car(Color("32bfff"))
 	for color in [Color("d64b38"), Color("a9dc55"), Color("eb9c30")]:
 		rivals.append(car(color))
+		rival_drives.append(ArcadeDrive.new())
+		rival_brains.append(RivalBrain.new())
 	reset_player()
 	camera = Camera3D.new()
 	add_child(camera)
@@ -133,13 +138,12 @@ func reset_player() -> void:
 	drive.reset(atan2(tangent.x, tangent.z))
 	player.rotation.y = drive.heading
 	director.reset()
-	rival_distance = [-3.0, -6.0, -9.0]
 	impact_count = 0
 	for i in range(rivals.size()):
-		place_rival(i, true)
+		place_rival_on_grid(i)
 
-func place_rival(i: int, teleport: bool, delta: float = 0.0) -> void:
-	var t := fposmod(rival_distance[i], float(N))
+func place_rival_on_grid(i: int) -> void:
+	var t := fposmod(GRID_OFFSETS[i], float(N))
 	var idx := int(t)
 	var p := track[idx]
 	var q := track[(idx + 1) % N]
@@ -147,13 +151,10 @@ func place_rival(i: int, teleport: bool, delta: float = 0.0) -> void:
 	var lane := Vector3(d.z, 0, -d.x) * (float(i) - 1.0) * 2.0
 	var target := p.lerp(q, t - float(idx)) + lane + Vector3.UP * 0.12
 	var rival := rivals[i]
-	if teleport:
-		rival.position = target
-	else:
-		var motion := (target - rival.position).limit_length(18.0 * delta)
-		motion.y = 0.0
-		rival.move_and_collide(motion)
-	rival.rotation.y = atan2(d.x, d.z)
+	rival.position = target
+	rival_drives[i].reset(atan2(d.x, d.z))
+	rival.rotation.y = rival_drives[i].heading
+	rival_brains[i].reset(i, target)
 
 func _input(event: InputEvent) -> void:
 	controls.note_event(event)
@@ -193,16 +194,29 @@ func step_race(delta: float, command: RaceInput.Command) -> void:
 		return
 	director.record_motion(0, previous, player.position)
 	for i in range(rivals.size()):
-		# Do not advance the waypoint indefinitely when a placeholder rival is blocked.
-		var idx := int(fposmod(rival_distance[i], float(N)))
-		if rivals[i].position.distance_to(track[idx]) < 5.0:
-			rival_distance[i] += (4.4 + float(i) * 0.35) * delta
-		var rival_previous := rivals[i].position
-		place_rival(i, false, delta)
-		director.record_motion(i + 1, rival_previous, rivals[i].position)
+		step_rival(i, delta)
 	director.end_tick()
 	update_camera(delta)
 	update_hud()
+
+func step_rival(i: int, delta: float) -> void:
+	var rival := rivals[i]
+	var motor := rival_drives[i]
+	var brain := rival_brains[i]
+	var obstacles: Array[Vector3] = [player.position]
+	for other in rivals:
+		if other != rival:
+			obstacles.append(other.position)
+	var previous := rival.position
+	var command := brain.decide(track, previous, motor, obstacles, delta)
+	var displacement := motor.step(delta, command.throttle, command.brake, command.steer, command.handbrake, brain.on_road)
+	rival.rotation.y = motor.heading
+	var hit := rival.move_and_collide(Vector3(displacement.x, 0, displacement.y))
+	if hit != null:
+		var normal := hit.get_normal()
+		motor.resolve_impact(Vector2(normal.x, normal.z))
+	brain.observe_motion(previous, rival.position, delta)
+	director.record_motion(i + 1, previous, rival.position)
 
 func update_camera(delta: float) -> void:
 	camera.position = camera.position.lerp(player.position + Vector3(17, 25, 17), 1.0 - exp(-5.0 * delta))
@@ -214,7 +228,7 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.8\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.9\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\n" + controls.diagnostic
 	if director.phase == RaceDirector.Phase.COUNTDOWN:
 		hud.text += "\nSTART IN %d" % ceili(director.remaining)

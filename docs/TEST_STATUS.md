@@ -1,4 +1,4 @@
-# Prüfstand 0.0.8
+# Prüfstand 0.0.9
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -7,5 +7,8 @@
 - 0.0.7: Run 49413047610 erfolgreich (zusätzlich RaceDirector-Regression).
 - 0.0.6: Nutzer meldet keine Xbox-Steuerung unter Windows. Ursache unbestätigt; synthetische Tests bestanden zuvor.
 - 0.0.8: Run 49413501926 erfolgreich; Controller-Hotfix-Regression und Windows-Export bestanden. Praktische Rückmeldung: Xbox-Steuerung funktioniert jetzt. Ursächliche Einzeländerung nicht isoliert.
-- Windows-Start und grundsätzliche Xbox-Steuerung in 0.0.8 praktisch bestätigt. Keine getrennte Abnahme jeder Taste, Verbindungsmethode, Hotplug-Funktion oder weiterer Controller-Modelle; visuelle Qualität und Fahrgefühl nicht systematisch abgenommen. Gegner sind Wegpunkt-Platzhalter; gegenseitige Impulse, Recovery, vollständige Ergebnisliste und Abkürzungsfreiheit offen. Ranking zwischen Toren ist eine Näherung.
+- Windows-Start und grundsätzliche Xbox-Steuerung in 0.0.8 praktisch bestätigt. Keine getrennte Abnahme jeder Taste, Verbindungsmethode, Hotplug-Funktion oder weiterer Controller-Modelle; visuelle Qualität und Fahrgefühl nicht systematisch abgenommen. Gegner nutzen seit 0.0.9 das gemeinsame Fahrmodell; gegenseitige Impulse, zuverlässige Mehrfahrzeug-Recovery, vollständige Ergebnisliste und Abkürzungsfreiheit offen. Ranking zwischen Toren ist eine Näherung.
 - Keine fremden Spielassets oder Originaldaten. Markenprüfung und juristische Freigabe offen.
+
+- 0.0.8 Dokumentationscommit 26df1843: Run 49413977094 erfolgreich.
+- 0.0.9: KI-Code und Integration statisch geprüft; isolierte Rundensimulation und Szenenbewegungstests erstellt. CI noch ausstehend. Kein Nachweis eines vollständigen Mehrfahrzeugrennens oder erfolgreicher Überholmanöver. Controller-Code unverändert.

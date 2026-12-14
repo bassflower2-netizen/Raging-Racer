@@ -1,17 +1,17 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.8 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.9 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
-Eigenständige Arcade-Fahrdynamik mit seitlicher Trägheit, Geschwindigkeitslenkung, Bremsen vor Rückwärtsfahrt und geringerer Traktion abseits der Strecke. Drei Runden, gerichtete Checkpoints je Fahrzeug, gestaffelte Startpositionen, 3-Sekunden-Countdown, Rennzeit, Live-Platzierung und Spielergebnis, drei Wegpunkt-Platzhaltergegner und eine prozedurale Teststrecke. Physische innere und äußere Leitplanken, Kollisionskörper für alle Fahrzeuge und gedämpfte Aufprallreaktion des Spielers. Gegner bleiben Wegpunkt-Platzhalter ohne gegenseitige Impulsübertragung. Noch keine Waffen, echte Renn-KI oder Audio. Nutzermeldung: Xbox-Controller in 0.0.6 ohne Funktion. 0.0.8 verbessert Geräteauswahl, Xbox-Namensfallback und Live-Diagnose (F2), RB/LB alternativ Gas/Bremse. Xbox-Steuerung im Windows-Praxistest für 0.0.8 als funktionsfähig bestätigt; einzelne Tasten, Hotplug und weitere Modelle nicht separat abgenommen.
+Eigenständige Arcade-Fahrdynamik mit seitlicher Trägheit, Geschwindigkeitslenkung, Bremsen vor Rückwärtsfahrt und geringerer Traktion abseits der Strecke. Drei Runden, gerichtete Checkpoints je Fahrzeug, gestaffelte Startpositionen, 3-Sekunden-Countdown, Rennzeit, Live-Platzierung und Spielergebnis, drei fahrphysikgesteuerte KI-Gegner und eine prozedurale Teststrecke. Physische innere und äußere Leitplanken, Kollisionskörper für alle Fahrzeuge und gedämpfte Aufprallreaktion des Spielers. Gegner nutzen dieselbe Fahrphysik wie der Spieler, drei vorläufige Tempos-/Spurprofile, Kurvenvorschau, Ausweichspur und Rückwärts-Recovery. Noch keine gegenseitige Impulsübertragung, Waffen oder Audio; KI-Rennqualität und Überholerfolg offen. Nutzermeldung: Xbox-Controller in 0.0.6 ohne Funktion. 0.0.8 verbessert Geräteauswahl, Xbox-Namensfallback und Live-Diagnose (F2), RB/LB alternativ Gas/Bremse. Xbox-Steuerung im Windows-Praxistest für 0.0.8 als funktionsfähig bestätigt; einzelne Tasten, Hotplug und weitere Modelle nicht separat abgenommen.
 
 ## Windows-Testbuild
 Nach erfolgreichem Main-Workflow unter Actions das Artefakt Raging-Racer-Windows-x64 herunterladen und vollständig entpacken; EXE und PCK zusammenlassen. Siehe docs/WINDOWS_BUILD.md. Kein kommerzielles Release.
 
 ## Tests
-GitHub Actions: Import, Rundenlogik-Regressionstest und Headless-Szenenstart. Headless-Tests einschließlich Controller-Hotfix-Regression und Windows-x64-Export für 0.0.8 bestanden (Run 49413501926). Die Platzierung zwischen Toren ist eine Näherung; bei Spielerfinish wird der Lauf eingefroren. Details in docs/TEST_STATUS.md.
+GitHub Actions: Import, Rundenlogik-Regressionstest und Headless-Szenenstart. Headless-Tests einschließlich Controller-Hotfix-Regression und Windows-x64-Export für 0.0.8 bestanden (Runs 49413501926 und 49413977094). KI-Regression für 0.0.9 ergänzt; neuer Lauf ausstehend. Die Platzierung zwischen Toren ist eine Näherung; bei Spielerfinish wird der Lauf eingefroren. Details in docs/TEST_STATUS.md.
 
 ## Entwicklung und Rechte
 Siehe AGENTS.md, SKILL.md, docs/ROADMAP.md und rules/intellectual_property.md.

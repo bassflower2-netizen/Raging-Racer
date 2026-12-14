@@ -51,3 +51,9 @@
 - CI-Lauf 49413501926 erfolgreich; Windows-Export und Regression bestanden.
 - Xbox-Steuerung nach Hotfix im praktischen Windows-Test als funktionsfähig bestätigt. Einzelne Belegungen, Hotplug und weitere Controller nicht separat abgenommen; genaue ursprüngliche Ursache nicht isoliert.
 - Skill v0.1.7 und Teststatus korrigiert. Nur Dokumentation geändert, keine neue Spielversion.
+
+## 0.0.9 — 2026-12-14
+- Dokumentationsstand 26df1843: CI Run 49413977094 erfolgreich, bestätigte Xbox-Steuerung unverändert.
+- Wegpunktbewegung ersetzt durch drei eigene ArcadeDrive-Instanzen und RivalBrain: Segmentprojektion, metrische Vorschau, Kurvenbremsung, unterschiedliche Tempo-/Spurprofile, Ausweichentscheidung und Rückwärts-Recovery.
+- Gegner bewegen sich ausschließlich kollisionsgeprüft; Reset setzt Motor und KI-Zustand zurück. Kein gegenseitiger Impuls; kein Nachweis zuverlässiger Überholmanöver.
+- KI-Regression mit isolierter Rundensimulation und realer Szenenbewegung hinzugefügt. Skill v0.1.8; neuer CI-Lauf ausstehend.

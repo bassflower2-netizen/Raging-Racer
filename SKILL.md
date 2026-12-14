@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.7
+# GameBlamer Game Developer Skill v0.1.8
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -44,3 +44,9 @@
 - Alternative digitale Fahrbelegung bereitstellen. Fehlerursache erst bei eindeutiger Diagnose oder isoliertem Nachweis als bestätigt markieren; Erfolg des gesamten Hotfixes beweist nicht, welche Einzeländerung ursächlich war.
 
 - Erfahrungsnachweis 0.0.8: Xbox-Steuerung nach kombinierter Verbesserung auf einem realen Windows-System als funktionsfähig bestätigt. Funktionsumfang und ungetestete Hardwarevarianten ausdrücklich getrennt dokumentieren; bewährte Eingabeschicht bei KI- und Waffenentwicklung erhalten.
+
+## Renngegner
+- KI erzeugt dieselben typisierten Befehle wie der Spieler und benutzt dasselbe Fahrmodell; keine Positionsanimation als Renn-KI ausgeben.
+- Nächsten Streckensektor per Segmentprojektion bestimmen, Vorschau in Metern statt willkürlicher Wegpunktzeit. Geschwindigkeit vor Kurven reduzieren; unterschiedliche Profile als eigene Designhypothesen dokumentieren.
+- Hindernisse vor dem Fahrzeug erkennen, Ausweichspur mit Haltezeit stabilisieren, bei Blockade Tempo reduzieren. Recovery aus tatsächlichem Bewegungsmangel ableiten; Rückwärtsmanöver statt Teleport.
+- KI separat auf Kursverfolgung, gültige Runde, Hindernisentscheidung, Reset und Szenenbewegung testen. Unbehinderte Runde ersetzt kein Mehrfahrzeugrennen; tatsächliche Überholquote und Deadlocks separat prüfen.
