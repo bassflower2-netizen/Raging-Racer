@@ -50,8 +50,8 @@ func run_tests() -> void:
 			for i in range(600):
 				motor.step(DT, 1.0, 0.0, 0.0, false, true)
 			check(is_equal_approx(motor.velocity.length(), float(p["speed"])), "straight speed cap " + v["id"] + "/" + w["id"])
-	check(supported == 30, "exactly 30 supported pairs")
-	for pair in [["V02", "P02", "V12"], ["V03", "P03", "V12"], ["V04", "P04", "V02"]]:
+	check(supported == 72, "exactly 72 supported pairs")
+	for pair in [["V02", "P02", "V12"], ["V03", "P03", "V12"], ["V04", "P04", "V02"], ["V07", "P07", "V12"], ["V08", "P08", "V01"], ["V09", "P09", "V12"]]:
 		var home := Profiles.resolve(pair[0], pair[1])
 		var visitor := Profiles.resolve(pair[2], pair[1])
 		check(home["speed"] > visitor["speed"] and home["grip"] > visitor["grip"], "home advantage over visitor " + pair[0])
@@ -60,6 +60,10 @@ func run_tests() -> void:
 	check(Profiles.resolve("V04", "P04")["grip"] > Profiles.resolve("V04", "P02")["grip"], "magma prefers ash to ice")
 	check(Profiles.resolve("V01", "P01")["mass"] == 950.0 and is_equal_approx(float(Profiles.resolve("V01", "P01")["speed"]), 28.2), "old sand profile unchanged")
 	check(Profiles.resolve("V05", "P05").is_empty() and Profiles.resolve("V04", "P05").is_empty(), "water remains unsupported")
+	check(Profiles.resolve("V07", "P07")["grip"] > Profiles.resolve("V07", "P02")["grip"], "acid runner favors corrosive terrain")
+	check(Profiles.resolve("V08", "P08")["accel"] > Profiles.resolve("V01", "P08")["accel"], "heavy gravity specialist retains acceleration")
+	check(Profiles.resolve("V09", "P09")["grip"] > Profiles.resolve("V09", "P04")["grip"], "spore stalker favors jungle")
+	check(Profiles.resolve("V11", "P11").is_empty(), "low gravity specialist remains unsupported")
 	var ice := Drive.new()
 	var mud := Drive.new()
 	ice.configure(Profiles.resolve("V12", "P02"))
@@ -90,6 +94,30 @@ func run_tests() -> void:
 		check(is_equal_approx(scene.drive.velocity.length(), float(p["accel"]) * DT), "new profile controls actual acceleration")
 		scene.reset_player()
 		check(scene.drive.velocity == Vector2.ZERO and scene.drive.mass == float(p["mass"]), "restart retains new profile")
+		scene.queue_free()
+		await process_frame
+	for pair in [["V07", "P07", "D07"], ["V08", "P08", "D08"], ["V09", "P09", "D09"]]:
+		var scene: Race = RaceScene.instantiate() as Race
+		check(scene.configure_selection(pair[0], pair[1], pair[2]), "extended scene selection")
+		root.add_child(scene)
+		scene.set_physics_process(false)
+		scene.ai_combat_enabled = false
+		var p := DriverProfiles.driving(Profiles.resolve(pair[0], pair[1]), pair[2])
+		check(scene.experimental_handling and scene.drive.mass == float(p["mass"]), "extended player mass")
+		check(is_equal_approx(scene.drive.road_speed, float(p["speed"])), "extended driver speed")
+		check(is_equal_approx(scene.drive.road_grip, float(p["grip"])), "extended driver grip")
+		check(scene.rival_vehicle_ids == ["V07", "V08", "V09"], "extended AI chassis")
+		check(scene.rival_drives[0].mass == 2200.0 and scene.rival_drives[1].mass == 4200.0 and scene.rival_drives[2].mass == 1100.0, "extended AI masses")
+		check(scene.hud.text.contains(Profiles.mode_label(pair[0], pair[1])), "extended mode label")
+		scene.step_race(3.0, RaceInput.Command.new())
+		await physics_frame
+		await physics_frame
+		var cmd := RaceInput.Command.new()
+		cmd.throttle = 1.0
+		scene.step_race(DT, cmd)
+		check(is_equal_approx(scene.drive.velocity.length(), float(p["accel"]) * DT), "extended actual acceleration")
+		scene.reset_player()
+		check(scene.drive.velocity == Vector2.ZERO and scene.drive.mass == float(p["mass"]), "extended reset")
 		scene.queue_free()
 		await process_frame
 	if failures == 0:

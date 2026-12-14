@@ -1,7 +1,7 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.22 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.23 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
@@ -36,3 +36,5 @@ Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwö
 0.0.20: 14 Testgruppen, Windows-Export und Upload bestanden (Run 49423158583). 0.0.21: sechs Chassis auf fünf Oberflächen (30 Paare), darunter Cryo-Fang, Mire-Crusher, Magma-Breaker sowie Eis, Schlamm und Vulkanasche. 360 spezifische Fahrertripel, 1368 neutrale Basis. KI nutzt auf neuen Welten die drei neuen Chassis. Planare Parameter, unveränderte Greybox; keine Kufen-/Kettenmechanik, Lava-/Hitzeeffekte, neuen Modelle oder Strecken. Neue Tests ausstehend.
 
 0.0.21: CI 49423702841 durch typisierten Array-Fallback beim Szenenstart fehlgeschlagen, Export blockiert. 0.0.22 korrigiert die Initialisierung und ergänzt neutrale/unsupported Szenenregression. 30 Fahrprofile, 360 spezifische Tripel und alle bisherigen Werte unverändert. Neuer CI-Lauf ausstehend.
+
+0.0.22: alle 15 Testgruppen, Windows-Export und Upload bestanden (Run 49423974907). 0.0.23: Acid-Runner, Gravity-Titan und Spore-Stalker sowie Corrosia/Baryon/Mycelia ergänzt. 9 Chassis × 8 Oberflächen = 72 Paare, 864 spezifische Fahrertripel und 864 neutrale Basis. Alte 30 Paare unverändert. Nur planare Fahrwerte, keine echte Gravitation, Säureschäden oder Bewuchsinteraktion. CI ausstehend.

@@ -137,3 +137,8 @@
 ## 0.0.22 — 2026-12-15
 - CI 49423702841 fehlgeschlagen: SCRIPT ERROR in main.gd:174, untypisiertes leeres Array an Array[String] zugewiesen. Runden- und Motorregression bestanden; Kollisionstest meldete PASS trotz Initialisierungsfehler, CI blockierte korrekt. Neue Oberflächenregression noch nicht ausgeführt, kein Windows-Export.
 - Typisierte Rivalen-ID-Liste explizit clear()/assign() statt ternärem []-Fallback. Zusätzliche Szenentests für direkten Neutralstart und nicht unterstützte Auswahl mit aktiven Fahrerboni; bisherige 30-Paar-/360-Tripel-Anforderungen und alle Werte unverändert. Skill v0.1.23. CI ausstehend; keine neue Gameplay-Mechanik.
+
+## 0.0.23 — 2026-12-15
+- CI 49423974907 erfolgreich: 15 Testgruppen inklusive erweiterter Oberflächen und neutraler Initialisierung, Windows-Export/Upload bestanden.
+- V07 Acid-Runner, V08 Gravity-Titan, V09 Spore-Stalker und P07 Corrosia, P08 Baryon, P09 Mycelia als planare Profile ergänzt. 72 Paare, 864 spezifische Fahrertripel und 864 neutrale Basis. Alle bisherigen 30 Paare und Fahrerwerte unverändert. Neue Welten erhalten drei passende KI-Chassis. Neue vorläufige Balanceparameter, keine realen Schadens-, Höhen- oder Bewuchsmechaniken.
+- Erweiterte Regression mit allen 72 Tempodeckeln und sechs neuen Heimatwelt-Szenen insgesamt; Skill v0.1.24. CI ausstehend. Keine neuen Modelle, Strecken oder Waffen.

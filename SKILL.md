@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.23
+# GameBlamer Game Developer Skill v0.1.24
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -124,3 +124,7 @@
 
 ## Typisierte Arrays bei Szeneninitialisierung
 - Leere Fallbacks nicht per untypisiertem [] aus einem ternären Ausdruck an Array[String] zuweisen. Typisierte Liste mit clear() leeren und mit assign() aus validierten IDs füllen. Beide Initialisierungspfade (direkte neutrale Szene und nicht unterstützte Menüauswahl) explizit testen, einschließlich nachfolgender Kampfkonfiguration. Ein PASS-Text allein genügt nicht, wenn das Log SCRIPT ERROR enthält.
+
+## Erweiterung Corrosia, Baryon, Mycelia
+- 0.0.23: neun Chassis × acht Oberflächen vollständig kartesisch, 72 Paare und 864 Fahrertripel; 864 neutrale Basis. Alte 30 Paare unverändert. Explizite Testprofile für V07/V08/V09 und P07/P08/P09. Drei neue KI-Chassis auf diesen Welten. Vorhandene typisierte Initialisierung erhalten.
+- Kanonische 3× Gravitation auf Baryon nicht mit tatsächlicher Höhenphysik verwechseln; nur vorläufige planare Antriebs-/Grip-Nachteile. Korrosionsschäden und Bewuchsinteraktion nicht als implementiert ausgeben. Alle Paare auf erreichbare Tempodeckel, Heimatspezialisierung, Fahrerkomposition, KI-Massen und Reset prüfen. Keine Originaldaten oder neue Assets.

@@ -37,7 +37,7 @@ func run_tests() -> void:
 		else:
 			supported += 1
 			check(p["mass"] == base["mass"] and p["brake"] == base["brake"] and p["steer"] == base["steer"], "no duplicated handling bonus or mass changes")
-	check(supported == 360 and fallback == 1368, "all combinations composed, special profiles distinguished")
+	check(supported == 864 and fallback == 864, "all combinations composed, special profiles distinguished")
 	check(Profiles.driving({}, "").is_empty(), "neutral unchanged")
 	check(Profiles.combat("") == {"shield": 100, "damage": 18, "cooldown": 0.6}, "neutral combat unchanged")
 	var base := Surface.resolve("V01", "P01")

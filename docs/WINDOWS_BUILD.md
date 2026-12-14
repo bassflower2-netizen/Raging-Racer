@@ -33,3 +33,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.21: six chassis (Dune-Viper, Cryo-Fang, Mire-Crusher, Magma-Breaker, Canyon-Wraith, Neon-Bastion) now have experimental planar handling on five surfaces (sand, ice, mud, volcanic ash, gravel). 30 specific pairs; all remaining choices retain neutral handling plus driver bonuses. The same test geometry and placeholder models remain. No actual lava damage, skid/track simulation or special propulsion yet. New tests pending.
 
 0.0.21 export blocked by typed-array initialization error. 0.0.22 fixes the fallback without changing handling values. Use confirmed 0.0.20 until new CI succeeds.
+
+0.0.22 passed CI and exported. 0.0.23 adds Acid-Runner, Gravity-Titan and Spore-Stalker and their three world profiles. 72 planar combinations, individual driver bonuses and AI chassis. No actual acid damage, vertical gravity physics or vegetation obstacles. Same greybox, provisional tuning. New CI pending.

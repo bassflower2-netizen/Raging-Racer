@@ -162,3 +162,5 @@ Alle sechs Prozentwerte werden nach der vorgeschlagenen multiplikativen Formel a
 0.0.20: autonome KI-Schüsse nutzen dieselben Fahrerparameter wie Spielerschüsse; alle 72 kanonischen Werte unverändert. Keine zusätzlichen Fahrer-Persönlichkeitsmodifier. Vorläufige Kampf-KI im Menü-Rennen, neutraler Direktstart ohne KI-Feuer. CI ausstehend.
 
 0.0.21: unveränderte Fahrerfaktoren werden auf 30 explizite Fahrpaare angewandt (360 spezifische Tripel, 1368 neutrale Basis). Keine neuen Fahrerwerte. CI ausstehend.
+
+0.0.23: unveränderte Fahrerfaktoren auf 72 explizite Fahrpaare angewandt (864 spezifische Tripel, 864 neutrale Basis). CI ausstehend.

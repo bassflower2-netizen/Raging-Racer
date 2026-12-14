@@ -1,4 +1,4 @@
-# Prüfstand 0.0.22
+# Prüfstand 0.0.23
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -49,3 +49,6 @@
 
 - 0.0.21: CI 49423702841 fehlgeschlagen, SCRIPT ERROR main.gd:174 bei Array[String]-Zuweisung. Runden und Motor bestanden; Kollisionstest-PASS durch Laufzeitfehler ungültig. Oberflächenregression nicht erreicht, kein Export.
 - 0.0.22: typisierten Fallback korrigiert, neutrale und nicht unterstützte Szeneninitialisierung als zusätzliche Tests aufgenommen; alte Akzeptanzkriterien erhalten. Statisch geprüft, CI ausstehend.
+
+- 0.0.22: CI 49423974907 erfolgreich, 15 Testgruppen und Windows-Export/Upload bestanden.
+- 0.0.23: 72 Profile, 864 spezifische und 864 neutrale Fahrertripel; Wertebereich, alte 30 Paare und ausgewählte Heimatweltvergleiche bei Erstellung statisch geprüft. Erweiterte Laufzeitregression ausstehend. Keine praktische Balanceprüfung oder Spezialantriebsabnahme.
