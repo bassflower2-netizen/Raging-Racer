@@ -114,3 +114,7 @@
 
 ### Fahrer-Namenskorrektur — 2026-12-15
 - Auf Nutzeranweisung D04: GameBlamer „Schlacke“ Roth; D05: Dennis „Flutwelle“ Voss. Nur Vornamen/Anzeigenamenbestandteil geändert; Beiname, Nachname, IDs, Referenzen, Biografien und sämtliche Bonuswerte unverändert. Kein Gameplay- oder Versionswechsel.
+
+## 0.0.18 — 2026-12-15
+- 0.0.17 CI 49419929387 bestätigt. Laufzeit-Fahrerkatalog aus data/drivers.json mit explizitem Exportfilter, 12 unabhängige Fahrer im Menü, Biografien, Stärken/Schwächen, sechs unveränderte Bonuswerte und Fahrer-ID im Renn-HUD (Boni nicht aktiv).
+- Auswahl über Fahrzeug-/Weltwechsel, Reset und Rückweg erhalten. D04 GameBlamer, D05 Dennis. Regression prüft 72 kanonische Werte, 1.728 eindeutige Tripel, ungültige IDs und Szenenübergänge. Skill v0.1.19. CI ausstehend; keine neue Fahrphysik, KI oder Assets.

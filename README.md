@@ -1,7 +1,7 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.17 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.18 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
@@ -27,4 +27,4 @@ Keine Original-ROMs, extrahierten Daten, fremden Spielassets oder Zugangsdaten v
 0.0.17: sechs aktive experimentelle Kombinationen aus Dune-Viper, Canyon-Wraith, Neon-Bastion und P01/P10; unterschiedliche Masse, Tempo, Beschleunigung, Bremsung, Grip und Lenkung. KI nutzt dieselben Profile. Andere Kombinationen bleiben neutral. Dieselbe Greybox-Strecke, keine neuen Modelle oder Spezialantriebe. Werte vorläufig; elf Testgruppen, Windows-Export und Upload bestanden (Run 49419929387).
 
 ## Fahrerkanon
-Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwölf Fahrzeugen und Welten kombinierbar. 1.728 theoretische Konfigurationen. Verbindlicher Katalog: docs/DRIVERS.md und data/drivers.json. Aktuell Daten und Design, noch keine Fahrerauswahl oder aktive Fahrerboni im Spiel.
+Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwölf Fahrzeugen und Welten kombinierbar. 1.728 theoretische Konfigurationen. Verbindlicher Katalog: docs/DRIVERS.md und data/drivers.json. 0.0.18: unabhängige Fahrerauswahl, Biografien, Stärken/Schwächen und sechs Prozentwerte im Menü; Fahrer-ID im Rennen und beim Rückweg erhalten. JSON-Daten werden zur Laufzeit geladen. Boni noch nicht aktiv; keine neue KI- oder Physikänderung. CI ausstehend.

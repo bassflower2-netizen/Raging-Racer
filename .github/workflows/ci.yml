@@ -54,6 +54,8 @@ jobs:
           grep -F 'PASS: vehicle lifecycle tests' "$RUNNER_TEMP/godot.log"
           run_checked --script res://tests/test_content_catalog.gd
           grep -F 'PASS: content catalog tests' "$RUNNER_TEMP/godot.log"
+          run_checked --script res://tests/test_driver_catalog.gd
+          grep -F 'PASS: driver catalog tests' "$RUNNER_TEMP/godot.log"
           run_checked --script res://tests/test_selection_menu.gd
           grep -F 'PASS: selection menu tests' "$RUNNER_TEMP/godot.log"
           run_checked --script res://tests/test_drive_profiles.gd

@@ -152,3 +152,6 @@ Effektiver numerischer Wert = Fahrzeugbasis × Umweltfaktor × (1 + Fahrerbonus 
 - Klammerhinweise zu Terrain und Waffenfamilien sind Spezialisierungsbeschreibungen, keine Anweisung, dauerhafte Boni außerhalb dieser Situationen abzuschalten. Zusätzliche situationsabhängige Wirkungen erst separat spezifizieren und prüfen; kein zweites Anwenden derselben Prozentzahl.
 - Neutrale Referenztests ohne Fahrerbonus behalten. Erst Datenprüfung, dann unabhängige Auswahl, dann Komposition und Laufzeittests. Nicht implementierte Kombinationen als solche kennzeichnen; keine Physikmodifier auf bislang unbekannte Profile vortäuschen.
 - Abnahme: 12 eindeutige IDs, 72 exakte Werte, Referenzintegrität, alle 1.728 Tripel enumerierbar, Wechsel des Fahrzeugs/Planeten ohne Verlust des Fahrerbonus, kein Stapeln bei Reset, gleiche Regeln für KI, alle bisherigen Regressionen.
+
+## Umsetzung 0.0.18
+Laufzeitkatalog und unabhängige Fahrerauswahl implementiert. Fahrer-ID bleibt bei Fahrzeug-/Weltwechsel, Rennreset und Rückweg erhalten. Prozentwerte werden angezeigt, aber noch nicht auf Fahr- oder Kampfparameter angewandt. Neue Regression für alle 72 Werte und 1.728 Tripel ausstehend.

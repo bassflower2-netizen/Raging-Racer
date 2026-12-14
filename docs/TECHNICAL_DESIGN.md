@@ -31,3 +31,5 @@ Fahrzeugdefinitionen und Planeten-/Oberflächenprofile getrennt mit stabilen IDs
 
 ## Geplante dritte Profilebene: Fahrer
 Kanonische unabhängige Definitionen in data/drivers.json, docs/DRIVERS.md; stabile D01–D12, V-/P-Referenzen nur für Herkunft. Vorläufige Komposition aus Basis, Oberfläche, Fahrerfaktor; sechs Werte exakt speichern. Separate Laufzeitintegration, keine Änderung an bestehender Physik durch diesen Dokumentationscommit. Keine Zusage für vollständige 1.728 Fahrkombinationen. Identische Komposition für Spieler und KI; Reset idempotent.
+
+0.0.18: driver_catalog.gd lädt und validiert data/drivers.json (expliziter Exportfilter), liefert tiefe Kopien und enumeriert 1.728 Tripel. Menu/GameShell/Main transportieren eine unabhängige Fahrer-ID; direkter Szenenstart ohne Fahrer bleibt erhalten. Fahrerboni noch nicht aktiv. tests/test_driver_catalog.gd prüft kanonische Werte und Tripel, Menüregression prüft Übergabe und Reset. Keine Änderung des Motors.

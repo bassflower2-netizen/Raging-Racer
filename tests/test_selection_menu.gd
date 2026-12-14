@@ -17,7 +17,12 @@ func run_tests() -> void:
 	var shell: Shell = ShellScene.instantiate() as Shell
 	root.add_child(shell)
 	check(shell.menu.vehicle_picker.item_count == 12 and shell.menu.world_picker.item_count == 12, "all catalog entries selectable")
+	check(shell.menu.driver_picker.item_count == 12, "all drivers selectable")
+	check(shell.menu.select_driver("D04"), "GameBlamer selectable")
+	check(shell.menu.details.text.contains("GameBlamer") and shell.menu.driver_summary.text.contains("noch nicht aktiv"), "driver and inactive bonus displayed")
 	check(shell.menu.select_pair("V05", "P05"), "select valid pair")
+	check(shell.menu.driver_id == "D04", "driver independent of vehicle and planet")
+	check(not shell.menu.select_driver("bad") and shell.menu.driver_id == "D04", "invalid driver rejected")
 	check(shell.menu.fit_label.text.contains("Heimatwelt") and shell.menu.details.text.contains("Hydro-Dart"), "selected catalog details")
 	check(shell.menu.select_pair("V12", "P03"), "select disadvantage")
 	check(shell.menu.fit_label.text.contains("Nachteil"), "disadvantage displayed")
@@ -29,6 +34,9 @@ func run_tests() -> void:
 	shell.menu.world_picker.select(5)
 	shell.menu.world_picker.item_selected.emit(5)
 	check(shell.menu.vehicle_id == "V06" and shell.menu.world_id == "P06", "picker signals update selection")
+	shell.menu.driver_picker.select(4)
+	shell.menu.driver_picker.item_selected.emit(4)
+	check(shell.menu.driver_id == "D05" and shell.menu.details.text.contains("Dennis"), "driver picker signal")
 	shell.menu.launch_button.pressed.emit()
 	shell.menu.request_launch()
 	await process_frame
@@ -40,11 +48,13 @@ func run_tests() -> void:
 		return
 	shell.race.set_physics_process(false)
 	check(shell.race.selected_vehicle_id == "V06" and shell.race.selected_world_id == "P06", "selection reaches race")
+	check(shell.race.selected_driver_id == "D05" and shell.race.hud.text.contains("Dennis") and shell.race.hud.text.contains("bonuses not active"), "driver reaches HUD as metadata")
 	check(shell.race.track.size() == 80 and shell.race.rivals.size() == 3, "neutral fixture remains intact")
 	check(shell.race.hud.text.contains("Gale-Phantom") and shell.race.hud.text.contains("neutral test physics"), "HUD identifies selection as prototype")
 	check(not shell.race.configure_selection("V01", "P01"), "no live race selection mutation")
 	shell.race.reset_player()
 	check(shell.race.selected_vehicle_id == "V06" and shell.race.director.phase == RaceDirector.Phase.COUNTDOWN, "reset retains selection")
+	check(shell.race.selected_driver_id == "D05", "reset preserves driver")
 	var back := InputEventKey.new()
 	back.keycode = KEY_ESCAPE
 	back.pressed = true
@@ -54,12 +64,14 @@ func run_tests() -> void:
 	check(is_instance_valid(shell.menu) and not is_instance_valid(shell.race), "escape returns to menu")
 	if is_instance_valid(shell.menu):
 		check(shell.menu.vehicle_id == "V06" and shell.menu.world_id == "P06", "return retains selection")
+		check(shell.menu.driver_id == "D05", "return preserves driver")
 		shell.menu.select_pair("V01", "P10")
 		shell.menu.request_launch()
 		await process_frame
 		await process_frame
 		check(is_instance_valid(shell.race) and shell.race.selected_world_id == "P10", "second race can launch")
 		if is_instance_valid(shell.race):
+			check(shell.race.selected_driver_id == "D05", "second race keeps independent driver")
 			check(shell.race.experimental_handling and shell.race.hud.text.contains("gravel test profile"), "supported menu choice activates profile")
 	shell.queue_free()
 	await process_frame

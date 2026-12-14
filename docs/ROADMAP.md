@@ -32,7 +32,8 @@
 - [x] Fahrzeug-/Planetenauswahl und Übergabe an neutralen Testlauf (0.0.16; Regression und Export bestanden).
 - [x] Erste sechs experimentelle Radfahrzeug-/Sand-/Schotterprofile mit Masse und Motorparametern (0.0.17; CI bestanden).
 - [x] Zwölf Fahrer, 72 exakte Prozentwerte und unabhängige Kombinationen als Nutzerkanon dokumentiert (docs/DRIVERS.md, data/drivers.json).
-- [ ] Fahrerkatalog-Laufzeitprüfung, unabhängige Fahrerauswahl, Fahrer-/Fahrzeug-/Umwelt-Komposition für Spieler und KI. 1.728 theoretische Tripel enumerieren; neutrale Referenz erhalten.
+- [x] Fahrerkatalog-Laufzeitprüfung, unabhängige Fahrerauswahl, 1.728 theoretische Tripel und Übergabe an Rennen (0.0.18; CI ausstehend).
+- [ ] Fahrer-/Fahrzeug-/Umwelt-Komposition für Spieler und KI; neutrale Referenz erhalten.
 - [ ] Fahrgefühl und Rennbalance praktisch abnehmen; weitere Chassis, Oberflächen, Spezialantriebe und individuelle Ausstattung entwickeln.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.

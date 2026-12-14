@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.18
+# GameBlamer Game Developer Skill v0.1.19
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -104,3 +104,7 @@
 - Zwölf Fahrer D01–D12 mit Lebensläufen, Stärken/Schwächen, visuellen Referenzen und exakt sechs Nutzerprozentwerten je Fahrer gemäß docs/DRIVERS.md und data/drivers.json. Signaturfahrzeuge nicht als Auswahlzwang interpretieren. Fahrer, Fahrzeug und Welt separat auswählen; theoretisch 1.728 Tripel.
 - Dauerhafte Fahrerboni auch bei fremdem Fahrzeug und auf fremder Welt erhalten. Qualitative Hinweise nicht eigenmächtig in weitere Zahlen umwandeln; negative und Nullwerte nicht entfernen. Berechnung aus Basiswerten ohne kumulatives Stapeln; Spieler/KI gleich behandeln. Kompositionsformel und Zuordnung der Kampfwerte vorläufig, getrennt von kanonischen Prozenten dokumentieren. Keine fehlenden Antriebe durch Prozentbonus freischalten.
 - Bildreferenzen nicht ungeprüft öffentlich hochladen. Textkanon hat Vorrang, Abweichungen bei D09 vor Porträtproduktion klären. Neutralen Testmodus erhalten. Daten-, Auswahl-, Kompositions- und Szenenregression schrittweise ergänzen.
+
+## Fahrerwahl und Laufzeitdaten
+- Eine kanonische JSON-Quelle für Fahrerwerte; nicht unabhängig in UI und Motor kopieren. Daten beim Laden prüfen und tiefe Kopien ausgeben. Nicht importierte Datendateien ausdrücklich in Exportfilter aufnehmen.
+- Stabile Fahrer-ID unabhängig von Fahrzeug-/Welt-ID durch Menü, Szenenwechsel, Reset und Rückweg transportieren. Ungültige IDs atomar ablehnen. Neutralen direkten Szenenstart ohne Fahrer erhalten. 72 exakte Prozentwerte und 1.728 eindeutige Tripel testen; reine Auswahl nicht mit aktiver Komposition verwechseln.

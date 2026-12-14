@@ -1,12 +1,16 @@
 extends Control
 const Catalog = preload("res://scripts/content_catalog.gd")
 const DriveProfiles = preload("res://scripts/drive_profiles.gd")
-signal launch_requested(vehicle_id: String, world_id: String)
+const Drivers = preload("res://scripts/driver_catalog.gd")
+signal launch_requested(vehicle_id: String, world_id: String, driver_id: String)
+var driver_picker: OptionButton
+var driver_summary: Label
 var vehicle_picker: OptionButton
 var world_picker: OptionButton
 var details: RichTextLabel
 var fit_label: Label
 var launch_button: Button
+var driver_id: String = "D01"
 var vehicle_id: String = "V01"
 var world_id: String = "P01"
 var launch_pending: bool = false
@@ -30,11 +34,13 @@ func _ready() -> void:
 	heading.add_theme_font_size_override("font_size", 32)
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.17"
+	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.18"
 	column.add_child(subtitle)
 	var fields := HBoxContainer.new()
 	fields.add_theme_constant_override("separation", 20)
 	column.add_child(fields)
+	driver_picker = add_picker(fields, "FAHRER", Drivers.drivers())
+	driver_picker.item_selected.connect(_on_driver)
 	vehicle_picker = add_picker(fields, "FAHRZEUG", Catalog.vehicles())
 	world_picker = add_picker(fields, "PLANET", Catalog.worlds())
 	vehicle_picker.item_selected.connect(_on_vehicle)
@@ -43,6 +49,9 @@ func _ready() -> void:
 	fit_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	fit_label.add_theme_font_size_override("font_size", 19)
 	column.add_child(fit_label)
+	driver_summary = Label.new()
+	driver_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(driver_summary)
 	details = RichTextLabel.new()
 	details.bbcode_enabled = false
 	details.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -64,8 +73,12 @@ func _ready() -> void:
 	help.text = "Maus / Tab / Pfeiltasten / Enter • Controller: Steuerkreuz / A • Im Rennen Esc / View zurück"
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(help)
+	if not select_driver(driver_id):
+		driver_summary.text = "Fahrerkatalog fehlt oder ist ungültig."
+		launch_button.disabled = true
+		return
 	select_pair(vehicle_id, world_id)
-	vehicle_picker.grab_focus()
+	driver_picker.grab_focus()
 
 func add_picker(parent: HBoxContainer, title: String, entries: Array) -> OptionButton:
 	var col := VBoxContainer.new()
@@ -81,6 +94,21 @@ func add_picker(parent: HBoxContainer, title: String, entries: Array) -> OptionB
 		picker.add_item(entry["name"])
 		picker.set_item_metadata(picker.item_count - 1, entry["id"])
 	return picker
+
+func select_driver(id: String) -> bool:
+	if Drivers.driver(id).is_empty():
+		return false
+	driver_id = id
+	if is_instance_valid(driver_picker):
+		for i in range(driver_picker.item_count):
+			if driver_picker.get_item_metadata(i) == id:
+				driver_picker.select(i)
+				break
+		refresh()
+	return true
+
+func _on_driver(index: int) -> void:
+	select_driver(String(driver_picker.get_item_metadata(index)))
 
 func select_pair(v: String, w: String) -> bool:
 	if Catalog.assess(v, w).is_empty():
@@ -108,6 +136,12 @@ func _on_world(index: int) -> void:
 	refresh()
 
 func refresh() -> void:
+	var d := Drivers.driver(driver_id)
+	if d.is_empty():
+		driver_summary.text = "Fahrerkatalog fehlt oder ist ungültig."
+		launch_button.disabled = true
+		return
+	driver_summary.text = Drivers.format_bonuses(d) + " (noch nicht aktiv)"
 	var v := Catalog.vehicle(vehicle_id)
 	var w := Catalog.world(world_id)
 	var home := Catalog.world(v["home"])
@@ -127,11 +161,14 @@ func refresh() -> void:
 	else:
 		details.text += "\n\nAKTIVES PROTOTYP-FAHRPROFIL\nMasse: %.0f kg | Tempo-Obergrenze: %.1f km/h | Beschleunigung: %.1f m/s² | Grip: %.2f" % [p["mass"], p["speed"] * 3.6, p["accel"], p["grip"]]
 		launch_button.text = "FAHRPROFIL-TEST STARTEN"
+	var signature := Catalog.vehicle(d["signature_vehicle"])
+	var origin := Catalog.world(d["home_world"])
+	details.text = "%s | Signatur: %s | Herkunft: %s\n%s\n\nSTÄRKEN\n%s\n\nSCHWÄCHEN\n%s\n\nFAHRZEUG\n" % [d["name"], signature["name"], origin["name"], d["biography"], d["strengths"], d["weaknesses"]] + details.text
 	details.scroll_to_line(0)
 
 func request_launch() -> void:
-	if launch_pending or Catalog.assess(vehicle_id, world_id).is_empty():
+	if launch_pending or Catalog.assess(vehicle_id, world_id).is_empty() or Drivers.driver(driver_id).is_empty():
 		return
 	launch_pending = true
 	launch_button.disabled = true
-	launch_requested.emit(vehicle_id, world_id)
+	launch_requested.emit(vehicle_id, world_id, driver_id)

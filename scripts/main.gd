@@ -7,7 +7,9 @@ const RivalBrain = preload("res://scripts/rival_brain.gd")
 const ArcPulse = preload("res://scripts/arc_pulse.gd")
 const Catalog = preload("res://scripts/content_catalog.gd")
 const DriveProfiles = preload("res://scripts/drive_profiles.gd")
+const Drivers = preload("res://scripts/driver_catalog.gd")
 signal return_to_selection
+var selected_driver_id: String = ""
 var selected_vehicle_id: String = ""
 var selected_world_id: String = ""
 var experimental_handling: bool = false
@@ -35,9 +37,12 @@ var reset_was_down: bool = false
 var impact_count: int = 0
 
 ## Validate selection before scene creation; only explicitly supported pairs activate experimental handling.
-func configure_selection(vehicle_id: String, world_id: String) -> bool:
+func configure_selection(vehicle_id: String, world_id: String, driver_id: String = "") -> bool:
 	if is_inside_tree() or Catalog.assess(vehicle_id, world_id).is_empty():
 		return false
+	if not driver_id.is_empty() and Drivers.driver(driver_id).is_empty():
+		return false
+	selected_driver_id = driver_id
 	selected_vehicle_id = vehicle_id
 	selected_world_id = world_id
 	return true
@@ -328,7 +333,7 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.17\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.18\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
 	hud.text += "\nRival shields: %d / %d / %d" % [combat.shields[1], combat.shields[2], combat.shields[3]]
 	if combat.is_disabled(0):
@@ -336,6 +341,8 @@ func update_hud() -> void:
 	elif combat.is_protected(0):
 		hud.text += "\nRestart protection: %.1fs" % combat.protection_time[0]
 	hud.text += "\nShutdowns: %d / %d / %d / %d" % [combat.shutdowns[0], combat.shutdowns[1], combat.shutdowns[2], combat.shutdowns[3]]
+	if not selected_driver_id.is_empty():
+		hud.text += "\nDriver: %s (bonuses not active)" % Drivers.driver(selected_driver_id)["name"]
 	if not selected_vehicle_id.is_empty():
 		hud.text += "\nSelection: %s / %s (%s) | Esc / View: menu" % [Catalog.vehicle(selected_vehicle_id)["name"], Catalog.world(selected_world_id)["name"], DriveProfiles.mode_label(selected_vehicle_id, selected_world_id)]
 		if experimental_handling:
