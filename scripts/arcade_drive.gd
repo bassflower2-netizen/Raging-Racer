@@ -78,3 +78,26 @@ func resolve_impact(normal: Vector2, restitution: float = 0.12, tangent_retentio
 	var tangent := velocity - unit * incoming
 	velocity = tangent * clampf(tangent_retention, 0.0, 1.0) - unit * incoming * clampf(restitution, 0.0, 1.0)
 	return incoming < -0.5
+
+## Equal-mass, planar, frictionless normal impulse. Restitution below one
+## dissipates normal kinetic energy; tangential motion is preserved.
+class ContactResponse:
+	var first: Vector2 = Vector2.ZERO
+	var second: Vector2 = Vector2.ZERO
+	var closing_speed: float = 0.0
+
+static func vehicle_contact(first_velocity: Vector2, second_velocity: Vector2, normal: Vector2, restitution: float = 0.18) -> ContactResponse:
+	var response := ContactResponse.new()
+	response.first = first_velocity
+	response.second = second_velocity
+	if normal.length_squared() < 0.000001:
+		return response
+	var unit := normal.normalized()
+	var relative_normal := (first_velocity - second_velocity).dot(unit)
+	if relative_normal >= 0.0:
+		return response
+	response.closing_speed = -relative_normal
+	var impulse := unit * (-(1.0 + clampf(restitution, 0.0, 1.0)) * relative_normal * 0.5)
+	response.first += impulse
+	response.second -= impulse
+	return response

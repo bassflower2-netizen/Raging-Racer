@@ -1,4 +1,4 @@
-# Windows x64 development build 0.0.11
+# Windows x64 development build 0.0.12
 This is an unsigned technical preview, not a commercial release. No installer or Godot editor required.
 1. Open the Actions tab of the Raging-Racer repository and choose a successful main run.
 2. Download the Raging-Racer-Windows-x64 artifact (GitHub login required). Extract the entire archive into one folder.
@@ -11,3 +11,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.10: larger grid spacing, traffic-aware passing lanes and extended physical-scene regression. The previous 0.0.9 export was blocked by a failed AI test. Use the latest successful run; 0.0.8 is the previously confirmed hardware baseline.
 
 0.0.11: fixed the test script type inference error; same gameplay as 0.0.10. Additional parse preflight and AI trace logs. The 0.0.10 export was also blocked. Use 0.0.8 until the new run succeeds.
+
+0.0.11 passed all CI checks and exported a Windows build. 0.0.12 adds two-way vehicle collision impulses and extended lap checks. Use 0.0.11 as latest confirmed build until 0.0.12 succeeds. No changes to the Xbox input code.

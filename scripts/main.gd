@@ -184,10 +184,7 @@ func step_race(delta: float, command: RaceInput.Command) -> void:
 	player.rotation.y = drive.heading
 	var hit := player.move_and_collide(Vector3(displacement.x, 0, displacement.y))
 	if hit != null:
-		var normal := hit.get_normal()
-		var planar_normal := Vector2(normal.x, normal.z)
-		if drive.resolve_impact(planar_normal):
-			impact_count += 1
+		resolve_contact(player, drive, hit)
 	if player.position.length() > 70.0:
 		reset_player()
 		update_hud()
@@ -213,10 +210,36 @@ func step_rival(i: int, delta: float) -> void:
 	rival.rotation.y = motor.heading
 	var hit := rival.move_and_collide(Vector3(displacement.x, 0, displacement.y))
 	if hit != null:
-		var normal := hit.get_normal()
-		motor.resolve_impact(Vector2(normal.x, normal.z))
+		resolve_contact(rival, motor, hit)
 	brain.observe_motion(previous, rival.position, delta)
 	director.record_motion(i + 1, previous, rival.position)
+
+## Godot supplies the normal pointing out of the contacted body.
+## Equal-mass arcade contacts use relative velocity; walls keep the existing response.
+func motor_for(body: Object) -> ArcadeDrive:
+	if body == player:
+		return drive
+	for i in range(rivals.size()):
+		if body == rivals[i]:
+			return rival_drives[i]
+	return null
+
+func resolve_contact(body: CharacterBody3D, motor: ArcadeDrive, hit: KinematicCollision3D) -> void:
+	var normal := hit.get_normal()
+	var planar_normal := Vector2(normal.x, normal.z)
+	var other_body := hit.get_collider()
+	var other_motor := motor_for(other_body)
+	if other_motor == null:
+		if motor.resolve_impact(planar_normal) and body == player:
+			impact_count += 1
+		return
+	if other_motor == motor:
+		return
+	var response := ArcadeDrive.vehicle_contact(motor.velocity, other_motor.velocity, planar_normal)
+	motor.velocity = response.first
+	other_motor.velocity = response.second
+	if response.closing_speed > 0.5 and (body == player or other_body == player):
+		impact_count += 1
 
 func update_camera(delta: float) -> void:
 	camera.position = camera.position.lerp(player.position + Vector3(17, 25, 17), 1.0 - exp(-5.0 * delta))
@@ -228,7 +251,7 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.11\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.12\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\n" + controls.diagnostic
 	if director.phase == RaceDirector.Phase.COUNTDOWN:
 		hud.text += "\nSTART IN %d" % ceili(director.remaining)

@@ -1,4 +1,4 @@
-# Prüfstand 0.0.11
+# Prüfstand 0.0.12
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -7,7 +7,7 @@
 - 0.0.7: Run 49413047610 erfolgreich (zusätzlich RaceDirector-Regression).
 - 0.0.6: Nutzer meldet keine Xbox-Steuerung unter Windows. Ursache unbestätigt; synthetische Tests bestanden zuvor.
 - 0.0.8: Run 49413501926 erfolgreich; Controller-Hotfix-Regression und Windows-Export bestanden. Praktische Rückmeldung: Xbox-Steuerung funktioniert jetzt. Ursächliche Einzeländerung nicht isoliert.
-- Windows-Start und grundsätzliche Xbox-Steuerung in 0.0.8 praktisch bestätigt. Keine getrennte Abnahme jeder Taste, Verbindungsmethode, Hotplug-Funktion oder weiterer Controller-Modelle; visuelle Qualität und Fahrgefühl nicht systematisch abgenommen. Gegner nutzen seit 0.0.9 das gemeinsame Fahrmodell; gegenseitige Impulse, zuverlässige Mehrfahrzeug-Recovery, vollständige Ergebnisliste und Abkürzungsfreiheit offen. Ranking zwischen Toren ist eine Näherung.
+- Windows-Start und grundsätzliche Xbox-Steuerung in 0.0.8 praktisch bestätigt. Keine getrennte Abnahme jeder Taste, Verbindungsmethode, Hotplug-Funktion oder weiterer Controller-Modelle; visuelle Qualität und Fahrgefühl nicht systematisch abgenommen. Gegner nutzen seit 0.0.9 das gemeinsame Fahrmodell; zuverlässige Mehrfahrzeug-Recovery, vollständige Ergebnisliste und Abkürzungsfreiheit offen. Ranking zwischen Toren ist eine Näherung.
 - Keine fremden Spielassets oder Originaldaten. Markenprüfung und juristische Freigabe offen.
 
 - 0.0.8 Dokumentationscommit 26df1843: Run 49413977094 erfolgreich.
@@ -15,4 +15,7 @@
 
 - 0.0.10: Ausweichfreiraum und Startabstand korrigiert, bisherige 3-s-Schwelle erhalten, 15-s-Mehrfahrzeugtest mit Gatefortschritt und Diagnose hinzugefügt. CI 49415582110 fehlgeschlagen: Typinferenzfehler im KI-Test; fünf vorherige Testgruppen bestanden. KI-Korrektur nicht dynamisch bewertet. Ursächliche Einzeländerung nicht nachgewiesen. Keine Impulsübertragung oder Waffen hinzugefügt. Controller unverändert.
 
-- 0.0.11: Testtypisierung, Parse-Preflight und begrenzte KI-Diagnose ergänzt; ursprüngliche Akzeptanzkriterien unverändert. Statisch geprüft; neuer CI-Lauf ausstehend. Keine neue Gameplay-Mechanik.
+- 0.0.11: Testtypisierung, Parse-Preflight und begrenzte KI-Diagnose ergänzt; ursprüngliche Akzeptanzkriterien unverändert. CI 49415817621 erfolgreich; Parse-Preflight, 15-s-KI-Test, übrige Regressionen, Szenenstart, Windows-Export und Artefakt-Upload bestanden.
+
+- 0.0.11 Messwerte nach 15 s: KI 0 = 73.127 m, nächstes Tor 3, 2 Recoveries; KI 1 = 203.575 m, Tor 0; KI 2 = 229.508 m, Tor 0; noch keine abgeschlossenen Runden in diesem Szenentest.
+- 0.0.12: Paarimpulse, echte Kontaktprüfung, Reset und 60-s-Langzeitregression statisch geprüft; CI ausstehend. Bisherige 3-s- und 15-s-Schwellen bleiben aktiv. Spieler ohne Fahrinput ist durch Stöße beweglich. Keine vollständige Mehrfahrzeug-Abnahme; Xbox-Code unverändert.

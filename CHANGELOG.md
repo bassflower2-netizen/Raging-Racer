@@ -68,3 +68,9 @@
 - CI 49415582110 fehlgeschlagen: Parserfehler "Cannot infer the type of distance variable" in test_rival_brain.gd. Fünf vorherige Regressionen bestanden; erweiterte KI-Szenenprüfung nicht ausgeführt, Export blockiert.
 - Szeneninstanz auf konkretes Szenenskript typisiert, Distanz und Fortschritt explizit typisiert. Alle bisherigen KI-Akzeptanzschwellen unverändert. Zustandsdiagnose zu fünf Zeitpunkten für alle drei Rivalen.
 - CI-Preflight prüft jedes Testskript explizit vor den Laufzeittests. Skill v0.1.10 ergänzt. Keine Änderung der KI-Algorithmen, Fahrphysik oder Controller-Steuerung; neuer Lauf ausstehend.
+
+## 0.0.12 — 2026-12-15
+- CI 49415817621 erfolgreich: alle Tests, Parse-Preflight, KI-Szenentest und Windows-Export. Nach 15 s: 73.127/203.575/229.508 m, nächste Tore 3/0/0, je 0 Runden; Recoveries 2/0/0.
+- Gegenseitiger planarer Normalimpuls für Fahrzeugkontakte mit gleicher Masse, Restitution 0.18; keine Reaktion auf trennende Kontakte. Wandkontakt bleibt unverändert. Spieler-Kollisionszähler zählt auch eingehende KI-Stöße.
+- Paarimpuls-Regression plus physischer Szenenkontakt und Resetprüfung; bisherige KI-Schwellen unverändert, zusätzlich echter Rundennachweis jedes Rivalen innerhalb 60 s. Spieler ohne Fahrinput kann jetzt durch Kontakt bewegt werden. Skill v0.1.11.
+- CI für 0.0.12 ausstehend. Kein Nachweis zuverlässiger vollständiger Drei-Runden-Rennen; keine Waffen und keine Änderung der Controller-Belegung.

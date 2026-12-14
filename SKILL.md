@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.10
+# GameBlamer Game Developer Skill v0.1.11
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -62,3 +62,8 @@
 - Alle Testskripte separat per Godot --headless --check-only --script prüfen. Erst anschließend die Laufzeitregressionen ausführen. Import allein reicht nicht aus, um alle ungenutzten Testskripte zu prüfen.
 - Parserfehler und fehlgeschlagene Laufzeitanforderungen getrennt behandeln. Bei Parserfehler zuerst Testinfrastruktur korrigieren, Gameplay nicht auf Basis nicht ausgeführter Tests ändern.
 - Bei wiederholten KI-Blockaden zeitlich begrenzte Zustandsprotokolle (Position, Heading, Geschwindigkeit, Spurziel, Recovery) zur Ursachenanalyse erfassen. Akzeptanzschwellen nicht abschwächen.
+
+## Fahrzeugkontakte und Mehrfahrzeugregression
+- Fahrzeug-Fahrzeug-Stoß aus relativer Normalgeschwindigkeit beider Motoren berechnen; bei trennenden Kontakten keine erneute Impulsübertragung. Gleiche Masse und gedämpfte Restitution sind vorläufige Arcade-Parameter; Wandreaktion getrennt lassen.
+- Paarimpulse auf beide Geschwindigkeiten anwenden, keine Teleports. Tangentialanteil, Impulserhaltung des isolierten Kontakts, Energiedämpfung, Gegenverkehr, trennende Kontakte und tatsächlichen Szenenkontakt prüfen. Die Fahrphysik begrenzt Geschwindigkeit im nächsten Schritt; die sequenzielle Szenenintegration ist keine vollständige Rigid-Body-Simulation.
+- 0.0.11: CI bestätigt 15-s-Szenentest (73.127/203.575/229.508 m), alle drei mit gültigen Toren; erster Rivale mit zwei Recoveries. Keine Gleichsetzung mit vollständigem Rennen. Alten Test behalten und zusätzlich jede KI auf mindestens eine echte Runde innerhalb 60 s prüfen, ohne Spielerfahrbefehle und ohne Fortschrittsmanipulation.

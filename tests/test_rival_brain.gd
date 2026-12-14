@@ -74,7 +74,7 @@ func run_tests() -> void:
 	await physics_frame
 	await physics_frame
 	var travelled: Array[float] = [0.0, 0.0, 0.0]
-	# Keep the player stationary as a real blocker. Track all three rivals and retain the original 3 m / 3 s regression.
+	# Player has no driving input; it starts as a real blocker but contacts can move it. Retain the original 3 m / 3 s regression.
 	for i in range(900):
 		var previous: Array[Vector3] = []
 		for rival in scene.rivals:
@@ -99,6 +99,23 @@ func run_tests() -> void:
 		print("AI 15s: id=", j, " travelled=", travelled[j], " gate=", entry.next_gate, " laps=", entry.laps, " recoveries=", scene.rival_brains[j].recoveries)
 		check(travelled[j] > 15.0, "rival %d travels meaningful distance" % j)
 		check(entry.next_gate != 1 or entry.laps > 0, "rival %d reaches first directed gate" % j)
+	# Continue the same race for 45 more simulated seconds.
+	for i in range(2700):
+		var before: Array[Vector3] = []
+		for rival in scene.rivals:
+			before.append(rival.position)
+		scene.step_race(DT, RaceInput.Command.new())
+		for j in range(scene.rivals.size()):
+			var distance: float = scene.rivals[j].position.distance_to(before[j])
+			travelled[j] += distance
+			check(distance < 0.65, "no rival teleport in extended race")
+		if i in [899, 1799, 2699]:
+			for j in range(scene.rivals.size()):
+				var entry: RaceProgress = scene.director.entries[j + 1]
+				print("AI extended tick=", i + 901, " id=", j, " travelled=", travelled[j], " gate=", entry.next_gate, " laps=", entry.laps, " recoveries=", scene.rival_brains[j].recoveries)
+		await physics_frame
+	for j in range(scene.rivals.size()):
+		check(scene.director.entries[j + 1].laps >= 1, "rival %d completes a real directed lap within 60 seconds" % j)
 	scene.reset_player()
 	check(scene.rivals[0].position.is_equal_approx(initial) and scene.rival_drives[0].velocity == Vector2.ZERO, "scene reset clears AI movement")
 	scene.queue_free()

@@ -11,14 +11,16 @@
 - [x] Physische Leitplanken und Fahrzeugkontakte mit Spieler-Aufprallreaktion implementiert (0.0.5; CI bestanden).
 - [x] Analoge Controller-Steuerung und geräteunabhängige Eingabe implementiert (0.0.6; CI bestanden).
 - [x] Controller-Hotfix 0.0.8: CI bestanden und Xbox-Steuerung im Windows-Praxistest bestätigt.
-- [ ] Einzelne Controller-Belegungen, Hotplug, weitere Modelle, gegenseitige Impulsreaktion und Fahrgefühltests.
+- [x] Gegenseitige Fahrzeugimpulse implementiert (0.0.12; CI ausstehend).
+- [ ] Einzelne Controller-Belegungen, Hotplug, weitere Modelle und Fahrgefühltests.
 - [x] Countdown, gestaffeltes Startfeld, individueller Torfortschritt, Rennzeit und Spielerplatzierung implementiert (0.0.7; CI bestanden).
 - [ ] Vollständige Ergebnisliste, robuste Streckenfortschrittsmessung und Abkürzungsprüfung.
 - Akzeptanz: drei gültige Runden möglich, keine Abkürzungen, stabiler Neustart.
 ## M2 — Combat-Racing Vertical Slice
-- [x] Drei fahrphysikgesteuerte Gegner, Kurvenvorschau, Ausweichentscheidung und Rückwärts-Recovery implementiert (0.0.9; physischer KI-Test fehlgeschlagen).
+- [x] Drei fahrphysikgesteuerte Gegner, Kurvenvorschau, Ausweichentscheidung und Rückwärts-Recovery implementiert (0.0.9; physischer KI-Test zunächst fehlgeschlagen, 0.0.11 bestätigt Korrektur).
 - [ ] KI-Hotfix 0.0.10: größere Ausweichabstände, Startabstände und 15-s-Szenentest; KI-Test wegen Parserfehler nicht ausgeführt.
-- [ ] 0.0.11: Testtypisierung und CI-Preflight korrigiert; erneute Ausführung aller bisherigen Akzeptanzkriterien ausstehend.
+- [x] 0.0.11: Testtypisierung, CI-Preflight und 15-s-KI-Regression bestanden (Run 49415817621).
+- [ ] 0.0.12: 60-s-Szenentest mit mindestens einer gültigen Runde je Rivalen; CI ausstehend.
 - [ ] Vollständige Mehrfahrzeugrennen, zuverlässiges Überholen, Deadlock-Recovery und Balancing.
 - Eigenständige Waffenmechaniken, Treffer, Schaden, Respawn.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
