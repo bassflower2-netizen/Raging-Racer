@@ -4,6 +4,7 @@ const ArcadeDrive = preload("res://scripts/arcade_drive.gd")
 const RaceInput = preload("res://scripts/race_input.gd")
 const RaceProgress = preload("res://scripts/race_progress.gd")
 const MainScene = preload("res://scenes/main.tscn")
+const RaceScene = preload("res://scripts/main.gd")
 const DT: float = 1.0 / 60.0
 var failures: int = 0
 
@@ -63,7 +64,7 @@ func run_tests() -> void:
 			break
 	check(progress.finished, "unobstructed AI completes a directed lap within 60 seconds")
 	# Exercise the actual colliding scene and unchanged input/countdown path.
-	var scene := MainScene.instantiate()
+	var scene: RaceScene = MainScene.instantiate() as RaceScene
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	var initial: Vector3 = scene.rivals[0].position
@@ -80,15 +81,21 @@ func run_tests() -> void:
 			previous.append(rival.position)
 		scene.step_race(DT, RaceInput.Command.new())
 		for j in range(scene.rivals.size()):
-			var distance := scene.rivals[j].position.distance_to(previous[j])
+			var distance: float = scene.rivals[j].position.distance_to(previous[j])
 			travelled[j] += distance
 			check(distance < 0.65, "no rival teleport during driving")
+		if i in [59, 179, 359, 599, 899]:
+			for j in range(scene.rivals.size()):
+				var rival: CharacterBody3D = scene.rivals[j]
+				var motor_state: ArcadeDrive = scene.rival_drives[j]
+				var brain_state: RivalBrain = scene.rival_brains[j]
+				print("AI trace tick=", i + 1, " id=", j, " position=", rival.position, " heading=", motor_state.heading, " velocity=", motor_state.velocity, " lane=", brain_state.lane, " target_lane=", brain_state.desired_lane, " stuck=", brain_state.stuck_time, " reverse=", brain_state.reverse_remaining)
 		if i == 179:
 			print("AI first 3s: displacement=", scene.rivals[0].position.distance_to(initial), " path=", travelled[0], " lane=", scene.rival_brains[0].lane, " recoveries=", scene.rival_brains[0].recoveries)
 			check(scene.rivals[0].position.distance_to(initial) > 3.0, "rival advances in physical scene")
 		await physics_frame
 	for j in range(scene.rivals.size()):
-		var entry = scene.director.entries[j + 1]
+		var entry: RaceProgress = scene.director.entries[j + 1]
 		print("AI 15s: id=", j, " travelled=", travelled[j], " gate=", entry.next_gate, " laps=", entry.laps, " recoveries=", scene.rival_brains[j].recoveries)
 		check(travelled[j] > 15.0, "rival %d travels meaningful distance" % j)
 		check(entry.next_gate != 1 or entry.laps > 0, "rival %d reaches first directed gate" % j)

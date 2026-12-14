@@ -1,4 +1,4 @@
-# Prüfstand 0.0.10
+# Prüfstand 0.0.11
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -13,4 +13,6 @@
 - 0.0.8 Dokumentationscommit 26df1843: Run 49413977094 erfolgreich.
 - 0.0.9: KI-Code und Integration statisch geprüft; isolierte Rundensimulation und Szenenbewegungstests erstellt. CI Run 49414671431 fehlgeschlagen: FAIL: rival advances in physical scene. Bisherige Tests und isolierte KI-Runde ohne Fehler; Windows-Export übersprungen.
 
-- 0.0.10: Ausweichfreiraum und Startabstand korrigiert, bisherige 3-s-Schwelle erhalten, 15-s-Mehrfahrzeugtest mit Gatefortschritt und Diagnose hinzugefügt. Statisch geprüft; neuer Lauf ausstehend. Ursächliche Einzeländerung nicht nachgewiesen. Keine Impulsübertragung oder Waffen hinzugefügt. Controller unverändert.
+- 0.0.10: Ausweichfreiraum und Startabstand korrigiert, bisherige 3-s-Schwelle erhalten, 15-s-Mehrfahrzeugtest mit Gatefortschritt und Diagnose hinzugefügt. CI 49415582110 fehlgeschlagen: Typinferenzfehler im KI-Test; fünf vorherige Testgruppen bestanden. KI-Korrektur nicht dynamisch bewertet. Ursächliche Einzeländerung nicht nachgewiesen. Keine Impulsübertragung oder Waffen hinzugefügt. Controller unverändert.
+
+- 0.0.11: Testtypisierung, Parse-Preflight und begrenzte KI-Diagnose ergänzt; ursprüngliche Akzeptanzkriterien unverändert. Statisch geprüft; neuer CI-Lauf ausstehend. Keine neue Gameplay-Mechanik.

@@ -31,6 +31,11 @@ jobs:
             if grep -Eq 'SCRIPT ERROR:|(^|[[:space:]])ERROR:|Parse Error:|FAIL:' "$RUNNER_TEMP/godot.log"; then return 1; fi
           }
           run_checked --editor --import
+          # Parse every test explicitly before executing any suite.
+          for script in tests/test_*.gd; do
+            echo "Checking $script"
+            run_checked --check-only --script "res://$script"
+          done
           run_checked --script res://tests/test_race_progress.gd
           grep -F 'PASS: race progress tests' "$RUNNER_TEMP/godot.log"
           run_checked --script res://tests/test_arcade_drive.gd

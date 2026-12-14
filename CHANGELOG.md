@@ -63,3 +63,8 @@
 - Mögliche Ursache: Ausweichziel +/-2.35 m bietet gegen mittig stehendes Fahrzeug weniger Abstand als 2.70 m kombinierter Kollisionsradius. Größere Startabstände, verkehrsabhängige Spurauswahl bis +/-3.4 m, kürzere Vorschau beim Ausweichen und frühere Temporeduktion.
 - Ursprüngliche 3-m/3-s-Prüfung beibehalten, 15-s-Szenentest für alle drei Rivalen mit realen Gatefortschritten und Diagnose ergänzt. Skill v0.1.9.
 - Neue CI-Ausführung ausstehend. Impulsübertragung und Waffen bewusst zurückgestellt, bis KI-Basis stabil ist. Controller unverändert.
+
+## 0.0.11 — 2026-12-15
+- CI 49415582110 fehlgeschlagen: Parserfehler "Cannot infer the type of distance variable" in test_rival_brain.gd. Fünf vorherige Regressionen bestanden; erweiterte KI-Szenenprüfung nicht ausgeführt, Export blockiert.
+- Szeneninstanz auf konkretes Szenenskript typisiert, Distanz und Fortschritt explizit typisiert. Alle bisherigen KI-Akzeptanzschwellen unverändert. Zustandsdiagnose zu fünf Zeitpunkten für alle drei Rivalen.
+- CI-Preflight prüft jedes Testskript explizit vor den Laufzeittests. Skill v0.1.10 ergänzt. Keine Änderung der KI-Algorithmen, Fahrphysik oder Controller-Steuerung; neuer Lauf ausstehend.

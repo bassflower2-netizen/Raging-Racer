@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.9
+# GameBlamer Game Developer Skill v0.1.10
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -56,3 +56,9 @@
 - Ausweichabstand anhand der Summe der Kollisionsradien plus Reserve auslegen. Nicht nur Zielspur, sondern auch belegte Nachbarspuren und tatsächliche Querposition berücksichtigen.
 - Test mit stehendem Spieler als Blocker beibehalten, mehrere Gegner und bestätigte Checkpoints prüfen. Eine Wegstrecke allein beweist keinen Rennfortschritt.
 - 0.0.9: isolierte KI-Runde bestand, physische Szene nicht. Unzureichende seitliche Freigängigkeit ist eine Codehypothese, nicht isoliert bewiesene Ursache. Änderungen erst nach erneutem CI als bestanden markieren.
+
+## GDScript-Typisierung und Test-Preflight
+- Bei PackedScene.instantiate() die bekannte konkrete Szenenskriptklasse per preload und as typisieren, wenn Tests eigene Szenenfelder verwenden. Typinferenz mit := nicht über untypisierte Node-/Variant-Zugriffe erzwingen; Ergebnis- und Elementtypen explizit deklarieren.
+- Alle Testskripte separat per Godot --headless --check-only --script prüfen. Erst anschließend die Laufzeitregressionen ausführen. Import allein reicht nicht aus, um alle ungenutzten Testskripte zu prüfen.
+- Parserfehler und fehlgeschlagene Laufzeitanforderungen getrennt behandeln. Bei Parserfehler zuerst Testinfrastruktur korrigieren, Gameplay nicht auf Basis nicht ausgeführter Tests ändern.
+- Bei wiederholten KI-Blockaden zeitlich begrenzte Zustandsprotokolle (Position, Heading, Geschwindigkeit, Spurziel, Recovery) zur Ursachenanalyse erfassen. Akzeptanzschwellen nicht abschwächen.

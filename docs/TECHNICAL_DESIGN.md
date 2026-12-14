@@ -3,7 +3,7 @@ Godot 4.5.1 Standard (gepinnt, nicht als aktuellste Version behauptet), GDScript
 - scenes/main.tscn: Einstieg.
 - scripts/main.gd: prozedurale Szene, Eingabe, Kamera, fahrphysikgesteuerte Gegner; später aufteilen in Track, Vehicle, RaceDirector und HUD.
 - scripts/rival_brain.gd: Segmentprojektion und metrische Vorschau, drei Tempo-/Spurprofile, einfache Hindernis- und Recovery-Regeln, Ausweichspuren +/-3.4 m mit Freiraumbewertung gegen erkannte Fahrzeuge; gestaffelte Startpositionen bei -4/-8/-12 Streckensegmenten. Drei unabhängige ArcadeDrive-Instanzen; keine Teleports während des Rennens.
-- tests/test_rival_brain.gd: isolierte Rundensimulation, Hindernis-/Recovery-Entscheidungen, 3-s-Regression und 15-s-Szenentest mit stationärem Spieler und allen drei Gegnern.
+- tests/test_rival_brain.gd: isolierte Rundensimulation, Hindernis-/Recovery-Entscheidungen, 3-s-Regression und 15-s-Szenentest mit stationärem Spieler und allen drei Gegnern; explizite Szenenskript-/Werttypen und zeitlich begrenzte KI-Zustandslogs.
 - scripts/race_input.gd: typisierte Fahranweisung, Tastatur-/Standardgamepad-Mischung, kontinuierliche Totzonen, aktivitätsbasierte Auswahl eines Controllers, begrenzter Xbox-/XInput-Namensfallback für unbekannte Zuordnung, lokaler Diagnose-HUD mit Rohwerten und letztem Event. Keine Garantie für unbekannte Rohbelegungen.
 - tests/test_race_input.gd: synthetische Normalisierungs-, Auswahl-, Mischungs- und Fahrmodellintegrationstests; kein Hardwaretest.
 - scripts/arcade_drive.gd: eigenständiges planares Geschwindigkeitsmodell mit longitudinaler Beschleunigung, lateraler Dämpfung und geschwindigkeitsabhängiger Lenkung; Integration über CharacterBody3D.move_and_collide; gedämpfte planare Aufprallreaktion. Statische Leitplanken Layer 1, Fahrzeuge Layer 2, rotationsinvariante Zylinderhüllen.
@@ -13,5 +13,5 @@ Godot 4.5.1 Standard (gepinnt, nicht als aktuellste Version behauptet), GDScript
 - scripts/race_director.gd: Countdown, Rennuhr, separate Fortschrittsinstanzen, Zielreihenfolge, Live-Platzierung und Spielerfinish.
 - tests/test_race_director.gd: Zustands-, Reihenfolge- und Szenenintegrationstests.
 - tests/test_race_progress.gd: Headless-Selbsttest.
-- .github/workflows/ci.yml: Import, Regression und Start auf Standard-Linux-Runner. Nach bestandenem Smoke-Test Export mit gepinnter 4.5.1-Standardvorlage, getrennte EXE/PCK, CI-Artefakt mit Lizenzdateien und Prüfsummen. Kein Signieren oder Installer; kein nativer ARM64-Build.
+- .github/workflows/ci.yml: Import, Testskript-Parse-Preflight, Regression und Start auf Standard-Linux-Runner. Nach bestandenem Smoke-Test Export mit gepinnter 4.5.1-Standardvorlage, getrennte EXE/PCK, CI-Artefakt mit Lizenzdateien und Prüfsummen. Kein Signieren oder Installer; kein nativer ARM64-Build.
 Grenzen: vereinfachte Kollisionshüllen, keine gegenseitige Impulsübertragung, Platzierung zwischen Toren approximiert per Sehnenprojektion, keine vollständige Ergebnisliste nach Spielerfinish; Torlogik erkennt kein Verlassen der Strecke zwischen zwei gültigen Toren.

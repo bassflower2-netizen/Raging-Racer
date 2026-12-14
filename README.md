@@ -1,7 +1,7 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.10 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.11 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
@@ -11,7 +11,7 @@ Eigenständige Arcade-Fahrdynamik mit seitlicher Trägheit, Geschwindigkeitslenk
 Nach erfolgreichem Main-Workflow unter Actions das Artefakt Raging-Racer-Windows-x64 herunterladen und vollständig entpacken; EXE und PCK zusammenlassen. Siehe docs/WINDOWS_BUILD.md. Kein kommerzielles Release.
 
 ## Tests
-GitHub Actions: Import, Rundenlogik-Regressionstest und Headless-Szenenstart. Headless-Tests einschließlich Controller-Hotfix-Regression und Windows-x64-Export für 0.0.8 bestanden (Runs 49413501926 und 49413977094). KI-Regression 0.0.9 scheiterte an physischer Szenenbewegung (Run 49414671431); 0.0.10 erweitert Ausweichabstand, Verkehrsbewertung, Startabstände und Tests. Neuer Lauf ausstehend. Die Platzierung zwischen Toren ist eine Näherung; bei Spielerfinish wird der Lauf eingefroren. Details in docs/TEST_STATUS.md.
+GitHub Actions: Import, Rundenlogik-Regressionstest und Headless-Szenenstart. Headless-Tests einschließlich Controller-Hotfix-Regression und Windows-x64-Export für 0.0.8 bestanden (Runs 49413501926 und 49413977094). KI-Regression 0.0.9 scheiterte an physischer Szenenbewegung (Run 49414671431); 0.0.10 erweitert Ausweichabstand, Verkehrsbewertung, Startabstände und Tests. 0.0.10 scheiterte am Typinferenzfehler im KI-Test (Run 49415582110); 0.0.11 korrigiert die Testtypisierung, ergänzt Typprüfungen und KI-Diagnose. Neuer Lauf ausstehend. Die Platzierung zwischen Toren ist eine Näherung; bei Spielerfinish wird der Lauf eingefroren. Details in docs/TEST_STATUS.md.
 
 ## Entwicklung und Rechte
 Siehe AGENTS.md, SKILL.md, docs/ROADMAP.md und rules/intellectual_property.md.
