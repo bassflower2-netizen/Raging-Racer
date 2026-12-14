@@ -7,3 +7,5 @@
 - Git: kleine nachvollziehbare Commits; keine ROMs, Geheimnisse oder geschützte Originalassets einchecken. Keine fremden Projekte überschreiben.
 - Öffentliche Entwicklungscommits sind erlaubt. Keine kommerziellen Releases ohne Nutzerfreigabe und Rechteprüfung.
 - Vor jedem Commit öffentliche Weitergaberechte prüfen; keine Projektlizenz ohne ausdrückliche Entscheidung.
+
+- Verbindlichen Nutzerkatalog docs/VEHICLES_AND_WORLDS.md vor Fahrzeug-, Strecken-, Waffen-, KI- und Grafikänderungen lesen. Keine Identitäts- oder Ausstattungsänderung ohne Nutzerentscheidung; Prototypen ausdrücklich vom Zielumfang trennen.

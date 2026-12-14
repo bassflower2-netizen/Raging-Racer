@@ -19,3 +19,6 @@ Grenzen: vereinfachte Kollisionshüllen, sequenzielle, approximative Fahrzeugkon
 scripts/arc_pulse.gd: getrennte Kampfzustände, typisierte Feueranweisung, PhysicsDirectSpaceState3D-Ray-Sweep mit Besitzer-RID-Ausschluss, Schildwerte und Reset, eigene primitive Energieeffekte. tests/test_arc_pulse.gd: physische Treffer-, Barriere-, Reichweiten- und Zustandsregression. Zerstörung und KI-Kampf fehlen.
 
 0.0.14: ArcPulse verwaltet zusätzlich Ausfall-/Schutzzeiten und Ausfallzähler pro Fahrzeug. Main überspringt Offline-Motor/Checkpoint-Updates und behandelt Offline-Kontakt als Wandreaktion. Neustart ohne Positionsänderung; einfacher Warnmarker aus eigener Geometrie. tests/test_vehicle_lifecycle.gd prüft Zustandsmathematik und Szene. Keine KI-Waffen oder physische Zerstörung.
+
+## Zielarchitektur gemäß Nutzerkanon
+Fahrzeugdefinitionen und Planeten-/Oberflächenprofile getrennt mit stabilen IDs V01–V12/P01–P12; gemeinsame Fahr- und Waffen-Schnittstellen, pro Fahrzeug austauschbare Antriebs-, Schutz- und Ausstattungsprofile. Später Gravitation, Wind, Wasser, Temperatur, Korrosion, Sicht und Höhenbewegung implementieren. Bestehende planare Regressionen als neutrale Testfixture erhalten. Keine bereits implementierten Profile behaupten. Maßgeblich: docs/VEHICLES_AND_WORLDS.md.

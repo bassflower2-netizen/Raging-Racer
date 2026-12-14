@@ -87,3 +87,7 @@
 - 0.0.13 CI 49416748850: alle Regressionen und Windows-Export bestanden; Artefakt-Upload bei erster Prüfung noch aktiv.
 - Bei null Schild 2.5 s stationärer Systemausfall, sichtbarer Warnmarker, kein Fahren/Feuern/Torfortschritt, weiterhin fester Kollisionskörper. Automatischer Neustart am selben Ort, 100 Schild und 1 s Trefferschutz. Kein physisches Zerstörungsmodell, keine KI-Waffen. Werte vorläufig.
 - Lifecycle-Regression für Zustände, Timer, Schutz, Reset und Szenenintegration. Skill v0.1.13. Neuer CI-Lauf ausstehend; keine Eingabeänderung.
+
+### Verbindlicher Fahrzeug-/Weltenkanon (2026-12-15)
+- Zwölf Nutzerfahrzeuge, zwölf Heimatwelten, individuelle Antriebe, Optik, offensive und defensive Ausstattung in docs/VEHICLES_AND_WORLDS.md festgeschrieben; P01 neutraler öffentlicher Arbeitscode wegen Namensrisiko. Bildreferenz verbleibt im Chat.
+- AGENTS, Skill v0.1.14, Game Design, Technik, Combat-Spezifikation und Roadmap auf Nutzerkanon ausgerichtet. Konkrete 12×12-Balance, Sondertraversierung und Asset-Freigaben offen. Nur Dokumentation; keine Gameplay-/Versionsänderung, kein neuer Testlauf erforderlich.

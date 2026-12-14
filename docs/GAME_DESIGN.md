@@ -3,7 +3,7 @@
 Eigenständiges 3D-Arcade-Combat-Racing, Windows zuerst, isometrisch orientierte Kamera, eigener Code und eigene Inhalte. Öffentliches Entwicklungsrepository. Arbeitstitel vor Markenfreigabe.
 
 ## Vorgeschlagene kreative Richtung
-Eine illegale Motorsportliga in stillgelegten Industrie- und Bergbaukomplexen einer fiktiven Zukunft. Lesbare, kantige Kampfwagen; markante Warnlackierungen und eigenständige Streckenarchitektur. Kein fremdes Franchise, keine übernommenen Namen oder Handlung.
+Eine futuristische Motorsportliga auf zwölf extremen Welten gemäß verbindlichem Nutzerkatalog. Industrie- und Bergbaukomplexe sind mögliche Teilumgebungen, nicht alleinige Weltvorgabe. Lesbare, kantige Kampfwagen; markante Warnlackierungen und eigenständige Streckenarchitektur. Kein fremdes Franchise, keine übernommenen Namen oder Handlung.
 
 ## Kernschleife
 Rennen vorbereiten → Fahrzeuge konfigurieren → fahren und taktisch kämpfen → Resultat → Belohnungen und neue Konfigurationen. Fokus auf Geschwindigkeit, kurze Entscheidungen und Überholmanöver. Vorgeschlagene Differenzierung: kontrollierbare Risikoenergie (Rage), die bei riskanten Manövern steigt und für offensive oder defensive Fähigkeiten genutzt werden kann. Die konkreten Regeln und Balancewerte werden unabhängig erprobt.
@@ -16,3 +16,6 @@ Alle Strecken, Fahrzeuge, Namen, UI, Musik, Effekte und Regeln in ihrer konkrete
 
 ## Combat-Entwurf
 Erste eigenständige Mechanik: Arc Pulse, ein fiktiver vorwärts gerichteter Energieimpuls mit sichtbarem Projektil und Abklingzeit. Erst Schildtreffer und Rückmeldung, danach Zerstörung, Wiedereinstieg, KI-Kampf und Rage. Vorläufige Regeln und Abnahmekriterien in docs/COMBAT_DESIGN.md; Umsetzung erst nach erfolgreicher KI-/Kollisionsregression.
+
+## Verbindlicher Nutzerkanon (2026-12-15)
+Die zwölf Fahrzeuge und zwölf Welten in docs/VEHICLES_AND_WORLDS.md ersetzen den offenen Fahrzeug-/Weltentwurf. Die Heimatwelt-Eignung und die individuelle Ausstattung sind zentral für Fahrzeugwahl und Rennstrategie. Alle übrigen konkreten Balancing- und Kampagnenregeln bleiben Vorschläge.

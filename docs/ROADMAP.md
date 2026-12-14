@@ -26,12 +26,14 @@
 - [x] Arc-Pulse-Projektil, Feuersteuerung, Schildtreffer und HUD implementiert (0.0.13; Regression und Export bestanden).
 - [ ] Praktischer Test von F/X und sichtbaren Treffern.
 - [x] Vorläufiger Fahrzeug-Lifecycle mit stationärem Systemausfall und automatischem Neustart (0.0.14; CI ausstehend).
-- [ ] Zerstörungseffekte, KI-Kampf und Rage separat entwickeln.
+- [ ] Zerstörungseffekte, KI-Kampf und Rage separat entwickeln; KI und Kampfschnittstellen für individuelle Fahrzeugausrüstung auslegen.
+- [x] Nutzerkanon: zwölf Fahrzeugidentitäten und zwölf Heimatwelten verbindlich dokumentiert.
+- [ ] Datengesteuerte Fahrzeug-/Weltprofile und erste unterschiedliche Antriebs-/Ausstattungsprofile; neutrale Greybox-Regression erhalten.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.
 ## M3 — Moderner Grafikstil
-- Neue Fahrzeugmodelle, modularer Streckenbau, Beleuchtung, Partikeleffekte, Sound.
+- Zwölf kanongetreue Fahrzeugmodelle, modulare Streckenarchitektur für zwölf Welten, Beleuchtung, Partikel, Sound. Referenzabgleich je Fahrzeug.
 - Grafische Qualität und Spielgefühl anhand des Vertical Slice freigeben lassen.
 ## M4 — Grundspiel
-- Fahrzeugauswahl, Upgrades, Kampagne, mehrere Strecken, Balancing, Speichern.
+- Fahrzeugauswahl, Upgrades, Kampagne, zwölf Welten, 12×12-Kompatibilitäts- und Balancing-Prüfung, Speichern.
 - Windows-Export, Performance-Test, Regressionstests und dokumentierte Asset-Rechte.

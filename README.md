@@ -16,3 +16,6 @@ GitHub Actions: Import, Rundenlogik-Regressionstest und Headless-Szenenstart. He
 ## Entwicklung und Rechte
 Siehe AGENTS.md, SKILL.md, docs/ROADMAP.md und rules/intellectual_property.md.
 Keine Original-ROMs, extrahierten Daten, fremden Spielassets oder Zugangsdaten veröffentlichen. Keine Projektlizenz ohne ausdrückliche Entscheidung. Kein kommerzielles Release ohne Rechteprüfung und Freigabe.
+
+## Verbindlicher Zielumfang
+12 vom Nutzer definierte Fahrzeuge und 12 Heimatwelten mit unterschiedlichen Antrieben, offensiven/defensiven Ausstattungen und umweltabhängigen Vor-/Nachteilen. Siehe docs/VEHICLES_AND_WORLDS.md. Der derzeitige Vierfahrer-Greybox ist eine technische Testbasis, kein finaler Fahrzeugkatalog.

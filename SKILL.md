@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.13
+# GameBlamer Game Developer Skill v0.1.14
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -78,3 +78,9 @@
 - Ausfall, Wiederanlauf und Trefferschutz explizit pro Teilnehmer verwalten. Zeit ausschließlich während aktiver Rennphase fortschreiben; Überlauf zwischen Zuständen berücksichtigen.
 - Im ersten Prototyp an gleicher Position wieder aktivieren, keine Teleport-/Checkpoint-Gutschrift. Offline-Fahrzeug bleibt physisches Hindernis, bekommt keine Fahrbefehle und keine Impulse. Wiederholte Treffer verlängern den Ausfall nicht. Motor, KI-Recovery, Marker und Reset synchron halten.
 - Zustandswechsel, Mehrfachtreffer, Zeitgrenze, Schutz, Stillstand, fehlenden Torfortschritt und Reset sowohl isoliert als auch in der realen Szene prüfen. Optische Lesbarkeit und Balance separat praktisch testen. Kein automatischer Beweis vollständiger Rennen mit Kampf.
+
+## Nutzerverbindlicher Fahrzeug-/Weltenkanon
+- Vor jeder einschlägigen Entwicklungsiteration docs/VEHICLES_AND_WORLDS.md laden und gegen die geplante Änderung prüfen. Die zwölf definierten Fahrzeugidentitäten, zwölf Heimatwelten, Antriebe, Optik, offensive sowie defensive/Heckausrüstung sind verbindlicher Zielumfang.
+- Fahrzeug- und Umweltprofile datengesteuert und getrennt entwickeln; jede Kombination mit Vor-/Nachteilen betrachten. Balancing und Sondertraversierung als Vorschläge markieren und testen, nicht als Nutzerfestlegung ausgeben.
+- Gemeinsame Arc-Pulse- und Fahrphysiktests erhalten, aber nicht mit finaler Ausstattung gleichsetzen. Neue Kampf-KI muss auf fahrzeugspezifische Fähigkeiten ausgerichtet sein. Physik muss künftig Rad-, Ketten-, Kufen-, amphibische und Antigrav-Antriebe unterstützen.
+- Nutzertext ist maßgeblich bei Bildabweichungen; Originalkonzept nicht durch generierte Alternativen ersetzen. Arbeitsnamen und Asset-Rechte vor externer Vermarktung prüfen. Kein Upload ungeklärter Bildreferenzen ins öffentliche Repo.
