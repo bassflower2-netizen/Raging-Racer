@@ -36,7 +36,7 @@
 - [x] Fahrer-/Fahrzeug-/Umwelt-Komposition für Spieler und KI, alle sechs Werte aktiv (0.0.19; CI bestanden); neutrale Referenz erhalten.
 - [x] Autonome KI-Feuerentscheidung mit gemeinsamen Arc-Pulse-Regeln (0.0.20; CI bestanden).
 - [ ] Vollständige Rennen unter Beschuss, praktische Fahrer-/Kampf-Balance, individuelle Loadouts.
-- [x] Sechs planare Chassis auf fünf Oberflächen (30 Paare), Eis/Schlamm/Asche (0.0.21; CI ausstehend).
+- [x] Sechs planare Chassis auf fünf Oberflächen (30 Paare), Eis/Schlamm/Asche (0.0.21; CI durch Initialisierungsfehler blockiert).
 - [ ] Fahrgefühl und Rennbalance praktisch abnehmen; weitere Chassis, Oberflächen, Spezialantriebe, Lava-/Temperaturgefahren und individuelle Ausstattung entwickeln.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.
@@ -46,3 +46,5 @@
 ## M4 — Grundspiel
 - Fahrzeugauswahl, Upgrades, Kampagne, zwölf Welten, 12×12×12-Fahrer-/Fahrzeug-/Welten-Kompatibilitäts- und Balancing-Prüfung, Speichern.
 - Windows-Export, Performance-Test, Regressionstests und dokumentierte Asset-Rechte.
+
+- [ ] 0.0.22: typisierte Szeneninitialisierung korrigiert; erneute vollständige Regression ausstehend.

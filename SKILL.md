@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.22
+# GameBlamer Game Developer Skill v0.1.23
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -121,3 +121,6 @@
 ## Erweiterte Oberflächenprofile
 - Explizite kartesische Profile schrittweise erweitern, alte Werte als Regression erhalten. Basis und Modifier nicht vermischen; nicht vorhandene Paare sicher als neutral zurückgeben. Gleiche Komposition für Fahrer und KI. KI-Chassis je Testwelt explizit wählen und im HUD nennen.
 - 0.0.21: sechs Chassis × fünf Oberflächen, 30 Paare / 360 Fahrertripel; übrige 1368 Tripel neutrale Basis. Eistraktion, Sumpf und Asche zunächst nur als planare Motorparameter, keine Behauptung über implementierte Kufen-/Ketten-/Lava-/Temperaturmechanik. Alle 30 Tempodeckel, qualitative Heimatspezialisierung, Seitengleitverhalten, reale Szene und Reset prüfen. Vollständiges Rennbalancing separat.
+
+## Typisierte Arrays bei Szeneninitialisierung
+- Leere Fallbacks nicht per untypisiertem [] aus einem ternären Ausdruck an Array[String] zuweisen. Typisierte Liste mit clear() leeren und mit assign() aus validierten IDs füllen. Beide Initialisierungspfade (direkte neutrale Szene und nicht unterstützte Menüauswahl) explizit testen, einschließlich nachfolgender Kampfkonfiguration. Ein PASS-Text allein genügt nicht, wenn das Log SCRIPT ERROR enthält.

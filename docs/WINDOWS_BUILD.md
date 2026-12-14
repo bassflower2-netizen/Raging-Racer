@@ -31,3 +31,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.20: AI rivals now fire Arc Pulse at opponents in menu-started driver races when the first contact straight ahead is an eligible racer. They use their own driver cooldown and damage; no change to driving or firing controls. Shot counts appear in HUD. The direct race fixture remains driving-only for AI. New regression and practical combat balancing pending.
 
 0.0.21: six chassis (Dune-Viper, Cryo-Fang, Mire-Crusher, Magma-Breaker, Canyon-Wraith, Neon-Bastion) now have experimental planar handling on five surfaces (sand, ice, mud, volcanic ash, gravel). 30 specific pairs; all remaining choices retain neutral handling plus driver bonuses. The same test geometry and placeholder models remain. No actual lava damage, skid/track simulation or special propulsion yet. New tests pending.
+
+0.0.21 export blocked by typed-array initialization error. 0.0.22 fixes the fallback without changing handling values. Use confirmed 0.0.20 until new CI succeeds.

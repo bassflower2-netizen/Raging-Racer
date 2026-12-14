@@ -18,6 +18,23 @@ func _initialize() -> void:
 	call_deferred("run_tests")
 
 func run_tests() -> void:
+	# Explicit neutral and unsupported selections exercise the typed-array fallback.
+	for pair in [["", ""], ["V06", "P06"]]:
+		var neutral: Race = RaceScene.instantiate() as Race
+		if not String(pair[0]).is_empty():
+			check(neutral.configure_selection(pair[0], pair[1], "D06"), "unsupported selection remains valid")
+		root.add_child(neutral)
+		neutral.set_physics_process(false)
+		check(not neutral.experimental_handling and neutral.rival_vehicle_ids.is_empty(), "neutral has empty typed rival vehicle list")
+		check(neutral.combat.shields.size() == 4, "neutral initialization reaches combat configuration")
+		check(neutral.rival_drives[0].mass == 1500.0, "neutral rival retains baseline mass")
+		if not String(pair[0]).is_empty():
+			check(is_equal_approx(neutral.drive.road_speed, Drive.ROAD_SPEED * 1.25), "unsupported pair retains driver bonus")
+			check(neutral.combat.shields[0] == 105, "unsupported pair retains driver shield bonus")
+		else:
+			check(neutral.combat.shields[0] == 100 and neutral.drive.road_speed == Drive.ROAD_SPEED, "direct fixture unchanged")
+		neutral.queue_free()
+		await process_frame
 	var supported := 0
 	for v: Dictionary in Catalog.vehicles():
 		for w: Dictionary in Catalog.worlds():

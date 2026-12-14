@@ -133,3 +133,7 @@
 - CI 49423158583 erfolgreich: 14 Testgruppen, Windows-Export und Upload.
 - Cryo-Fang, Mire-Crusher und Magma-Breaker als neue planare Chassis-Profile; Glacies, Bog-Prime und Vulcanis als Eis-/Schlamm-/Aschemodifier. Sechs Chassis auf fünf Oberflächen (30 Paare), vorherige sechs Werte unverändert, 360 spezifische Fahrertripel/1368 neutrale Basis. Eigene vorläufige Zahlen, keine Änderung der 72 Fahrerwerte oder kanonischer Fahrzeugidentitäten.
 - Neue Welten erhalten drei passende KI-Testchassis, alte Welten behalten bisherige KI-Chassis. HUD zeigt Chassis. Erweiterte Oberflächenregression; Skill v0.1.22. CI ausstehend. Keine Spezialantriebe, Hitze/Lava, neuen Modelle/Strecken oder vollständige Kampf-Rennabnahme.
+
+## 0.0.22 — 2026-12-15
+- CI 49423702841 fehlgeschlagen: SCRIPT ERROR in main.gd:174, untypisiertes leeres Array an Array[String] zugewiesen. Runden- und Motorregression bestanden; Kollisionstest meldete PASS trotz Initialisierungsfehler, CI blockierte korrekt. Neue Oberflächenregression noch nicht ausgeführt, kein Windows-Export.
+- Typisierte Rivalen-ID-Liste explizit clear()/assign() statt ternärem []-Fallback. Zusätzliche Szenentests für direkten Neutralstart und nicht unterstützte Auswahl mit aktiven Fahrerboni; bisherige 30-Paar-/360-Tripel-Anforderungen und alle Werte unverändert. Skill v0.1.23. CI ausstehend; keine neue Gameplay-Mechanik.

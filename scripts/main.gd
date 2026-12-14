@@ -171,7 +171,9 @@ func apply_handling_profiles() -> void:
 	drive.configure(DriverProfiles.driving(p, selected_driver_id))
 	rival_driver_ids = DriverProfiles.rival_ids(selected_driver_id, rival_drives.size())
 	var combat_profiles: Array[Dictionary] = [DriverProfiles.combat(selected_driver_id)]
-	rival_vehicle_ids = DriveProfiles.rivals_for(selected_world_id) if experimental_handling else []
+	rival_vehicle_ids.clear()
+	if experimental_handling:
+		rival_vehicle_ids.assign(DriveProfiles.rivals_for(selected_world_id))
 	for i in range(rival_drives.size()):
 		var rival_profile: Dictionary = DriveProfiles.resolve(rival_vehicle_ids[i], selected_world_id) if experimental_handling else {}
 		rival_drives[i].configure(DriverProfiles.driving(rival_profile, rival_driver_ids[i]))
@@ -355,7 +357,7 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.21\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.22\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
 	if ai_combat_enabled:
 		hud.text += "\nShots: you %d | rivals %d / %d / %d" % [combat.fired_by[0], combat.fired_by[1], combat.fired_by[2], combat.fired_by[3]]
