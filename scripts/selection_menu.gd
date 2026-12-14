@@ -35,7 +35,7 @@ func _ready() -> void:
 	heading.add_theme_font_size_override("font_size", 32)
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.23"
+	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.24"
 	column.add_child(subtitle)
 	var fields := HBoxContainer.new()
 	fields.add_theme_constant_override("separation", 20)
@@ -61,7 +61,7 @@ func _ready() -> void:
 	details.add_theme_font_size_override("normal_font_size", 19)
 	column.add_child(details)
 	var warning := Label.new()
-	warning.text = "72 Fahrprofile: neun Chassis auf acht Oberflächen, neu Corrosia, Baryon und Mycelia. Nur planare Fahrwerte, keine Säure-, Höhen- oder Hinderniseffekte. Andere Kombinationen: neutrale Basis. Fahrerboni und KI-Kampf aktiv in beiden Modi. Immer dieselbe Teststrecke und Platzhaltermodelle."
+	warning.text = "144 Fahrprofile: alle zwölf Chassis auf zwölf Weltprofilen. Nur planare Fahrwerte, keine Wasserfahrt, Schwebe-, Höhen-, Säure- oder Hindernismechanik. Fahrerboni und KI-Kampf aktiv. Immer dieselbe Teststrecke und Platzhaltermodelle."
 	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	warning.modulate = Color("ffce79")
 	column.add_child(warning)

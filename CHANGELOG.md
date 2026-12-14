@@ -142,3 +142,8 @@
 - CI 49423974907 erfolgreich: 15 Testgruppen inklusive erweiterter Oberflächen und neutraler Initialisierung, Windows-Export/Upload bestanden.
 - V07 Acid-Runner, V08 Gravity-Titan, V09 Spore-Stalker und P07 Corrosia, P08 Baryon, P09 Mycelia als planare Profile ergänzt. 72 Paare, 864 spezifische Fahrertripel und 864 neutrale Basis. Alle bisherigen 30 Paare und Fahrerwerte unverändert. Neue Welten erhalten drei passende KI-Chassis. Neue vorläufige Balanceparameter, keine realen Schadens-, Höhen- oder Bewuchsmechaniken.
 - Erweiterte Regression mit allen 72 Tempodeckeln und sechs neuen Heimatwelt-Szenen insgesamt; Skill v0.1.24. CI ausstehend. Keine neuen Modelle, Strecken oder Waffen.
+
+## 0.0.24 — 2026-12-15
+- 0.0.23: alle 15 Testgruppen, Windows-Export und Upload bestanden (Run 49424362294).
+- V05 Hydro-Dart, V06 Gale-Phantom, V11 Zero-G Striker sowie P05/P06/P11/P12 ergänzt. Alle 144 kanonischen Paare haben planare Fahrwerte; 1728 Fahrertripel, keine neutrale Basis für gültige Auswahl. Alle vorherigen 72 Paare und 72 Fahrerwerte unverändert. Neue KI-Chassis je Welt.
+- Erweiterte Tests prüfen alle Tempodeckel und vier neue Heimatwelt-Szenen; bisherige Fallback-Tests auf direkten neutralen Start und unbekannte IDs umgestellt, da alle kanonischen Paare vorhanden sind. Menütest erwartet Wind-Planarprofil. Skill v0.1.25. CI ausstehend. Keine tatsächliche Wasserfahrt, Schweben, Windkräfte, Gravitation, neuen Modelle oder Strecken.

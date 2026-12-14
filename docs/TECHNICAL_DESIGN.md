@@ -43,3 +43,5 @@ Kanonische unabhängige Definitionen in data/drivers.json, docs/DRIVERS.md; stab
 0.0.22: Main leert rival_vehicle_ids explizit und übernimmt nur bei aktivem Profil validierte IDs per assign(); vermeidet untypisierte Array-Fallbacks. Erweiterte Szenentests prüfen neutrale und nicht unterstützte Auswahl inklusive Motor- und Schildwerten. Keine Änderung der Fahrparameter.
 
 0.0.23: CHASSIS/SURFACES um V07/V08/V09 und P07/P08/P09 erweitert, vorherige 30 Paare unverändert. 72 explizite Kombinationen, KI-Chassis per Welt, Fahrerkomposition unverändert. Corrosia/Baryon/Mycelia nur planare Motorparameter; keine tatsächliche Gravitation, Säureschäden oder Bewuchsinteraktion. Testmatrix und Szenenregression erweitert.
+
+0.0.24: CHASSIS und SURFACES vollständiges kartesisches 12×12-Produkt, alle bisherigen 72 Paare numerisch unverändert. Neue planare Labels und KI-Chassis, kein Spezialantrieb oder neue Geometrie. Fahrerkomposition unverändert; alle 1728 gültigen Tripel haben spezifische Basiswerte. Direkter Neutralstart und unbekannte IDs bleiben geprüft. Testmatrix und vier zusätzliche Szenen; CI ausstehend.

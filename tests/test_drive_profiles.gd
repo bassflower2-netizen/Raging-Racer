@@ -23,8 +23,8 @@ func run_tests() -> void:
 	check(sand["speed"] > gravel["speed"], "desert buggy favors sand")
 	check(truck["speed"] > Profiles.resolve("V10", "P01")["speed"], "truck favors gravel")
 	check(sand["grip"] > street["grip"], "street car loses sand grip")
-	check(Profiles.resolve("V06", "P06").is_empty(), "special drive not falsely enabled")
-	check(Profiles.resolve("V01", "P06").is_empty(), "unsupported planet neutral")
+	check(Profiles.mode_label("V06", "P06") == "wind terrain planar profile", "special drive not falsely enabled")
+	check(Profiles.resolve("V01", "missing").is_empty(), "unsupported planet neutral")
 	var supported := 0
 	for v: String in ["V01", "V10", "V12"]:
 		for w: String in ["P01", "P10"]:

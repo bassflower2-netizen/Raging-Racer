@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.24
+# GameBlamer Game Developer Skill v0.1.25
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -128,3 +128,7 @@
 ## Erweiterung Corrosia, Baryon, Mycelia
 - 0.0.23: neun Chassis × acht Oberflächen vollständig kartesisch, 72 Paare und 864 Fahrertripel; 864 neutrale Basis. Alte 30 Paare unverändert. Explizite Testprofile für V07/V08/V09 und P07/P08/P09. Drei neue KI-Chassis auf diesen Welten. Vorhandene typisierte Initialisierung erhalten.
 - Kanonische 3× Gravitation auf Baryon nicht mit tatsächlicher Höhenphysik verwechseln; nur vorläufige planare Antriebs-/Grip-Nachteile. Korrosionsschäden und Bewuchsinteraktion nicht als implementiert ausgeben. Alle Paare auf erreichbare Tempodeckel, Heimatspezialisierung, Fahrerkomposition, KI-Massen und Reset prüfen. Keine Originaldaten oder neue Assets.
+
+## Vollständige planare Profilmatrix
+- 0.0.24: 12 Chassis × 12 Weltprofile = 144 Paare, 1728 Fahrertripel. Keine gültige Auswahl verwendet noch neutrale Ersatzwerte; direkten Neutralstart und unbekannte IDs weiterhin testen. Alle 72 bisherigen Paare unverändert. Neue Welten erhalten explizite KI-Chassis. Alte Tests für fehlende Profile nur dort aktualisieren, wo die Lücke nachweislich geschlossen wurde; direkte Neutralfixture, Validierung und bisherige Fahr-/Kampfregression erhalten.
+- Pelagia/Aeolus/Selene-V zunächst ausdrücklich planare Profile; keine Wasser-, Flug-, Windkraft-, Höhen- oder Schwerkraftsimulation behaupten. Nasser Stadtasphalt nur Motorparameter. Vollständige Zahlenmatrix bedeutet keine vollständig spielbaren Planeten oder finale Balance. Alle 144 Tempodeckel, alle 1728 Formeln, neue Szenen, KI-Zuordnung und Reset prüfen. Originale Fahrer- und Fahrzeugidentitäten nicht verändern.

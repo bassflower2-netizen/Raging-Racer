@@ -35,3 +35,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.21 export blocked by typed-array initialization error. 0.0.22 fixes the fallback without changing handling values. Use confirmed 0.0.20 until new CI succeeds.
 
 0.0.22 passed CI and exported. 0.0.23 adds Acid-Runner, Gravity-Titan and Spore-Stalker and their three world profiles. 72 planar combinations, individual driver bonuses and AI chassis. No actual acid damage, vertical gravity physics or vegetation obstacles. Same greybox, provisional tuning. New CI pending.
+
+0.0.24: all 12 vehicles on all 12 world handling profiles, with independent driver bonuses. Wet terrain, wind terrain and low gravity labels denote planar test parameters only. No actual water travel, hover, vertical gravity or additional tracks. Direct neutral fixture retained; new CI pending.
