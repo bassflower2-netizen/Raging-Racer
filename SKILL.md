@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.1
+# GameBlamer Game Developer Skill v0.1.2
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -13,3 +13,8 @@
 - Build-Artefakt auf Existenz, Zielformat, notwendige Datendateien, Herkunftshinweise und Prüfsummen prüfen. Quellcommit und Engine-Version mitliefern.
 - Headless-Start, erfolgreicher Export und tatsächlicher Zielplattformtest sind getrennte Nachweise. Keine Windows-Lauffähigkeit allein aus Linux-Export ableiten.
 - Entwicklungsartefakte von kommerziellen Releases trennen; keine Signaturschlüssel im Repository. Originale Engine- und Drittanbieterhinweise aus dem gepinnten Tag beilegen.
+
+## Arcade-Fahrdynamik
+- Bewegungsmodell separat von Szene, Eingabe und Darstellung halten. Weltgeschwindigkeit in Längs- und Queranteil zerlegen; Traktion und Drift getrennt steuern.
+- Feste Physikschritte; Beschleunigung, Bremsen, Rückwärtsfahrt, Stillstand, Traktionswechsel und Reset deterministisch testen. Bremse darf nicht in einem Schritt von Vorwärts- zu Rückwärtsfahrt wechseln.
+- Parameter sind zunächst eigene Designhypothesen. Automatisierte Grenzwerttests ersetzen keinen praktischen Fahrgefühltest.

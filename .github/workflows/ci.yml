@@ -33,6 +33,8 @@ jobs:
           run_checked --editor --import
           run_checked --script res://tests/test_race_progress.gd
           grep -F 'PASS: race progress tests' "$RUNNER_TEMP/godot.log"
+          run_checked --script res://tests/test_arcade_drive.gd
+          grep -F 'PASS: arcade drive tests' "$RUNNER_TEMP/godot.log"
           run_checked --quit-after 120
       - name: Install matching Windows export template
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

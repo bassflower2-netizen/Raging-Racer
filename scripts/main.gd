@@ -1,6 +1,7 @@
 extends Node3D
 ## Original greybox prototype; no original game assets or code.
 const RaceProgress = preload("res://scripts/race_progress.gd")
+const ArcadeDrive = preload("res://scripts/arcade_drive.gd")
 const N: int = 80
 const RX: float = 35.0
 const RZ: float = 23.0
@@ -11,8 +12,7 @@ var rivals: Array[Node3D] = []
 var rival_distance: Array[float] = [3.0, 6.0, 9.0]
 var camera: Camera3D
 var hud: Label
-var speed: float = 0.0
-var heading: float = 0.0
+var drive := ArcadeDrive.new()
 var race := RaceProgress.new()
 var elapsed: float = 0.0
 var reset_was_down: bool = false
@@ -94,9 +94,8 @@ func car(color: Color) -> Node3D:
 func reset_player() -> void:
 	player.position = track[0] + Vector3.UP * 0.12
 	var tangent := track[1] - track[0]
-	heading = atan2(tangent.x, tangent.z)
-	player.rotation.y = heading
-	speed = 0.0
+	drive.reset(atan2(tangent.x, tangent.z))
+	player.rotation.y = drive.heading
 	race.reset()
 	elapsed = 0.0
 	rival_distance = [3.0, 6.0, 9.0]
@@ -119,16 +118,9 @@ func _physics_process(delta: float) -> void:
 	var nearest: float = INF
 	for p in track:
 		nearest = minf(nearest, Vector2(p.x - player.position.x, p.z - player.position.z).length())
-	var max_speed: float = 22.0 if nearest < WIDTH * 0.5 else 8.0
-	var target: float = 0.0
-	if throttle:
-		target = max_speed
-	elif brake:
-		target = -6.0
-	speed = move_toward(speed, target, (18.0 if throttle or brake else 9.0) * delta)
-	heading -= steer * 2.1 * clampf(absf(speed) / 5.0, 0, 1) * (1.0 if speed >= 0 else -1.0) * delta
-	player.rotation.y = heading
-	player.position += Vector3(sin(heading), 0, cos(heading)) * speed * delta
+	var displacement := drive.step(delta, float(throttle), float(brake), steer, pressed(KEY_SPACE), nearest < WIDTH * 0.5)
+	player.rotation.y = drive.heading
+	player.position += Vector3(displacement.x, 0, displacement.y)
 	if player.position.length() > 70.0:
 		reset_player()
 	else:
@@ -148,6 +140,6 @@ func _physics_process(delta: float) -> void:
 	update_hud()
 
 func update_hud() -> void:
-	hud.text = "RAGING RACER | Greybox 0.0.3\nSpeed: %d km/h | Laps: %d/3 | Time: %.1f s\nWASD / arrows: drive | R: reset" % [roundi(absf(speed) * 3.6), race.laps, elapsed]
+	hud.text = "RAGING RACER | Greybox 0.0.4\nSpeed: %d km/h | Laps: %d/3 | Time: %.1f s\nWASD / arrows: drive | Space: handbrake | R: reset" % [roundi(drive.velocity.length() * 3.6), race.laps, elapsed]
 	if race.finished:
 		hud.text += "\nFINISH — Press R to race again"

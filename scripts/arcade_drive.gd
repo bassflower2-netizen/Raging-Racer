@@ -1,0 +1,67 @@
+extends RefCounted
+## Pure planar arcade dynamics. Vector2 represents world X/Z; +Z is vehicle forward at heading zero.
+const ROAD_SPEED: float = 28.0
+const DIRT_SPEED: float = 11.0
+const REVERSE_SPEED: float = 7.0
+const ACCELERATION: float = 13.0
+const BRAKING: float = 26.0
+const COAST: float = 4.5
+const ROAD_GRIP: float = 9.0
+const DIRT_GRIP: float = 4.5
+const DRIFT_GRIP: float = 1.8
+var heading: float = 0.0
+var velocity: Vector2 = Vector2.ZERO
+
+func forward() -> Vector2:
+	return Vector2(sin(heading), cos(heading))
+
+func reset(new_heading: float = 0.0) -> void:
+	heading = new_heading
+	velocity = Vector2.ZERO
+
+func step(delta: float, throttle: float, brake: float, steer: float, handbrake: bool, on_road: bool) -> Vector2:
+	if delta <= 0.0:
+		return Vector2.ZERO
+	throttle = clampf(throttle, 0.0, 1.0)
+	brake = clampf(brake, 0.0, 1.0)
+	steer = clampf(steer, -1.0, 1.0)
+	var old_forward := forward()
+	var signed_speed := velocity.dot(old_forward)
+	var speed_ratio := clampf(absf(signed_speed) / ROAD_SPEED, 0.0, 1.0)
+	var steer_authority := clampf(absf(signed_speed) / 3.0, 0.0, 1.0)
+	var turn_rate := lerpf(2.6, 1.35, speed_ratio)
+	if handbrake:
+		turn_rate *= 1.3
+	if not on_road:
+		turn_rate *= 0.82
+	heading = wrapf(heading - steer * turn_rate * steer_authority * signf(signed_speed) * delta, -PI, PI)
+	var axis := forward()
+	var side := Vector2(axis.y, -axis.x)
+	var longitudinal := velocity.dot(axis)
+	var lateral := velocity.dot(side)
+	var cap := ROAD_SPEED if on_road else DIRT_SPEED
+	var traction := 1.0 if on_road else 0.65
+	# Braking takes priority and cannot cross through zero in one step.
+	if brake > 0.05:
+		if longitudinal > 0.05:
+			longitudinal = move_toward(longitudinal, 0.0, BRAKING * brake * delta)
+		else:
+			longitudinal = move_toward(longitudinal, -REVERSE_SPEED * brake, ACCELERATION * traction * delta)
+	elif throttle > 0.05:
+		if longitudinal < -0.05:
+			longitudinal = move_toward(longitudinal, 0.0, BRAKING * throttle * delta)
+		else:
+			longitudinal = move_toward(longitudinal, cap * throttle, ACCELERATION * traction * delta)
+	else:
+		longitudinal = move_toward(longitudinal, 0.0, COAST * delta)
+	if absf(longitudinal) > cap:
+		longitudinal = move_toward(longitudinal, signf(longitudinal) * cap, BRAKING * 0.5 * delta)
+	var grip := ROAD_GRIP if on_road else DIRT_GRIP
+	if handbrake:
+		grip = DRIFT_GRIP
+		longitudinal = move_toward(longitudinal, 0.0, 7.0 * delta)
+	lateral *= exp(-grip * delta)
+	velocity = axis * longitudinal + side * lateral
+	# Bound total speed without forcing an instantaneous road-to-dirt speed drop.
+	velocity = velocity.limit_length(ROAD_SPEED)
+	return velocity * delta

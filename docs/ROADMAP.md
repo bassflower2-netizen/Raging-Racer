@@ -4,9 +4,11 @@
 - Eigenständige Designziele und Rechteprüfung dokumentieren; keine ROM erforderlich.
 - [x] Erster Godot-Smoke-Test (0.0.2, Run 49411064647).
 - [x] Windows-x64-Exportpipeline eingerichtet (0.0.3).
-- [ ] Exportlauf und herunterladbares Artefakt bestätigen; manuellen Windows-Start testen.
+- [x] Exportlauf und Artefakt-Upload bestätigt (0.0.3, Run 49411549406).
+- [ ] Manuellen Windows-Start testen.
 ## M1 — Fahrgefühl
-- Tastatur/Controller, Beschleunigung, Bremsen, Traktion, Kollisionen.
+- [x] Separates Arcade-Fahrmodell, Tastatur, Beschleunigung, Bremsen, Traktion und Handbremse implementiert (0.0.4; CI ausstehend).
+- [ ] Controller, physische Kollisionen und Fahrgefühltests.
 - Streckenmesh, Kollisionsgrenzen, Checkpoints, Runden und Rennende.
 - Akzeptanz: drei gültige Runden möglich, keine Abkürzungen, stabiler Neustart.
 ## M2 — Combat-Racing Vertical Slice

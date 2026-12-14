@@ -15,3 +15,9 @@
 - Windows-x64-Exportpreset und automatischer Export nach erfolgreichen Tests; Artefakt mit EXE, PCK, Herkunft, Lizenzhinweisen und SHA256-Prüfsummen.
 - Skill v0.1.1: Export- und Testnachweise trennen, Engine/Template pinnen, Paketinhalt prüfen.
 - Neuer CI-Lauf und tatsächlicher Windows-Start noch offen; keine Änderung des Fahrverhaltens.
+
+## 0.0.4 — 2026-12-14
+- CI-Lauf 49411549406 erfolgreich: Windows-x64-Export und Artefakt-Upload bestätigt; echter Windows-Start offen.
+- Eigenständiges separates planares Fahrmodell mit Trägheit, Quergrip, geschwindigkeitsabhängiger Lenkung, Bremspriorität, Rückwärtsfahrt, Handbremsdrift und reduziertem Offroad-Tempo.
+- Neue deterministische Fahrdynamiktests in CI. Skill v0.1.2 ergänzt.
+- Kollisionen, Controller und praktisches Fahrgefühl bleiben offen; neuer Lauf ausstehend.
