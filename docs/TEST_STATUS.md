@@ -1,4 +1,4 @@
-# Prüfstand 0.0.12
+# Prüfstand 0.0.13
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -18,4 +18,7 @@
 - 0.0.11: Testtypisierung, Parse-Preflight und begrenzte KI-Diagnose ergänzt; ursprüngliche Akzeptanzkriterien unverändert. CI 49415817621 erfolgreich; Parse-Preflight, 15-s-KI-Test, übrige Regressionen, Szenenstart, Windows-Export und Artefakt-Upload bestanden.
 
 - 0.0.11 Messwerte nach 15 s: KI 0 = 73.127 m, nächstes Tor 3, 2 Recoveries; KI 1 = 203.575 m, Tor 0; KI 2 = 229.508 m, Tor 0; noch keine abgeschlossenen Runden in diesem Szenentest.
-- 0.0.12: Paarimpulse, echte Kontaktprüfung, Reset und 60-s-Langzeitregression statisch geprüft; CI ausstehend. Bisherige 3-s- und 15-s-Schwellen bleiben aktiv. Spieler ohne Fahrinput ist durch Stöße beweglich. Keine vollständige Mehrfahrzeug-Abnahme; Xbox-Code unverändert.
+- 0.0.12: Paarimpulse, echte Kontaktprüfung, Reset und 60-s-Langzeitregression: CI 49416204456 erfolgreich; Windows-Export bestanden. Bisherige 3-s- und 15-s-Schwellen bleiben aktiv. Spieler ohne Fahrinput ist durch Stöße beweglich. Keine vollständige Mehrfahrzeug-Abnahme; Xbox-Code unverändert.
+
+- 0.0.12: nach 60 s 693.577 / 773.123 / 842.207 m Fahrstrecke, je drei gültige Runden, keine Recoveries. Ein Szenario ohne Spielerfahrbefehle; kein allgemeiner KI-Nachweis.
+- 0.0.13: Arc Pulse, Input-Erweiterung und neue Szenenregression statisch geprüft; CI ausstehend. Bestehende Fahrbelegung bleibt erhalten; F/X sowie Effekte noch nicht praktisch abgenommen. Null Schild hat noch keine Fahrwirkung.

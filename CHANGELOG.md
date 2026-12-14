@@ -77,3 +77,8 @@
 
 ### Vorbereitung Kampfsystem (2026-12-15)
 - Arc-Pulse-Entwurf mit eigener Mechanik, Schnittstellen, vorläufigen Parametern und szenenbasierten Abnahmekriterien dokumentiert. Keine Änderung an Spielcode, Version, Eingabebelegung oder Tests. Neuer Gameplay-Commit erst nach Auswertung von CI 49416204456.
+
+## 0.0.13 — 2026-12-15
+- CI 49416204456 erfolgreich: sämtliche bisherigen Tests, 60-s-KI-Regressionslauf mit je drei Runden ohne Recovery und Windows-Export bestanden.
+- Eigener Arc-Pulse-Prototyp: sichtbares Energiepaket, F/X, 0.6 s Cooldown, kontinuierliche Szenen-Trefferprüfung mit Eigentümerausschluss und Wandblockade, Schildwerte aller Fahrer und Treffer-HUD. Keine Zerstörung oder KI-Waffen.
+- Neue Eingabe- und physische Arc-Pulse-Regression; bestehende Fahrsteuerung unverändert, neues X-Mapping noch nicht praktisch geprüft. Skill v0.1.12, CI ausstehend.

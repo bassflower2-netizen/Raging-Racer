@@ -13,6 +13,7 @@ class Command:
 	var steer: float = 0.0
 	var handbrake: bool = false
 	var reset: bool = false
+	var fire: bool = false
 
 static func normalize_axis(raw: float, deadzone: float) -> float:
 	var value := clampf(raw, -1.0, 1.0)
@@ -34,7 +35,7 @@ static func choose_pad(current: int, mapped: Array[int]) -> int:
 		selected = mini(selected, device)
 	return selected
 
-static func merge(key_throttle: bool, key_brake: bool, key_steer: float, key_handbrake: bool, key_reset: bool, pad: Command) -> Command:
+static func merge(key_throttle: bool, key_brake: bool, key_steer: float, key_handbrake: bool, key_reset: bool, pad: Command, key_fire: bool = false) -> Command:
 	var result := Command.new()
 	result.throttle = maxf(float(key_throttle), clampf(pad.throttle, 0.0, 1.0))
 	result.brake = maxf(float(key_brake), clampf(pad.brake, 0.0, 1.0))
@@ -42,6 +43,7 @@ static func merge(key_throttle: bool, key_brake: bool, key_steer: float, key_han
 	result.steer = clampf(key_steer, -1.0, 1.0) if not is_zero_approx(key_steer) else clampf(pad.steer, -1.0, 1.0)
 	result.handbrake = key_handbrake or pad.handbrake
 	result.reset = key_reset or pad.reset
+	result.fire = key_fire or pad.fire
 	return result
 
 ## Standard indices are a best-effort fallback only for Xbox-named unknown devices.
@@ -50,7 +52,7 @@ static func eligible(known: bool, device_name: String) -> bool:
 	return known or lower.contains("xbox") or lower.contains("xinput")
 
 static func has_activity(command: Command) -> bool:
-	return command.throttle > 0.1 or command.brake > 0.1 or absf(command.steer) > 0.1 or command.handbrake or command.reset
+	return command.throttle > 0.1 or command.brake > 0.1 or absf(command.steer) > 0.1 or command.handbrake or command.reset or command.fire
 
 static func select_active(current: int, candidates: Array[int], active: Array[int]) -> int:
 	# Keep a deliberately used pad; otherwise let another active pad take over.
@@ -102,6 +104,7 @@ func sample() -> Command:
 			Input.is_joy_button_pressed(device, JOY_BUTTON_START),
 			Input.is_joy_button_pressed(device, JOY_BUTTON_RIGHT_SHOULDER),
 			Input.is_joy_button_pressed(device, JOY_BUTTON_LEFT_SHOULDER))
+		pad.fire = Input.is_joy_button_pressed(device, JOY_BUTTON_X)
 		candidates.append(device)
 		commands[device] = pad
 		if has_activity(pad):
@@ -118,7 +121,7 @@ func sample() -> Command:
 	var throttle := pressed(KEY_W) or pressed(KEY_UP)
 	var brake := pressed(KEY_S) or pressed(KEY_DOWN)
 	var steer := float(pressed(KEY_D) or pressed(KEY_RIGHT)) - float(pressed(KEY_A) or pressed(KEY_LEFT))
-	return merge(throttle, brake, steer, pressed(KEY_SPACE), pressed(KEY_R), selected)
+	return merge(throttle, brake, steer, pressed(KEY_SPACE), pressed(KEY_R), selected, pressed(KEY_F))
 
 func pressed(key: Key) -> bool:
 	return Input.is_physical_key_pressed(key)

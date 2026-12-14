@@ -1,5 +1,5 @@
 # Combat vertical slice — implementation specification v0.1
-Status: proposed own design, not implemented. Gameplay changes gated on successful CI for 0.0.12 (run 49416204456). No original game data or assets used.
+Status: initial prototype implemented in 0.0.13 after successful CI 49416204456. New regression and hardware verification pending. No original game data or assets used.
 
 ## First mechanic: Arc Pulse
 A fictional industrial energy emitter installed on the car. A visible, short-lived energy packet moves forward in the horizontal plane. The driver must align the car; no automatic target lock. The initial prototype uses only original primitive geometry and emissive color. The eventual visual identity, naming and tuning are provisional.

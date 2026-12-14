@@ -73,6 +73,12 @@ func _initialize() -> void:
 	event.axis_value = 0.5
 	adapter.note_event(event)
 	check(adapter.last_event.contains("device 4") and adapter.last_event.contains("0.50"), "raw event diagnostic")
+	var firing_pad := RaceInput.Command.new()
+	firing_pad.fire = true
+	check(RaceInput.has_activity(firing_pad), "firing pad is active")
+	check(RaceInput.merge(false, false, 0.0, false, false, firing_pad).fire, "pad fire merged")
+	check(RaceInput.merge(false, false, 0.0, false, false, RaceInput.Command.new(), true).fire, "keyboard fire merged")
+	check(not RaceInput.merge(false, false, 0.0, false, false, RaceInput.Command.new()).fire, "neutral command does not fire")
 	if failures == 0:
 		print("PASS: race input tests")
 	quit(0 if failures == 0 else 1)

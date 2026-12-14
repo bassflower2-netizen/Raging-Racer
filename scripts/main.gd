@@ -4,6 +4,7 @@ const RaceDirector = preload("res://scripts/race_director.gd")
 const ArcadeDrive = preload("res://scripts/arcade_drive.gd")
 const RaceInput = preload("res://scripts/race_input.gd")
 const RivalBrain = preload("res://scripts/rival_brain.gd")
+const ArcPulse = preload("res://scripts/arc_pulse.gd")
 const N: int = 80
 const RX: float = 35.0
 const RZ: float = 23.0
@@ -22,6 +23,7 @@ var hud: Label
 var drive := ArcadeDrive.new()
 var controls := RaceInput.new()
 var director := RaceDirector.new()
+var combat := ArcPulse.new()
 var reset_was_down: bool = false
 var impact_count: int = 0
 
@@ -141,6 +143,7 @@ func reset_player() -> void:
 	impact_count = 0
 	for i in range(rivals.size()):
 		place_rival_on_grid(i)
+	combat.reset(1 + rivals.size())
 
 func place_rival_on_grid(i: int) -> void:
 	var t := fposmod(GRID_OFFSETS[i], float(N))
@@ -193,8 +196,23 @@ func step_race(delta: float, command: RaceInput.Command) -> void:
 	for i in range(rivals.size()):
 		step_rival(i, delta)
 	director.end_tick()
+	if director.phase == RaceDirector.Phase.RUNNING:
+		step_combat(delta, command.fire)
+	else:
+		combat.clear_shots()
 	update_camera(delta)
 	update_hud()
+
+func step_combat(delta: float, fire: bool) -> void:
+	if director.phase != RaceDirector.Phase.RUNNING or delta <= 0.0:
+		return
+	var bodies: Array[CharacterBody3D] = [player]
+	bodies.append_array(rivals)
+	var space := get_world_3d().direct_space_state
+	combat.advance(delta, space, bodies)
+	if fire:
+		var forward := drive.forward()
+		combat.try_fire(self, player, Vector3(forward.x, 0, forward.y))
 
 func step_rival(i: int, delta: float) -> void:
 	var rival := rivals[i]
@@ -251,7 +269,9 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.12\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.13\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
+	hud.text += "\nRival shields: %d / %d / %d" % [combat.shields[1], combat.shields[2], combat.shields[3]]
 	hud.text += "\n" + controls.diagnostic
 	if director.phase == RaceDirector.Phase.COUNTDOWN:
 		hud.text += "\nSTART IN %d" % ceili(director.remaining)

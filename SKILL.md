@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.11
+# GameBlamer Game Developer Skill v0.1.12
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -67,3 +67,9 @@
 - Fahrzeug-Fahrzeug-Stoß aus relativer Normalgeschwindigkeit beider Motoren berechnen; bei trennenden Kontakten keine erneute Impulsübertragung. Gleiche Masse und gedämpfte Restitution sind vorläufige Arcade-Parameter; Wandreaktion getrennt lassen.
 - Paarimpulse auf beide Geschwindigkeiten anwenden, keine Teleports. Tangentialanteil, Impulserhaltung des isolierten Kontakts, Energiedämpfung, Gegenverkehr, trennende Kontakte und tatsächlichen Szenenkontakt prüfen. Die Fahrphysik begrenzt Geschwindigkeit im nächsten Schritt; die sequenzielle Szenenintegration ist keine vollständige Rigid-Body-Simulation.
 - 0.0.11: CI bestätigt 15-s-Szenentest (73.127/203.575/229.508 m), alle drei mit gültigen Toren; erster Rivale mit zwei Recoveries. Keine Gleichsetzung mit vollständigem Rennen. Alten Test behalten und zusätzlich jede KI auf mindestens eine echte Runde innerhalb 60 s prüfen, ohne Spielerfahrbefehle und ohne Fortschrittsmanipulation.
+
+## Eigenständige Kampfsysteme
+- Kampfmechanik separat spezifizieren, dann vertikalen Schnitt implementieren. Eingabe nur additiv erweitern, bewährte Gerätebelegung nicht austauschen. Keine echten Waffenparameter oder fremde Spielwerte übernehmen; Prototypwerte sind eigene Spielregeln.
+- Bewegte Energieeffekte per begrenztem Sweep prüfen, Eigentümer ausschließen, ersten Kontakt abschließend verarbeiten. Effektzustand und Grafik synchron entfernen; Countdown, Finish und Reset ausdrücklich berücksichtigen.
+- Schaden begrenzen und Schildtreffer, Abklingzeit, Barriere, Fehlschuss, Selbsttrefferausschluss, Reset und tatsächliche Szene prüfen. Separate Zerstörungs-/Respawn-Regeln erst nach bestandener Regression ergänzen.
+- 0.0.12: 60-s-Regression bestanden, drei gültige Runden pro Gegner und keine Recoveries in dieser Fixture. Keine allgemeine Garantie für alle Strecken oder Verkehrssituationen.

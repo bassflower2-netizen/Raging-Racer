@@ -11,7 +11,7 @@
 - [x] Physische Leitplanken und Fahrzeugkontakte mit Spieler-Aufprallreaktion implementiert (0.0.5; CI bestanden).
 - [x] Analoge Controller-Steuerung und geräteunabhängige Eingabe implementiert (0.0.6; CI bestanden).
 - [x] Controller-Hotfix 0.0.8: CI bestanden und Xbox-Steuerung im Windows-Praxistest bestätigt.
-- [x] Gegenseitige Fahrzeugimpulse implementiert (0.0.12; CI ausstehend).
+- [x] Gegenseitige Fahrzeugimpulse implementiert (0.0.12; CI bestanden).
 - [ ] Einzelne Controller-Belegungen, Hotplug, weitere Modelle und Fahrgefühltests.
 - [x] Countdown, gestaffeltes Startfeld, individueller Torfortschritt, Rennzeit und Spielerplatzierung implementiert (0.0.7; CI bestanden).
 - [ ] Vollständige Ergebnisliste, robuste Streckenfortschrittsmessung und Abkürzungsprüfung.
@@ -20,10 +20,11 @@
 - [x] Drei fahrphysikgesteuerte Gegner, Kurvenvorschau, Ausweichentscheidung und Rückwärts-Recovery implementiert (0.0.9; physischer KI-Test zunächst fehlgeschlagen, 0.0.11 bestätigt Korrektur).
 - [ ] KI-Hotfix 0.0.10: größere Ausweichabstände, Startabstände und 15-s-Szenentest; KI-Test wegen Parserfehler nicht ausgeführt.
 - [x] 0.0.11: Testtypisierung, CI-Preflight und 15-s-KI-Regression bestanden (Run 49415817621).
-- [ ] 0.0.12: 60-s-Szenentest mit mindestens einer gültigen Runde je Rivalen; CI ausstehend.
+- [x] 0.0.12: 60-s-Szenentest, je drei gültige Runden, keine Recovery (Run 49416204456).
 - [ ] Vollständige Mehrfahrzeugrennen, zuverlässiges Überholen, Deadlock-Recovery und Balancing.
 - [x] Eigenständigen Arc-Pulse-Prototyp und Testkriterien spezifiziert (docs/COMBAT_DESIGN.md; noch kein Gameplay-Code).
-- [ ] Projektil, Feuersteuerung, Schildtreffer und HUD nach erfolgreichem 0.0.12-Lauf.
+- [x] Arc-Pulse-Projektil, Feuersteuerung, Schildtreffer und HUD implementiert (0.0.13; CI ausstehend).
+- [ ] Praktischer Test von F/X und sichtbaren Treffern.
 - [ ] Zerstörung, Respawn, KI-Kampf und Rage separat entwickeln.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.
