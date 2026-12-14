@@ -2,7 +2,9 @@
 ## M0 — Repository und Referenz
 - Öffentliches Repository und Starter importieren.
 - Eigenständige Designziele und Rechteprüfung dokumentieren; keine ROM erforderlich.
-- Erster Godot-Smoke-Test; Fehler vor Weiterentwicklung beheben.
+- [x] Erster Godot-Smoke-Test (0.0.2, Run 49411064647).
+- [x] Windows-x64-Exportpipeline eingerichtet (0.0.3).
+- [ ] Exportlauf und herunterladbares Artefakt bestätigen; manuellen Windows-Start testen.
 ## M1 — Fahrgefühl
 - Tastatur/Controller, Beschleunigung, Bremsen, Traktion, Kollisionen.
 - Streckenmesh, Kollisionsgrenzen, Checkpoints, Runden und Rennende.

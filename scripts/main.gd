@@ -148,6 +148,6 @@ func _physics_process(delta: float) -> void:
 	update_hud()
 
 func update_hud() -> void:
-	hud.text = "RAGING RACER | Greybox 0.0.2\nSpeed: %d km/h | Laps: %d/3 | Time: %.1f s\nWASD / arrows: drive | R: reset" % [roundi(absf(speed) * 3.6), race.laps, elapsed]
+	hud.text = "RAGING RACER | Greybox 0.0.3\nSpeed: %d km/h | Laps: %d/3 | Time: %.1f s\nWASD / arrows: drive | R: reset" % [roundi(absf(speed) * 3.6), race.laps, elapsed]
 	if race.finished:
 		hud.text += "\nFINISH — Press R to race again"

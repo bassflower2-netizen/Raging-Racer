@@ -8,7 +8,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       GODOT_VERSION: 4.5.1
     steps:
@@ -34,3 +34,42 @@ jobs:
           run_checked --script res://tests/test_race_progress.gd
           grep -F 'PASS: race progress tests' "$RUNNER_TEMP/godot.log"
           run_checked --quit-after 120
+      - name: Install matching Windows export template
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          curl --fail --location --retry 3 "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o "$RUNNER_TEMP/templates.tpz"
+          dest="${XDG_DATA_HOME:-$HOME/.local/share}/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$dest"
+          unzip -j "$RUNNER_TEMP/templates.tpz" templates/windows_release_x86_64.exe -d "$dest"
+          test -s "$dest/windows_release_x86_64.exe"
+      - name: Export Windows x64 development build
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/windows
+          "$GODOT" --headless --path . --export-release "Windows Desktop" "$PWD/build/windows/RagingRacer.exe" 2>&1 | tee "$RUNNER_TEMP/export.log"
+          if grep -Eq 'SCRIPT ERROR:|(^|[[:space:]])ERROR:|Parse Error:' "$RUNNER_TEMP/export.log"; then exit 1; fi
+          test -s build/windows/RagingRacer.exe
+          test -s build/windows/RagingRacer.pck
+          file build/windows/RagingRacer.exe | grep -E 'PE32\+.*x86-64'
+          source="https://raw.githubusercontent.com/godotengine/godot/${GODOT_VERSION}-stable"
+          curl --fail --location --retry 3 "$source/LICENSE.txt" -o build/windows/GODOT_LICENSE.txt
+          curl --fail --location --retry 3 "$source/COPYRIGHT.txt" -o build/windows/GODOT_COPYRIGHT.txt
+          test -s build/windows/GODOT_LICENSE.txt
+          test -s build/windows/GODOT_COPYRIGHT.txt
+          cp THIRD_PARTY_NOTICES.md build/windows/
+          cp docs/WINDOWS_BUILD.md build/windows/START_HERE.md
+          printf 'Commit: %s\nEngine: %s\n' "$GITHUB_SHA" "$GODOT_VERSION" > build/windows/BUILD_INFO.txt
+          (cd build/windows && sha256sum RagingRacer.exe RagingRacer.pck GODOT_LICENSE.txt GODOT_COPYRIGHT.txt > SHA256SUMS.txt)
+      - name: Upload Windows development artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Raging-Racer-Windows-x64
+          path: build/windows/
+          if-no-files-found: error
+          retention-days: 14
