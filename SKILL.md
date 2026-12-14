@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.20
+# GameBlamer Game Developer Skill v0.1.21
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -113,3 +113,7 @@
 - Fahrbasis (explizites Chassis/Oberfläche oder eindeutig markierte neutrale Testbasis) unverändert lassen, Tempo/Beschleunigung/Grip je einmal mit Fahrerfaktor multiplizieren. Kein Massen-, Brems- oder zusätzlicher Lenkbonus. Kein Bonus beim direkten neutralen Start ohne Fahrer.
 - Offensivwert als Feuerrate: Basisintervall durch Faktor teilen; Waffenstärke und Schildkapazität auf ganze Spielpunkte runden. Pro Teilnehmer eigene Abklingzeit, Schildkapazität und Schaden; Projektil speichert Schaden beim Abfeuern. Besitzer-/Wandprüfung bleibt. Reset und Wiederanlauf stellen individuellen Schild wieder her, keine Stapelung. KI gleiche API, autonome Feuerentscheidung separat.
 - 1728 Tripel mathematisch prüfen, 72 spezifische und 1656 neutrale Testbasis ausdrücklich unterscheiden; Szenentreffer für Spieler und explizite KI-Schussfixture, Reset und Malus testen. Keine neuen Fahrzeugmodelle/Antriebe als umgesetzt ausgeben.
+
+## Autonome Arcade-Kampf-KI
+- Schussentscheidung von Fahrbefehlen trennen; dieselbe Projektilrichtung, Kollisionsabfrage, Reichweite, individuellen Cooldown und Schaden wie beim Spieler verwenden. Keine automatische Zielkorrektur. Ersten Kontakt prüfen, kein Durchschießen von Wänden oder geschützten/ausgefallenen Gegnern. Spieler und Rivalen gleichwertige Ziele.
+- Countdown, Finish, Offline-Zustand und Recovery respektieren. Testschuss-Counter pro Fahrer; Reset räumt alles auf. Direkte neutrale Fahrfixture ohne KI-Kampf behalten, bisherige isolierte Schusstests explizit isolieren. Autonome Entscheidung mit echten Szenenkörpern separat prüfen. Vollständige Rennen unter Beschuss, Balance und fahrzeugspezifische Loadouts bleiben gesonderte Abnahme.

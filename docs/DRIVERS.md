@@ -158,3 +158,5 @@ Laufzeitkatalog und unabhängige Fahrerauswahl implementiert. Fahrer-ID bleibt b
 
 ## Umsetzung 0.0.19
 Alle sechs Prozentwerte werden nach der vorgeschlagenen multiplikativen Formel als vorläufige Spielmechanik angewandt. Tempo auf Straßen-/Offroad-Deckel, Beschleunigung auf Motorbeschleunigung, Handling auf normalen Straßen-/Offroad-Grip (nicht zusätzlich Bremse oder Lenkung). Offensive als Intervall / Faktor, Waffenstärke und Schildkapazität auf ganze Spielpunkte gerundet. Nicht spezialisierte Paare nutzen neutrale Basis plus Fahrerwerte; kein Sonderantrieb. KI erhält drei andere Fahrer nach Katalogreihenfolge und dieselben Parameter; autonome Schussentscheidung noch nicht aktiv. 72 konkrete Profiltripel, 1656 neutrale Testbasis. Reset erhält Werte ohne Stapelung. CI ausstehend.
+
+0.0.20: autonome KI-Schüsse nutzen dieselben Fahrerparameter wie Spielerschüsse; alle 72 kanonischen Werte unverändert. Keine zusätzlichen Fahrer-Persönlichkeitsmodifier. Vorläufige Kampf-KI im Menü-Rennen, neutraler Direktstart ohne KI-Feuer. CI ausstehend.

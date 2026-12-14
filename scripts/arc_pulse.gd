@@ -19,6 +19,7 @@ var cooldown: float:
 		return cooldown_for(0)
 var hits: int = 0
 var fired: int = 0
+var fired_by: Array[int] = []
 
 class Shot:
 	var position: Vector3
@@ -62,7 +63,9 @@ func reset(count: int) -> void:
 	protection_time.clear()
 	shutdowns.clear()
 	cooldowns.clear()
+	fired_by.clear()
 	for i in range(count):
+		fired_by.append(0)
 		shields.append(shield_cap(i))
 		cooldowns.append(0.0)
 		disabled_time.append(0.0)
@@ -115,6 +118,16 @@ func advance_recovery(delta: float) -> void:
 				protection_time[i] = PROTECTION_SECONDS
 		protection_time[i] = maxf(0.0, protection_time[i] - remaining)
 
+static func shot_origin(source: CharacterBody3D) -> Vector3:
+	return source.global_position + Vector3.UP * 0.55
+
+static func trace(space: PhysicsDirectSpaceState3D, origin: Vector3, endpoint: Vector3, owner: RID) -> Dictionary:
+	var query := PhysicsRayQueryParameters3D.create(origin, endpoint, HIT_MASK)
+	var excluded: Array[RID] = [owner]
+	query.exclude = excluded
+	query.hit_from_inside = true
+	return space.intersect_ray(query)
+
 func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3, racer_index: int = 0) -> bool:
 	if racer_index < 0 or racer_index >= shields.size() or cooldown_for(racer_index) > 0.0 or is_disabled(racer_index) or not is_instance_valid(source):
 		return false
@@ -122,7 +135,7 @@ func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3, racer_i
 	if flat.length_squared() < 0.000001:
 		return false
 	var shot := Shot.new()
-	shot.position = source.global_position + Vector3.UP * 0.55
+	shot.position = shot_origin(source)
 	shot.direction = flat.normalized()
 	shot.owner = source.get_rid()
 	shot.damage = shot_damage(racer_index)
@@ -144,6 +157,7 @@ func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3, racer_i
 	shots.append(shot)
 	cooldowns[racer_index] = fire_interval(racer_index)
 	fired += 1
+	fired_by[racer_index] += 1
 	return true
 
 func advance(delta: float, space: PhysicsDirectSpaceState3D, bodies: Array[CharacterBody3D]) -> void:
@@ -156,11 +170,7 @@ func advance(delta: float, space: PhysicsDirectSpaceState3D, bodies: Array[Chara
 		var shot := shots[i]
 		var distance := minf(shot.remaining, SPEED * delta)
 		var endpoint := shot.position + shot.direction * distance
-		var query := PhysicsRayQueryParameters3D.create(shot.position, endpoint, HIT_MASK)
-		var excluded: Array[RID] = [shot.owner]
-		query.exclude = excluded
-		query.hit_from_inside = true
-		var contact: Dictionary = space.intersect_ray(query)
+		var contact := trace(space, shot.position, endpoint, shot.owner)
 		if not contact.is_empty():
 			var collider: Object = contact.get("collider")
 			for id in range(bodies.size()):

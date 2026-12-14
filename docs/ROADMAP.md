@@ -33,8 +33,9 @@
 - [x] Erste sechs experimentelle Radfahrzeug-/Sand-/Schotterprofile mit Masse und Motorparametern (0.0.17; CI bestanden).
 - [x] Zwölf Fahrer, 72 exakte Prozentwerte und unabhängige Kombinationen als Nutzerkanon dokumentiert (docs/DRIVERS.md, data/drivers.json).
 - [x] Fahrerkatalog-Laufzeitprüfung, unabhängige Fahrerauswahl, 1.728 theoretische Tripel und Übergabe an Rennen (0.0.18; CI ausstehend).
-- [x] Fahrer-/Fahrzeug-/Umwelt-Komposition für Spieler und KI, alle sechs Werte aktiv (0.0.19; CI ausstehend); neutrale Referenz erhalten.
-- [ ] Autonome KI-Feuerentscheidung und praktische Fahrer-/Kampf-Balance.
+- [x] Fahrer-/Fahrzeug-/Umwelt-Komposition für Spieler und KI, alle sechs Werte aktiv (0.0.19; CI bestanden); neutrale Referenz erhalten.
+- [x] Autonome KI-Feuerentscheidung mit gemeinsamen Arc-Pulse-Regeln (0.0.20; CI ausstehend).
+- [ ] Vollständige Rennen unter Beschuss, praktische Fahrer-/Kampf-Balance, individuelle Loadouts.
 - [ ] Fahrgefühl und Rennbalance praktisch abnehmen; weitere Chassis, Oberflächen, Spezialantriebe und individuelle Ausstattung entwickeln.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.

@@ -5,6 +5,7 @@ const ArcadeDrive = preload("res://scripts/arcade_drive.gd")
 const RaceInput = preload("res://scripts/race_input.gd")
 const RivalBrain = preload("res://scripts/rival_brain.gd")
 const ArcPulse = preload("res://scripts/arc_pulse.gd")
+const RivalCombat = preload("res://scripts/rival_combat.gd")
 const Catalog = preload("res://scripts/content_catalog.gd")
 const DriveProfiles = preload("res://scripts/drive_profiles.gd")
 const Drivers = preload("res://scripts/driver_catalog.gd")
@@ -15,6 +16,8 @@ var rival_driver_ids: Array[String] = []
 var selected_vehicle_id: String = ""
 var selected_world_id: String = ""
 var experimental_handling: bool = false
+# Direct neutral scene remains a driving-only regression fixture.
+var ai_combat_enabled: bool = false
 const N: int = 80
 const RX: float = 35.0
 const RZ: float = 23.0
@@ -45,6 +48,7 @@ func configure_selection(vehicle_id: String, world_id: String, driver_id: String
 	if not driver_id.is_empty() and Drivers.driver(driver_id).is_empty():
 		return false
 	selected_driver_id = driver_id
+	ai_combat_enabled = not driver_id.is_empty()
 	selected_vehicle_id = vehicle_id
 	selected_world_id = world_id
 	return true
@@ -261,6 +265,16 @@ func step_combat(delta: float, fire: bool) -> void:
 	if fire and not combat.is_disabled(0):
 		var forward := drive.forward()
 		combat.try_fire(self, player, Vector3(forward.x, 0, forward.y))
+	if ai_combat_enabled:
+		for i in range(rivals.size()):
+			if director.entries[i + 1].finished:
+				continue
+			var heading := rival_drives[i].forward()
+			var aim := Vector3(heading.x, 0, heading.y)
+			var recovering := rival_brains[i].reverse_remaining > 0.0 or rival_drives[i].velocity.dot(heading) < -0.1
+			var target := RivalCombat.target_for(space, bodies, combat, i + 1, aim, recovering)
+			if target >= 0 and not director.entries[target].finished:
+				combat.try_fire(self, rivals[i], aim, i + 1)
 
 func sync_combat_status() -> void:
 	for id in range(shutdown_markers.size()):
@@ -339,8 +353,10 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.19\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.20\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
+	if ai_combat_enabled:
+		hud.text += "\nShots: you %d | rivals %d / %d / %d" % [combat.fired_by[0], combat.fired_by[1], combat.fired_by[2], combat.fired_by[3]]
 	hud.text += "\nRival shields: %d / %d / %d" % [combat.shields[1], combat.shields[2], combat.shields[3]]
 	if combat.is_disabled(0):
 		hud.text += "\nSYSTEM OFFLINE — restart in %.1fs" % combat.disabled_time[0]

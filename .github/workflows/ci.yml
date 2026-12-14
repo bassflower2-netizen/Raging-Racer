@@ -62,6 +62,8 @@ jobs:
           grep -F 'PASS: drive profile tests' "$RUNNER_TEMP/godot.log"
           run_checked --script res://tests/test_driver_profiles.gd
           grep -F 'PASS: driver profile tests' "$RUNNER_TEMP/godot.log"
+          run_checked --script res://tests/test_rival_combat.gd
+          grep -F 'PASS: rival combat tests' "$RUNNER_TEMP/godot.log"
           run_checked --quit-after 120
           run_checked res://scenes/main.tscn --quit-after 120
       - name: Install matching Windows export template

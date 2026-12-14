@@ -27,3 +27,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.18: independently select one of twelve drivers, a vehicle and a world. Driver biography, strengths, weaknesses and bonuses are shown; bonuses are not yet active. Escape/View returns to the retained selection. No driving or weapon binding changes. New tests and export pending.
 
 0.0.19: driver bonuses now apply in all menu-started races. Unsupported vehicle/world pairs use neutral prototype handling plus driver bonuses. Shield cap, pulse damage and interval are individual; rivals have their own driver stats but do not fire autonomously yet. Direct race fixture remains neutral. New tests pending.
+
+0.0.20: AI rivals now fire Arc Pulse at opponents in menu-started driver races when the first contact straight ahead is an eligible racer. They use their own driver cooldown and damage; no change to driving or firing controls. Shot counts appear in HUD. The direct race fixture remains driving-only for AI. New regression and practical combat balancing pending.

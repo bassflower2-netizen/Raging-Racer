@@ -1,7 +1,7 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.19 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.20 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
@@ -30,3 +30,5 @@ Keine Original-ROMs, extrahierten Daten, fremden Spielassets oder Zugangsdaten v
 Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwölf Fahrzeugen und Welten kombinierbar. 1.728 theoretische Konfigurationen. Verbindlicher Katalog: docs/DRIVERS.md und data/drivers.json. 0.0.18: unabhängige Fahrerauswahl, Biografien, Stärken/Schwächen und sechs Prozentwerte im Menü; Fahrer-ID im Rennen und beim Rückweg erhalten. JSON-Daten werden zur Laufzeit geladen. Boni noch nicht aktiv; keine neue KI- oder Physikänderung. CI ausstehend.
 
 0.0.19: alle sechs Fahrerwerte aktiv, unveränderte kanonische Prozentwerte. Fahrwerte aus Chassis/Oberfläche oder neutraler Testbasis × Fahrerfaktor; Feuerrate, gerundeter Schaden und Schildkapazität pro Teilnehmer. Drei KI-Fahrer deterministisch unabhängig zugewiesen; keine autonome KI-Feuerentscheidung. 72 Tripel mit sechs spezifischen Fahrprofilen, 1656 mit neutraler Basis; keine neuen Spezialantriebe. 0.0.18: CI 49422203936 vollständig erfolgreich. Neue Regression ausstehend.
+
+0.0.19: 13 Testgruppen, Windows-Export und Upload bestanden (Run 49422637094). 0.0.20: autonome KI-Kampfentscheidung in Menü-Rennen mit Fahrer; KI feuert dieselben Arc-Pulse-Projektile entlang der Fahrzeugrichtung, bei freier Sicht auf Spieler oder Rivalen, unter individuellen Cooldowns. Keine Zielverfolgung, keine fahrzeugspezifischen Waffen. Neutraler direkter Szenenstart weiterhin ohne KI-Feuer. Neue Regression ausstehend.

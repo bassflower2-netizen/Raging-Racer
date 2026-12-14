@@ -1,4 +1,4 @@
-# Prüfstand 0.0.19
+# Prüfstand 0.0.20
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -40,3 +40,6 @@
 
 - 0.0.18: CI 49422203936 vollständig erfolgreich.
 - 0.0.19: Komposition, individuelle Kampfparameter und Szenenanbindung statisch geprüft; neue Regression ausstehend. 72 spezifische und 1656 neutrale Tripel mathematisch testbar; keine Rennabnahme aller Kombinationen oder praktischer Hardwaretest. KI-Feuerentscheidung nicht aktiv.
+
+- 0.0.19: CI 49422637094 erfolgreich, 13 Testgruppen und Windows-Export/Upload bestanden.
+- 0.0.20: KI-Kampf-Code und neue Szenenregression statisch geprüft; CI ausstehend. Bestehende isolierte Fahr-/Schussfixtures erhalten. Keine vollständige Kampf-Rennabnahme, keine praktische Hardwareprüfung, keine fahrzeugspezifischen Waffen. Parameter für KI-Entscheidung vorläufig.

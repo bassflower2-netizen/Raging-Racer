@@ -123,3 +123,8 @@
 - 0.0.18: CI 49422203936 vollständig erfolgreich.
 - Fahrerkomposition: Tempo, Beschleunigung, Grip, Feuerrate, gerundeter Schaden und Schildkapazität aus unveränderten 72 Prozentwerten. Alle ausgewählten Fahrer aktiv auch auf neutraler Testbasis. Drei KI-Fahrer unabhängig zugewiesen, pro Teilnehmer eigene Kampfparameter und Abklingzeit; KI feuert noch nicht autonom.
 - Neue Regression für alle 1728 Tripel, 72 mit konkretem Fahrzeug-/Oberflächenprofil und 1656 neutraler Basis, realen Projektiltreffer in beide Richtungen, individuellen Wiederanlauf und idempotenten Reset. Skill v0.1.20. CI ausstehend, keine neuen Modelle/Strecken oder Eingabebelegungen.
+
+## 0.0.20 — 2026-12-15
+- CI 49422637094 erfolgreich: 13 Testgruppen, Windows-Export und Upload.
+- Autonome KI-Schussentscheidung in Fahrer-Menürennen. Freie Vorwärtslinie im vorläufigen 20-m-Spielbereich; Spieler oder nächster Rivale, keine Schüsse auf geschützte/ausgefallene oder fertig gefahrene Ziele, keine Schüsse während Recovery. Identische Arc-Pulse-Sweep-Funktion, eigene Cooldowns, eigener Schaden und Schusszähler. Fahrbefehle unverändert.
+- Neue Szenenregression für autonome Spieler-/Rivalentreffer, Sichtbarrieren, Countdown, Schutz, Cooldown, Finish und Reset. Neutraler direkter Szenenstart bleibt ohne KI-Feuer. Skill v0.1.21; CI ausstehend. Kein Nachweis vollständiger Kampfrunden oder endgültiger KI-Balance; alle kanonischen Daten unverändert.

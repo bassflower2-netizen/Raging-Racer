@@ -52,6 +52,8 @@ func run_tests() -> void:
 	check(scene.configure_selection("V12", "P10", "D04"), "cross-signature selection")
 	root.add_child(scene)
 	scene.set_physics_process(false)
+	# Keep the existing isolated manual shot fixture; autonomous AI is tested separately.
+	scene.ai_combat_enabled = false
 	var effective := Profiles.driving(Surface.resolve("V12", "P10"), "D04")
 	check(is_equal_approx(scene.drive.road_speed, float(effective["speed"])) and scene.drive.mass == 2100.0, "effective player motor")
 	check(scene.rival_driver_ids == ["D05", "D06", "D07"], "distinct deterministic AI drivers")
@@ -72,7 +74,7 @@ func run_tests() -> void:
 	check(scene.combat.fired == 1 and is_equal_approx(scene.combat.cooldown, 0.5), "player uses own cooldown")
 	scene.step_combat(0.3, false)
 	check(scene.combat.shields[1] == 78 and scene.combat.shields[0] == 120, "player shot carries own damage to real rival")
-	# Explicit rival fire exercises the same combat API; AI decision to fire is not implemented yet.
+	# Explicit rival fire exercises the same combat API in this isolated fixture.
 	check(scene.combat.try_fire(scene, scene.rivals[0], Vector3(0, 0, -1), 1), "rival can use independent cooldown")
 	check(not scene.combat.try_fire(scene, scene.rivals[0], Vector3(0, 0, -1), 1), "rival repeat blocked")
 	scene.step_combat(0.3, false)
