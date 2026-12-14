@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.6
+# GameBlamer Game Developer Skill v0.1.7
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -28,7 +28,7 @@
 ## Geräteunabhängige Eingabe
 - Physische Geräte in eine gemeinsame typisierte Fahranweisung übersetzen; Fahrphysik kennt weder Tastencodes noch Controller-IDs.
 - Analoge Achsen und Trigger begrenzen, Totzonen kontinuierlich auf den verbleibenden Wertebereich umskalieren. Gemappte Standardcontroller verwenden, nicht gerätespezifische Rohachsen voraussetzen.
-- Aktives Gerät bis zum Abziehen behalten, Ersatz deterministisch auswählen; ohne Controller neutrale Werte. Digitale Lenkung hat bei einem eindeutigen Tastendruck Vorrang, Bremspriorität bleibt in der Fahrphysik.
+- Aktives Gerät bei tatsächlicher Aktivität behalten; ein inaktives Gerät darf durch ein benutztes Gerät abgelöst werden. Ersatz deterministisch auswählen; ohne Controller neutrale Werte. Digitale Lenkung hat bei einem eindeutigen Tastendruck Vorrang, Bremspriorität bleibt in der Fahrphysik.
 - Normalisierung, Geräteauswahl, Eingabemischung und Integration mit dem Fahrmodell getrennt testen. Synthetische Tests ersetzen keinen physischen Controller- und Hotplug-Test.
 
 ## Rennorganisation
@@ -41,4 +41,6 @@
 - Synthetische Eingabetests als solche benennen; physische Windows-Controller separat abnehmen.
 - Bei Geräteproblemen alle von der Engine erkannten IDs, Zuordnungsstatus, rohe Achsen und letztes Joypad-Event lokal anzeigen. Keine GUIDs oder personenbezogenen Daten veröffentlichen.
 - Nicht stillschweigend unbekannte Geräte verwerfen: Diagnose für alle, Standardindex-Fallback nur ausdrücklich begrenzt (hier Xbox-/XInput-Name); unbekannte Belegung nicht als sicher darstellen. Aktivität kann ein bisher unbenutztes Gerät ablösen.
-- Alternative digitale Fahrbelegung bereitstellen. Fehlerursache erst nach Hardwaretest oder eindeutiger Diagnose als bestätigt markieren.
+- Alternative digitale Fahrbelegung bereitstellen. Fehlerursache erst bei eindeutiger Diagnose oder isoliertem Nachweis als bestätigt markieren; Erfolg des gesamten Hotfixes beweist nicht, welche Einzeländerung ursächlich war.
+
+- Erfahrungsnachweis 0.0.8: Xbox-Steuerung nach kombinierter Verbesserung auf einem realen Windows-System als funktionsfähig bestätigt. Funktionsumfang und ungetestete Hardwarevarianten ausdrücklich getrennt dokumentieren; bewährte Eingabeschicht bei KI- und Waffenentwicklung erhalten.

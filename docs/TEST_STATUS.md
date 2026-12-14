@@ -6,6 +6,6 @@
 - 0.0.6: Run 49412425677 erfolgreich (zusätzlich Eingaberegression).
 - 0.0.7: Run 49413047610 erfolgreich (zusätzlich RaceDirector-Regression).
 - 0.0.6: Nutzer meldet keine Xbox-Steuerung unter Windows. Ursache unbestätigt; synthetische Tests bestanden zuvor.
-- 0.0.8: Gerätewahl, Fallback, Button-Decode und Diagnose statisch geprüft; synthetische Regression erweitert. Neuer CI-Lauf und erneuter echter Hardwaretest ausstehend.
-- Windows-Start in 0.0.6 vom Nutzer implizit berichtet, Controller-Eingabe fehlgeschlagen. Keine weiteren bestätigten visuellen oder physischen Controller-Tests. Gegner sind Wegpunkt-Platzhalter; gegenseitige Impulse, Recovery, vollständige Ergebnisliste und Abkürzungsfreiheit offen. Ranking zwischen Toren ist eine Näherung.
+- 0.0.8: Run 49413501926 erfolgreich; Controller-Hotfix-Regression und Windows-Export bestanden. Praktische Rückmeldung: Xbox-Steuerung funktioniert jetzt. Ursächliche Einzeländerung nicht isoliert.
+- Windows-Start und grundsätzliche Xbox-Steuerung in 0.0.8 praktisch bestätigt. Keine getrennte Abnahme jeder Taste, Verbindungsmethode, Hotplug-Funktion oder weiterer Controller-Modelle; visuelle Qualität und Fahrgefühl nicht systematisch abgenommen. Gegner sind Wegpunkt-Platzhalter; gegenseitige Impulse, Recovery, vollständige Ergebnisliste und Abkürzungsfreiheit offen. Ranking zwischen Toren ist eine Näherung.
 - Keine fremden Spielassets oder Originaldaten. Markenprüfung und juristische Freigabe offen.

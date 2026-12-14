@@ -46,3 +46,8 @@
 - Controller-Auswahl reagiert auf tatsächliche Aktivität statt ausschließlich auf erste Geräte-ID. Xbox-/XInput-Namensfallback für unbekannte Zuordnung (Standardindices, best effort).
 - Live-Diagnose für alle erkannten Geräte, Rohwerte, letztes Joypad-Event, normalisierte Eingaben; F2 blendet Details aus/ein. RB/LB als digitale Gas-/Bremsalternative.
 - Synthetische Regression ergänzt; Skill v0.1.6. CI und Hardwarebestätigung ausstehend.
+
+### Abnahme 0.0.8 (2026-12-14)
+- CI-Lauf 49413501926 erfolgreich; Windows-Export und Regression bestanden.
+- Xbox-Steuerung nach Hotfix im praktischen Windows-Test als funktionsfähig bestätigt. Einzelne Belegungen, Hotplug und weitere Controller nicht separat abgenommen; genaue ursprüngliche Ursache nicht isoliert.
+- Skill v0.1.7 und Teststatus korrigiert. Nur Dokumentation geändert, keine neue Spielversion.
