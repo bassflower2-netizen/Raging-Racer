@@ -34,7 +34,11 @@ func run_tests() -> void:
 	check(command.throttle > 0.0 and absf(command.steer) <= 1.0, "valid driving command")
 	var blocked: Array[Vector3] = [position + tangent.normalized() * 4.0]
 	brain.decide(path, position, motor, blocked, DT)
-	check(absf(brain.desired_lane) > 2.0 and brain.lane_hold > 0.0, "obstacle triggers lane choice")
+	check(absf(brain.desired_lane) >= RivalBrain.CLEARANCE and brain.lane_hold > 0.0, "obstacle triggers lane with hull clearance")
+	var center_traffic: Array[float] = [0.0]
+	check(RivalBrain.choose_pass_lane(-1.0, 0.0, center_traffic) < -3.0, "prefer nearby clear lane")
+	var inner_traffic: Array[float] = [0.0, -3.4]
+	check(RivalBrain.choose_pass_lane(-1.0, 0.0, inner_traffic) > 3.0, "occupied lane excluded by clearance")
 	brain.reset(1, position)
 	for i in range(120):
 		brain.observe_motion(position, position, DT)
@@ -68,12 +72,26 @@ func run_tests() -> void:
 	scene.step_race(3.0, RaceInput.Command.new())
 	await physics_frame
 	await physics_frame
-	for i in range(180):
-		var previous: Vector3 = scene.rivals[0].position
+	var travelled: Array[float] = [0.0, 0.0, 0.0]
+	# Keep the player stationary as a real blocker. Track all three rivals and retain the original 3 m / 3 s regression.
+	for i in range(900):
+		var previous: Array[Vector3] = []
+		for rival in scene.rivals:
+			previous.append(rival.position)
 		scene.step_race(DT, RaceInput.Command.new())
-		check(scene.rivals[0].position.distance_to(previous) < 0.65, "no rival teleport during driving")
+		for j in range(scene.rivals.size()):
+			var distance := scene.rivals[j].position.distance_to(previous[j])
+			travelled[j] += distance
+			check(distance < 0.65, "no rival teleport during driving")
+		if i == 179:
+			print("AI first 3s: displacement=", scene.rivals[0].position.distance_to(initial), " path=", travelled[0], " lane=", scene.rival_brains[0].lane, " recoveries=", scene.rival_brains[0].recoveries)
+			check(scene.rivals[0].position.distance_to(initial) > 3.0, "rival advances in physical scene")
 		await physics_frame
-	check(scene.rivals[0].position.distance_to(initial) > 3.0, "rival advances in physical scene")
+	for j in range(scene.rivals.size()):
+		var entry = scene.director.entries[j + 1]
+		print("AI 15s: id=", j, " travelled=", travelled[j], " gate=", entry.next_gate, " laps=", entry.laps, " recoveries=", scene.rival_brains[j].recoveries)
+		check(travelled[j] > 15.0, "rival %d travels meaningful distance" % j)
+		check(entry.next_gate != 1 or entry.laps > 0, "rival %d reaches first directed gate" % j)
 	scene.reset_player()
 	check(scene.rivals[0].position.is_equal_approx(initial) and scene.rival_drives[0].velocity == Vector2.ZERO, "scene reset clears AI movement")
 	scene.queue_free()

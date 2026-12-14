@@ -57,3 +57,9 @@
 - Wegpunktbewegung ersetzt durch drei eigene ArcadeDrive-Instanzen und RivalBrain: Segmentprojektion, metrische Vorschau, Kurvenbremsung, unterschiedliche Tempo-/Spurprofile, Ausweichentscheidung und Rückwärts-Recovery.
 - Gegner bewegen sich ausschließlich kollisionsgeprüft; Reset setzt Motor und KI-Zustand zurück. Kein gegenseitiger Impuls; kein Nachweis zuverlässiger Überholmanöver.
 - KI-Regression mit isolierter Rundensimulation und realer Szenenbewegung hinzugefügt. Skill v0.1.8; neuer CI-Lauf ausstehend.
+
+## 0.0.10 — 2026-12-15
+- CI 49414671431 fehlgeschlagen: isolierte KI-Runde und bisherige Regressionen bestanden, physischer Test "rival advances in physical scene" nicht bestanden. Kein Windows-Export für 0.0.9.
+- Mögliche Ursache: Ausweichziel +/-2.35 m bietet gegen mittig stehendes Fahrzeug weniger Abstand als 2.70 m kombinierter Kollisionsradius. Größere Startabstände, verkehrsabhängige Spurauswahl bis +/-3.4 m, kürzere Vorschau beim Ausweichen und frühere Temporeduktion.
+- Ursprüngliche 3-m/3-s-Prüfung beibehalten, 15-s-Szenentest für alle drei Rivalen mit realen Gatefortschritten und Diagnose ergänzt. Skill v0.1.9.
+- Neue CI-Ausführung ausstehend. Impulsübertragung und Waffen bewusst zurückgestellt, bis KI-Basis stabil ist. Controller unverändert.

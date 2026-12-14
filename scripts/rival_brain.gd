@@ -5,6 +5,8 @@ const RaceInput = preload("res://scripts/race_input.gd")
 const PROFILE_SPEEDS: Array[float] = [17.0, 20.0, 23.0]
 const PROFILE_LANES: Array[float] = [-2.0, 0.0, 2.0]
 const RECOVERY_DELAY: float = 1.6
+const PASS_LANE: float = 3.4
+const CLEARANCE: float = 3.0
 const REVERSE_DURATION: float = 1.05
 var profile: int = 0
 var lane: float = 0.0
@@ -104,21 +106,27 @@ func decide(path: Array[Vector3], position: Vector3, motor: ArcadeDrive, obstacl
 	var my_lateral := (position - sample.point).dot(normal)
 	var nearest_blocker := INF
 	var blocker_lane := 0.0
+	var traffic_lanes: Array[float] = []
 	for other in obstacles:
 		var offset := other - position
 		var forward_distance := offset.dot(sample.tangent)
 		var lateral := (other - sample.point).dot(normal)
-		if forward_distance > 0.2 and forward_distance < 11.0 and absf(lateral - my_lateral) < 3.0 and forward_distance < nearest_blocker:
+		if forward_distance > -2.0 and forward_distance < 14.0:
+			traffic_lanes.append(lateral)
+		if forward_distance > 0.2 and forward_distance < 14.0 and absf(lateral - my_lateral) < CLEARANCE and forward_distance < nearest_blocker:
 			nearest_blocker = forward_distance
 			blocker_lane = lateral
 	lane_hold = maxf(0.0, lane_hold - delta)
 	if nearest_blocker < INF and lane_hold <= 0.0:
-		desired_lane = -2.35 if blocker_lane >= 0.0 else 2.35
-		lane_hold = 1.5
+		desired_lane = choose_pass_lane(my_lateral, blocker_lane, traffic_lanes)
+		lane_hold = 2.0
 	elif nearest_blocker == INF and lane_hold <= 0.0:
 		desired_lane = PROFILE_LANES[profile]
-	lane = move_toward(lane, desired_lane, 2.8 * delta)
-	var look := ahead(path, sample, clampf(4.0 + speed * 0.23, 4.0, 9.0))
+	lane = move_toward(lane, desired_lane, 4.0 * delta)
+	var look_distance := clampf(4.0 + speed * 0.23, 4.0, 9.0)
+	if lane_hold > 0.0:
+		look_distance = minf(look_distance, 5.0)
+	var look := ahead(path, sample, look_distance)
 	var look_normal := Vector3(look.tangent.z, 0, -look.tangent.x)
 	var target := look.point + look_normal * lane - position
 	var error := turn_error(motor.heading, target)
@@ -128,13 +136,30 @@ func decide(path: Array[Vector3], position: Vector3, motor: ArcadeDrive, obstacl
 	var bend := acos(clampf(sample.tangent.dot(future.tangent), -1.0, 1.0))
 	var desired_speed := PROFILE_SPEEDS[profile] * lerpf(1.0, 0.62, clampf(bend / 0.85, 0.0, 1.0))
 	desired_speed *= lerpf(1.0, 0.5, clampf(absf(error) / 1.5, 0.0, 1.0))
-	if nearest_blocker < 6.0:
-		desired_speed = minf(desired_speed, maxf(2.5, (nearest_blocker - 2.5) * 2.5))
+	if nearest_blocker < 9.0:
+		# Allow enough time to establish lateral clearance rather than accelerating into a stopped car.
+		desired_speed = minf(desired_speed, clampf((nearest_blocker - 2.7) * 1.8, 1.4, 10.0))
+		if nearest_blocker < 4.0 and absf(my_lateral - desired_lane) > 0.7:
+			desired_speed = minf(desired_speed, 2.5)
 	if motor.velocity.dot(motor.forward()) > desired_speed + 1.5:
 		command.brake = 0.55
 	else:
 		command.throttle = clampf(desired_speed / (ArcadeDrive.ROAD_SPEED if on_road else ArcadeDrive.DIRT_SPEED), 0.12, 1.0)
 	return command
+
+static func choose_pass_lane(my_lateral: float, blocker_lane: float, traffic_lanes: Array[float]) -> float:
+	var best := -PASS_LANE
+	var best_score := -INF
+	for candidate in [-PASS_LANE, 0.0, PASS_LANE]:
+		var clearance := absf(candidate - blocker_lane)
+		for traffic in traffic_lanes:
+			clearance = minf(clearance, absf(candidate - traffic))
+		# Clearance dominates convenience; when equally clear prefer the nearest lane.
+		var score := minf(clearance, CLEARANCE + 0.25) * 4.0 - absf(candidate - my_lateral) * 0.35
+		if score > best_score:
+			best_score = score
+			best = candidate
+	return best
 
 func observe_motion(previous: Vector3, current: Vector3, delta: float) -> void:
 	if delta <= 0.0 or reverse_remaining > 0.0:

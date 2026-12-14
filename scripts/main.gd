@@ -14,7 +14,7 @@ const WALL_LAYER: int = 1
 var track: Array[Vector3] = []
 var player: CharacterBody3D
 var rivals: Array[CharacterBody3D] = []
-const GRID_OFFSETS: Array[float] = [-3.0, -6.0, -9.0]
+const GRID_OFFSETS: Array[float] = [-4.0, -8.0, -12.0]
 var rival_drives: Array[ArcadeDrive] = []
 var rival_brains: Array[RivalBrain] = []
 var camera: Camera3D
@@ -228,7 +228,7 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.9\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.10\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\n" + controls.diagnostic
 	if director.phase == RaceDirector.Phase.COUNTDOWN:
 		hud.text += "\nSTART IN %d" % ceili(director.remaining)

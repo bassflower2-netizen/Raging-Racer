@@ -2,8 +2,8 @@
 Godot 4.5.1 Standard (gepinnt, nicht als aktuellste Version behauptet), GDScript, Windows x64 als erstes Ziel. Compatibility-Renderer für frühe Tests; Zielrenderer nach Messung.
 - scenes/main.tscn: Einstieg.
 - scripts/main.gd: prozedurale Szene, Eingabe, Kamera, fahrphysikgesteuerte Gegner; später aufteilen in Track, Vehicle, RaceDirector und HUD.
-- scripts/rival_brain.gd: Segmentprojektion und metrische Vorschau, drei Tempo-/Spurprofile, einfache Hindernis- und Recovery-Regeln. Drei unabhängige ArcadeDrive-Instanzen; keine Teleports während des Rennens.
-- tests/test_rival_brain.gd: isolierte Rundensimulation, Hindernis-/Recovery-Entscheidungen und Szenenintegration.
+- scripts/rival_brain.gd: Segmentprojektion und metrische Vorschau, drei Tempo-/Spurprofile, einfache Hindernis- und Recovery-Regeln, Ausweichspuren +/-3.4 m mit Freiraumbewertung gegen erkannte Fahrzeuge; gestaffelte Startpositionen bei -4/-8/-12 Streckensegmenten. Drei unabhängige ArcadeDrive-Instanzen; keine Teleports während des Rennens.
+- tests/test_rival_brain.gd: isolierte Rundensimulation, Hindernis-/Recovery-Entscheidungen, 3-s-Regression und 15-s-Szenentest mit stationärem Spieler und allen drei Gegnern.
 - scripts/race_input.gd: typisierte Fahranweisung, Tastatur-/Standardgamepad-Mischung, kontinuierliche Totzonen, aktivitätsbasierte Auswahl eines Controllers, begrenzter Xbox-/XInput-Namensfallback für unbekannte Zuordnung, lokaler Diagnose-HUD mit Rohwerten und letztem Event. Keine Garantie für unbekannte Rohbelegungen.
 - tests/test_race_input.gd: synthetische Normalisierungs-, Auswahl-, Mischungs- und Fahrmodellintegrationstests; kein Hardwaretest.
 - scripts/arcade_drive.gd: eigenständiges planares Geschwindigkeitsmodell mit longitudinaler Beschleunigung, lateraler Dämpfung und geschwindigkeitsabhängiger Lenkung; Integration über CharacterBody3D.move_and_collide; gedämpfte planare Aufprallreaktion. Statische Leitplanken Layer 1, Fahrzeuge Layer 2, rotationsinvariante Zylinderhüllen.

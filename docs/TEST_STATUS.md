@@ -1,4 +1,4 @@
-# Prüfstand 0.0.9
+# Prüfstand 0.0.10
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -11,4 +11,6 @@
 - Keine fremden Spielassets oder Originaldaten. Markenprüfung und juristische Freigabe offen.
 
 - 0.0.8 Dokumentationscommit 26df1843: Run 49413977094 erfolgreich.
-- 0.0.9: KI-Code und Integration statisch geprüft; isolierte Rundensimulation und Szenenbewegungstests erstellt. CI noch ausstehend. Kein Nachweis eines vollständigen Mehrfahrzeugrennens oder erfolgreicher Überholmanöver. Controller-Code unverändert.
+- 0.0.9: KI-Code und Integration statisch geprüft; isolierte Rundensimulation und Szenenbewegungstests erstellt. CI Run 49414671431 fehlgeschlagen: FAIL: rival advances in physical scene. Bisherige Tests und isolierte KI-Runde ohne Fehler; Windows-Export übersprungen.
+
+- 0.0.10: Ausweichfreiraum und Startabstand korrigiert, bisherige 3-s-Schwelle erhalten, 15-s-Mehrfahrzeugtest mit Gatefortschritt und Diagnose hinzugefügt. Statisch geprüft; neuer Lauf ausstehend. Ursächliche Einzeländerung nicht nachgewiesen. Keine Impulsübertragung oder Waffen hinzugefügt. Controller unverändert.

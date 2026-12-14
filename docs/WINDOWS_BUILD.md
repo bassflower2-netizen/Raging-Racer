@@ -1,4 +1,4 @@
-# Windows x64 development build 0.0.9
+# Windows x64 development build 0.0.10
 This is an unsigned technical preview, not a commercial release. No installer or Godot editor required.
 1. Open the Actions tab of the Raging-Racer repository and choose a successful main run.
 2. Download the Raging-Racer-Windows-x64 artifact (GitHub login required). Extract the entire archive into one folder.
@@ -7,3 +7,5 @@ This is an unsigned technical preview, not a commercial release. No installer or
 The engine and third-party notices travel with the executable; keep them. The artifact expires after 14 days. No ARM64 native export yet; this build targets the Windows x64 development PC.
 
 New in 0.0.9: three physics-driven opponents with different pace, avoidance and reverse recovery. Report if opponents get stuck or fail to complete laps. Controller implementation unchanged since the confirmed 0.0.8 fix.
+
+0.0.10: larger grid spacing, traffic-aware passing lanes and extended physical-scene regression. The previous 0.0.9 export was blocked by a failed AI test. Use the latest successful run; 0.0.8 is the previously confirmed hardware baseline.

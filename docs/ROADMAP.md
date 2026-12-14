@@ -16,8 +16,9 @@
 - [ ] Vollständige Ergebnisliste, robuste Streckenfortschrittsmessung und Abkürzungsprüfung.
 - Akzeptanz: drei gültige Runden möglich, keine Abkürzungen, stabiler Neustart.
 ## M2 — Combat-Racing Vertical Slice
-- [x] Drei fahrphysikgesteuerte Gegner, Kurvenvorschau, Ausweichentscheidung und Rückwärts-Recovery implementiert (0.0.9; CI ausstehend).
-- [ ] Mehrfahrzeug-Langzeittests, zuverlässiges Überholen, Deadlock-Recovery und Balancing.
+- [x] Drei fahrphysikgesteuerte Gegner, Kurvenvorschau, Ausweichentscheidung und Rückwärts-Recovery implementiert (0.0.9; physischer KI-Test fehlgeschlagen).
+- [ ] KI-Hotfix 0.0.10: größere Ausweichabstände, Startabstände und 15-s-Szenentest; CI ausstehend.
+- [ ] Vollständige Mehrfahrzeugrennen, zuverlässiges Überholen, Deadlock-Recovery und Balancing.
 - Eigenständige Waffenmechaniken, Treffer, Schaden, Respawn.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.
