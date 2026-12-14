@@ -144,7 +144,7 @@ func decide(path: Array[Vector3], position: Vector3, motor: ArcadeDrive, obstacl
 	if motor.velocity.dot(motor.forward()) > desired_speed + 1.5:
 		command.brake = 0.55
 	else:
-		command.throttle = clampf(desired_speed / (ArcadeDrive.ROAD_SPEED if on_road else ArcadeDrive.DIRT_SPEED), 0.12, 1.0)
+		command.throttle = clampf(desired_speed / (motor.road_speed if on_road else motor.dirt_speed), 0.12, 1.0)
 	return command
 
 static func choose_pass_lane(my_lateral: float, blocker_lane: float, traffic_lanes: Array[float]) -> float:

@@ -29,8 +29,9 @@
 - [ ] Zerstörungseffekte, KI-Kampf und Rage separat entwickeln; KI und Kampfschnittstellen für individuelle Fahrzeugausrüstung auslegen.
 - [x] Nutzerkanon: zwölf Fahrzeugidentitäten und zwölf Heimatwelten verbindlich dokumentiert.
 - [x] Datengesteuerter Katalog mit zwölf Fahrzeugen und zwölf Welten, qualitative 144-Paar-Matrix (0.0.15; Katalogregression bestanden).
-- [x] Fahrzeug-/Planetenauswahl und Übergabe an neutralen Testlauf (0.0.16; CI ausstehend).
-- [ ] Erste getestete unterschiedliche Fahrprofile für Radfahrzeuge auf Sand/Schotter; anschließend Spezialantriebe und individuelle Ausstattung; neutrale Greybox-Regression erhalten.
+- [x] Fahrzeug-/Planetenauswahl und Übergabe an neutralen Testlauf (0.0.16; Regression und Export bestanden).
+- [x] Erste sechs experimentelle Radfahrzeug-/Sand-/Schotterprofile mit Masse und Motorparametern (0.0.17; CI ausstehend).
+- [ ] Fahrgefühl und Rennbalance praktisch abnehmen; weitere Chassis, Oberflächen, Spezialantriebe und individuelle Ausstattung entwickeln.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.
 ## M3 — Moderner Grafikstil

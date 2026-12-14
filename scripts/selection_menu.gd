@@ -1,5 +1,6 @@
 extends Control
 const Catalog = preload("res://scripts/content_catalog.gd")
+const DriveProfiles = preload("res://scripts/drive_profiles.gd")
 signal launch_requested(vehicle_id: String, world_id: String)
 var vehicle_picker: OptionButton
 var world_picker: OptionButton
@@ -29,7 +30,7 @@ func _ready() -> void:
 	heading.add_theme_font_size_override("font_size", 32)
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.16"
+	subtitle.text = "12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.17"
 	column.add_child(subtitle)
 	var fields := HBoxContainer.new()
 	fields.add_theme_constant_override("separation", 20)
@@ -50,12 +51,12 @@ func _ready() -> void:
 	details.add_theme_font_size_override("normal_font_size", 19)
 	column.add_child(details)
 	var warning := Label.new()
-	warning.text = "Nur Katalogauswahl: Testlauf nutzt weiterhin neutrale Greybox-Fahrzeuge und dieselbe Teststrecke. Keine individuellen Antriebe oder Planetenphysik aktiv."
+	warning.text = "Erste Sand-/Schotter-Fahrprofile für Dune-Viper, Canyon-Wraith und Neon-Bastion. Andere Kombinationen: neutrale Physik. Immer dieselbe Teststrecke und Platzhaltermodelle."
 	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	warning.modulate = Color("ffce79")
 	column.add_child(warning)
 	launch_button = Button.new()
-	launch_button.text = "NEUTRALEN TESTLAUF STARTEN"
+	launch_button.text = "TESTLAUF STARTEN"
 	launch_button.custom_minimum_size.y = 48
 	launch_button.pressed.connect(request_launch)
 	column.add_child(launch_button)
@@ -119,6 +120,13 @@ func refresh() -> void:
 			message = "Vorgeschlagener Nachteil"
 	fit_label.text = "%s • %s%s" % [message, w["environment"], " • Heimatwelt" if fit["home"] else ""]
 	details.text = "%s | Heimatwelt: %s\n\nANTRIEB UND BAUWEISE\n%s\n\nOPTIK\n%s\n\nOFFENSIVE\n%s\n\nDEFENSIVE UND HECK\n%s\n\nHEIMATWELT-EIGNUNG\n%s" % [v["name"], home["name"], v["construction"], v["appearance"], v["offense"]["description"], v["defense_and_rear"], v["home_fit"]]
+	var p := DriveProfiles.resolve(vehicle_id, world_id)
+	if p.is_empty():
+		details.text += "\n\nTESTMODUS: Neutrale Fahrphysik."
+		launch_button.text = "NEUTRALEN TESTLAUF STARTEN"
+	else:
+		details.text += "\n\nAKTIVES PROTOTYP-FAHRPROFIL\nMasse: %.0f kg | Tempo-Obergrenze: %.1f km/h | Beschleunigung: %.1f m/s² | Grip: %.2f" % [p["mass"], p["speed"] * 3.6, p["accel"], p["grip"]]
+		launch_button.text = "FAHRPROFIL-TEST STARTEN"
 	details.scroll_to_line(0)
 
 func request_launch() -> void:

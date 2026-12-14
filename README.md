@@ -1,7 +1,7 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.16 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.17 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
@@ -22,4 +22,6 @@ Keine Original-ROMs, extrahierten Daten, fremden Spielassets oder Zugangsdaten v
 
 0.0.15: zwölf Fahrzeug- und zwölf Weltdefinitionen als GDScript-Datenkatalog mit getrennten Offensiv-/Defensiv-/Hecksystem-IDs und vorläufiger qualitativer 144-Paar-Matrix. Noch keine Fahrzeugauswahl, unterschiedliche Fahrphysik oder neue Strecken. Siehe docs/COMPATIBILITY_MATRIX.md.
 
-0.0.16: Startmenü mit allen zwölf Fahrzeugen und Welten, Katalogdetails, qualitativer Eignung und Auswahlübergabe an neutralen Testlauf. Esc / Xbox View zurück. Keine individuellen Fahrzeugmodelle, Waffen oder planetaren Strecken aktiv. Neue Menüregression ausstehend.
+0.0.16: Startmenü mit allen zwölf Fahrzeugen und Welten, Katalogdetails, qualitativer Eignung und Auswahlübergabe an neutralen Testlauf. Esc / Xbox View zurück. Keine individuellen Fahrzeugmodelle, Waffen oder planetaren Strecken aktiv. 0.0.16: zehn Testgruppen, Windows-Export und Upload bestanden (Run 49419502446).
+
+0.0.17: sechs aktive experimentelle Kombinationen aus Dune-Viper, Canyon-Wraith, Neon-Bastion und P01/P10; unterschiedliche Masse, Tempo, Beschleunigung, Bremsung, Grip und Lenkung. KI nutzt dieselben Profile. Andere Kombinationen bleiben neutral. Dieselbe Greybox-Strecke, keine neuen Modelle oder Spezialantriebe. Werte vorläufig; neue Regression ausstehend.

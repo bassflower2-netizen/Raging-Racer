@@ -101,3 +101,8 @@
 - 0.0.15: neun Testgruppen und Windows-Export/Upload bestanden (Run 49419081091).
 - Kataloggestütztes Startmenü, Auswahl aller 12+12 Einträge, Originalbeschreibungen, Heimatwelt und qualitative Eignung; stabile IDs an neutralen Testlauf übergeben und im HUD anzeigen. Rückkehr via Esc/View, Auswahl bleibt in Sitzung erhalten. Keine individuelle Physik oder Modelle aktiv.
 - GameShell verwaltet Szenenwechsel, Menüregression ergänzt, separaten Starttest der neutralen Rennszene erhalten. Skill v0.1.16; CI ausstehend. Controller-Fahrbelegung unverändert; Menü-Hardwaretest offen.
+
+## 0.0.17 — 2026-12-15
+- 0.0.16: zehn Testgruppen, Windows-Export und Upload bestanden (Run 49419502446).
+- Erste sechs experimentelle Fahrprofile V01/V10/V12 × P01/P10. Basisdaten und Sand-/Schottermodifikatoren getrennt, individuell skalierte Motorwerte und massengewichteter Paarstoß. KI verwendet drei definierte Testprofile und tatsächlichen Tempodeckel; übrige Paare bleiben neutral.
+- Menü/HUD kennzeichnen aktive Profile, Reset behält Auswahl und Werte. Neue Fahrprofil- und Menüregression, Skill v0.1.17. CI ausstehend. Keine neuen Modelle, Geometrie, Spezialantriebe, Waffen oder Panzerungsparameter.

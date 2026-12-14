@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.16
+# GameBlamer Game Developer Skill v0.1.17
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -94,3 +94,8 @@
 - Auswahlmenüs unmittelbar aus dem verbindlichen Katalog erzeugen, IDs statt Listenpositionen als Übergabe verwenden. Unbekannte IDs ablehnen, Auswahl beim Rückweg erhalten. Keine unbewertete Eignung als neutral darstellen.
 - Auswahl und aktive Spielmechanik ausdrücklich unterscheiden. Neutrale Testszene bleibt separat startbar; Metadaten dürfen keine impliziten Physikänderungen verursachen.
 - Szenenübergang verzögert aus Eingabesignal durchführen, Mehrfachstart sperren, alte Szene freigeben. UI-Signale, Übergabe, Rückkehr, erneuten Start und Reset automatisiert testen; reale Controller-Menünavigation und Layout separat praktisch abnehmen.
+
+## Inkrementelle Fahrprofile
+- Chassis-Basiswerte und Oberflächenmodifier getrennt halten. Qualitative Eignung nicht automatisch in Physik übersetzen; nur explizit implementierte Paare aktivieren. Unbekannte Kombinationen als neutralen Testmodus markieren, nicht als reale Planeteneignung.
+- Motorparameter pro Teilnehmer instanzbasiert halten; KI auf den tatsächlichen Geschwindigkeitsdeckel abstimmen. Paarstoß mit Massen gewichten, neutralen Gleichmassenzweig beibehalten. Reset erhält das Profil, setzt Bewegung zurück.
+- Erst sechs Radfahrzeug-Sand/Schotter-Paare testen, danach Spezialantriebe. Menü, HUD, Daten, Szene und Messwerte müssen übereinstimmen. Teststrecken- und Hardwaregrenzen offen nennen.

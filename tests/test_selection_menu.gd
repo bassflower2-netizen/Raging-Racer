@@ -59,6 +59,8 @@ func run_tests() -> void:
 		await process_frame
 		await process_frame
 		check(is_instance_valid(shell.race) and shell.race.selected_world_id == "P10", "second race can launch")
+		if is_instance_valid(shell.race):
+			check(shell.race.experimental_handling and shell.race.hud.text.contains("gravel test profile"), "supported menu choice activates profile")
 	shell.queue_free()
 	await process_frame
 	if failures == 0:

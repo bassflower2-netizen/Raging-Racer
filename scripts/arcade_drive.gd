@@ -11,6 +11,25 @@ const DIRT_GRIP: float = 4.5
 const DRIFT_GRIP: float = 1.8
 var heading: float = 0.0
 var velocity: Vector2 = Vector2.ZERO
+var road_speed: float = ROAD_SPEED
+var dirt_speed: float = DIRT_SPEED
+var acceleration: float = ACCELERATION
+var braking: float = BRAKING
+var road_grip: float = ROAD_GRIP
+var dirt_grip: float = DIRT_GRIP
+var steering_scale: float = 1.0
+var mass: float = 1500.0
+
+## Empty profile restores the exact neutral baseline. Reset only resets motion.
+func configure(profile: Dictionary) -> void:
+	road_speed = float(profile.get("speed", ROAD_SPEED))
+	dirt_speed = float(profile.get("dirt", DIRT_SPEED))
+	acceleration = float(profile.get("accel", ACCELERATION))
+	braking = float(profile.get("brake", BRAKING))
+	road_grip = float(profile.get("grip", ROAD_GRIP))
+	dirt_grip = float(profile.get("dirt_grip", DIRT_GRIP))
+	steering_scale = float(profile.get("steer", 1.0))
+	mass = maxf(1.0, float(profile.get("mass", 1500.0)))
 
 func forward() -> Vector2:
 	return Vector2(sin(heading), cos(heading))
@@ -27,9 +46,9 @@ func step(delta: float, throttle: float, brake: float, steer: float, handbrake: 
 	steer = clampf(steer, -1.0, 1.0)
 	var old_forward := forward()
 	var signed_speed := velocity.dot(old_forward)
-	var speed_ratio := clampf(absf(signed_speed) / ROAD_SPEED, 0.0, 1.0)
+	var speed_ratio := clampf(absf(signed_speed) / road_speed, 0.0, 1.0)
 	var steer_authority := clampf(absf(signed_speed) / 3.0, 0.0, 1.0)
-	var turn_rate := lerpf(2.6, 1.35, speed_ratio)
+	var turn_rate := lerpf(2.6, 1.35, speed_ratio) * steering_scale
 	if handbrake:
 		turn_rate *= 1.3
 	if not on_road:
@@ -39,31 +58,31 @@ func step(delta: float, throttle: float, brake: float, steer: float, handbrake: 
 	var side := Vector2(axis.y, -axis.x)
 	var longitudinal := velocity.dot(axis)
 	var lateral := velocity.dot(side)
-	var cap := ROAD_SPEED if on_road else DIRT_SPEED
+	var cap := road_speed if on_road else dirt_speed
 	var traction := 1.0 if on_road else 0.65
 	# Braking takes priority and cannot cross through zero in one step.
 	if brake > 0.05:
 		if longitudinal > 0.05:
-			longitudinal = move_toward(longitudinal, 0.0, BRAKING * brake * delta)
+			longitudinal = move_toward(longitudinal, 0.0, braking * brake * delta)
 		else:
-			longitudinal = move_toward(longitudinal, -REVERSE_SPEED * brake, ACCELERATION * traction * delta)
+			longitudinal = move_toward(longitudinal, -REVERSE_SPEED * brake, acceleration * traction * delta)
 	elif throttle > 0.05:
 		if longitudinal < -0.05:
-			longitudinal = move_toward(longitudinal, 0.0, BRAKING * throttle * delta)
+			longitudinal = move_toward(longitudinal, 0.0, braking * throttle * delta)
 		else:
-			longitudinal = move_toward(longitudinal, cap * throttle, ACCELERATION * traction * delta)
+			longitudinal = move_toward(longitudinal, cap * throttle, acceleration * traction * delta)
 	else:
 		longitudinal = move_toward(longitudinal, 0.0, COAST * delta)
 	if absf(longitudinal) > cap:
-		longitudinal = move_toward(longitudinal, signf(longitudinal) * cap, BRAKING * 0.5 * delta)
-	var grip := ROAD_GRIP if on_road else DIRT_GRIP
+		longitudinal = move_toward(longitudinal, signf(longitudinal) * cap, braking * 0.5 * delta)
+	var grip := road_grip if on_road else dirt_grip
 	if handbrake:
 		grip = DRIFT_GRIP
 		longitudinal = move_toward(longitudinal, 0.0, 7.0 * delta)
 	lateral *= exp(-grip * delta)
 	velocity = axis * longitudinal + side * lateral
 	# Bound total speed without forcing an instantaneous road-to-dirt speed drop.
-	velocity = velocity.limit_length(ROAD_SPEED)
+	velocity = velocity.limit_length(road_speed)
 	return velocity * delta
 
 ## Remove the inward normal component and retain a damped tangential component.
@@ -79,14 +98,14 @@ func resolve_impact(normal: Vector2, restitution: float = 0.12, tangent_retentio
 	velocity = tangent * clampf(tangent_retention, 0.0, 1.0) - unit * incoming * clampf(restitution, 0.0, 1.0)
 	return incoming < -0.5
 
-## Equal-mass, planar, frictionless normal impulse. Restitution below one
+## Mass-weighted, planar, frictionless normal impulse. Restitution below one
 ## dissipates normal kinetic energy; tangential motion is preserved.
 class ContactResponse:
 	var first: Vector2 = Vector2.ZERO
 	var second: Vector2 = Vector2.ZERO
 	var closing_speed: float = 0.0
 
-static func vehicle_contact(first_velocity: Vector2, second_velocity: Vector2, normal: Vector2, restitution: float = 0.18) -> ContactResponse:
+static func vehicle_contact(first_velocity: Vector2, second_velocity: Vector2, normal: Vector2, restitution: float = 0.18, first_mass: float = 1500.0, second_mass: float = 1500.0) -> ContactResponse:
 	var response := ContactResponse.new()
 	response.first = first_velocity
 	response.second = second_velocity
@@ -97,7 +116,15 @@ static func vehicle_contact(first_velocity: Vector2, second_velocity: Vector2, n
 	if relative_normal >= 0.0:
 		return response
 	response.closing_speed = -relative_normal
-	var impulse := unit * (-(1.0 + clampf(restitution, 0.0, 1.0)) * relative_normal * 0.5)
-	response.first += impulse
-	response.second -= impulse
+	var a := maxf(first_mass, 1.0)
+	var b := maxf(second_mass, 1.0)
+	var magnitude := -(1.0 + clampf(restitution, 0.0, 1.0)) * relative_normal
+	if a == b:
+		# Preserve exact equal-mass regression path.
+		var impulse := unit * (magnitude * 0.5)
+		response.first += impulse
+		response.second -= impulse
+	else:
+		response.first += unit * (magnitude * b / (a + b))
+		response.second -= unit * (magnitude * a / (a + b))
 	return response

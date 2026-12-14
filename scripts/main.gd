@@ -6,9 +6,11 @@ const RaceInput = preload("res://scripts/race_input.gd")
 const RivalBrain = preload("res://scripts/rival_brain.gd")
 const ArcPulse = preload("res://scripts/arc_pulse.gd")
 const Catalog = preload("res://scripts/content_catalog.gd")
+const DriveProfiles = preload("res://scripts/drive_profiles.gd")
 signal return_to_selection
 var selected_vehicle_id: String = ""
 var selected_world_id: String = ""
+var experimental_handling: bool = false
 const N: int = 80
 const RX: float = 35.0
 const RZ: float = 23.0
@@ -32,7 +34,7 @@ var combat := ArcPulse.new()
 var reset_was_down: bool = false
 var impact_count: int = 0
 
-## Selection is metadata for the neutral prototype, never an implicit physics override.
+## Validate selection before scene creation; only explicitly supported pairs activate experimental handling.
 func configure_selection(vehicle_id: String, world_id: String) -> bool:
 	if is_inside_tree() or Catalog.assess(vehicle_id, world_id).is_empty():
 		return false
@@ -81,6 +83,7 @@ func _ready() -> void:
 		rivals.append(car(color))
 		rival_drives.append(ArcadeDrive.new())
 		rival_brains.append(RivalBrain.new())
+	apply_handling_profiles()
 	reset_player()
 	camera = Camera3D.new()
 	add_child(camera)
@@ -149,6 +152,14 @@ func car(color: Color) -> CharacterBody3D:
 	marker.visible = false
 	shutdown_markers.append(marker)
 	return root
+
+func apply_handling_profiles() -> void:
+	var p := DriveProfiles.resolve(selected_vehicle_id, selected_world_id)
+	experimental_handling = not p.is_empty()
+	drive.configure(p)
+	for i in range(rival_drives.size()):
+		var rival_profile: Dictionary = DriveProfiles.resolve(DriveProfiles.RIVAL_IDS[i], selected_world_id) if experimental_handling else {}
+		rival_drives[i].configure(rival_profile)
 
 func reset_player() -> void:
 	player.position = track[0] + Vector3.UP * 0.12
@@ -273,7 +284,7 @@ func step_rival(i: int, delta: float) -> void:
 	director.record_motion(i + 1, previous, rival.position)
 
 ## Godot supplies the normal pointing out of the contacted body.
-## Equal-mass arcade contacts use relative velocity; walls keep the existing response.
+## Mass-weighted arcade contacts use relative velocity; walls keep the existing response.
 func motor_for(body: Object) -> ArcadeDrive:
 	if body == player:
 		return drive
@@ -301,7 +312,7 @@ func resolve_contact(body: CharacterBody3D, motor: ArcadeDrive, hit: KinematicCo
 		return
 	if other_motor == motor:
 		return
-	var response := ArcadeDrive.vehicle_contact(motor.velocity, other_motor.velocity, planar_normal)
+	var response := ArcadeDrive.vehicle_contact(motor.velocity, other_motor.velocity, planar_normal, 0.18, motor.mass, other_motor.mass)
 	motor.velocity = response.first
 	other_motor.velocity = response.second
 	if response.closing_speed > 0.5 and (body == player or other_body == player):
@@ -317,7 +328,7 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.16\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.17\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
 	hud.text += "\nRival shields: %d / %d / %d" % [combat.shields[1], combat.shields[2], combat.shields[3]]
 	if combat.is_disabled(0):
@@ -326,7 +337,9 @@ func update_hud() -> void:
 		hud.text += "\nRestart protection: %.1fs" % combat.protection_time[0]
 	hud.text += "\nShutdowns: %d / %d / %d / %d" % [combat.shutdowns[0], combat.shutdowns[1], combat.shutdowns[2], combat.shutdowns[3]]
 	if not selected_vehicle_id.is_empty():
-		hud.text += "\nSelection: %s / %s (neutral test physics) | Esc / View: menu" % [Catalog.vehicle(selected_vehicle_id)["name"], Catalog.world(selected_world_id)["name"]]
+		hud.text += "\nSelection: %s / %s (%s) | Esc / View: menu" % [Catalog.vehicle(selected_vehicle_id)["name"], Catalog.world(selected_world_id)["name"], DriveProfiles.mode_label(selected_vehicle_id, selected_world_id)]
+		if experimental_handling:
+			hud.text += "\nPrototype mass: %.0f kg | Speed cap: %.1f km/h" % [drive.mass, drive.road_speed * 3.6]
 	hud.text += "\n" + controls.diagnostic
 	if director.phase == RaceDirector.Phase.COUNTDOWN:
 		hud.text += "\nSTART IN %d" % ceili(director.remaining)
