@@ -13,3 +13,6 @@ Eine eigene Industrie-Teststrecke, ein steuerbares Fahrzeug, drei Gegner, drei R
 
 ## Eigenständigkeitsprüfung
 Alle Strecken, Fahrzeuge, Namen, UI, Musik, Effekte und Regeln in ihrer konkreten Ausgestaltung neu entwickeln. Keine fremden Assets oder Originaldaten als Implementierungsgrundlage. Neue Designs sind Vorschläge bis zum Nutzertest; kein Titel oder Design ist rechtlich freigegeben.
+
+## Combat-Entwurf
+Erste eigenständige Mechanik: Arc Pulse, ein fiktiver vorwärts gerichteter Energieimpuls mit sichtbarem Projektil und Abklingzeit. Erst Schildtreffer und Rückmeldung, danach Zerstörung, Wiedereinstieg, KI-Kampf und Rage. Vorläufige Regeln und Abnahmekriterien in docs/COMBAT_DESIGN.md; Umsetzung erst nach erfolgreicher KI-/Kollisionsregression.

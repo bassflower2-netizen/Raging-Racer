@@ -15,3 +15,5 @@ Godot 4.5.1 Standard (gepinnt, nicht als aktuellste Version behauptet), GDScript
 - tests/test_race_progress.gd: Headless-Selbsttest.
 - .github/workflows/ci.yml: Import, Testskript-Parse-Preflight, Regression und Start auf Standard-Linux-Runner. Nach bestandenem Smoke-Test Export mit gepinnter 4.5.1-Standardvorlage, getrennte EXE/PCK, CI-Artefakt mit Lizenzdateien und Prüfsummen. Kein Signieren oder Installer; kein nativer ARM64-Build.
 Grenzen: vereinfachte Kollisionshüllen, sequenzielle, approximative Fahrzeugkontakte ohne Winkelimpuls, Platzierung zwischen Toren approximiert per Sehnenprojektion, keine vollständige Ergebnisliste nach Spielerfinish; Torlogik erkennt kein Verlassen der Strecke zwischen zwei gültigen Toren.
+
+Geplante nächste Schicht: getrennte ArcPulse-Kampflogik mit typisierter Feueranweisung, kontinuierlicher Trefferprüfung, Schildzustand und Reset. Spezifikation in docs/COMBAT_DESIGN.md; noch kein Laufzeitcode.

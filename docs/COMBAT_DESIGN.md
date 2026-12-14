@@ -1,0 +1,35 @@
+# Combat vertical slice — implementation specification v0.1
+Status: proposed own design, not implemented. Gameplay changes gated on successful CI for 0.0.12 (run 49416204456). No original game data or assets used.
+
+## First mechanic: Arc Pulse
+A fictional industrial energy emitter installed on the car. A visible, short-lived energy packet moves forward in the horizontal plane. The driver must align the car; no automatic target lock. The initial prototype uses only original primitive geometry and emissive color. The eventual visual identity, naming and tuning are provisional.
+
+| Parameter | Prototype hypothesis |
+|---|---|
+| Input | F / Xbox X (hold to repeat) |
+| Cooldown | 0.6 s |
+| Energy packet speed | 36 m/s (game-world units) |
+| Range | 26 m |
+| Shield capacity | 100 |
+| Shield loss on hit | 18 |
+| Ammunition | Unlimited in the first test slice |
+
+A packet disappears on its first vehicle or barrier contact, or at maximum range. It cannot hit its owner. No wall penetration, blast area, auto-aim or inherited momentum in the first iteration. All racers have the same shield capacity. Shield depletion is recorded and clamped at zero; driving consequences, destruction and respawn are a separate later iteration. Player-only firing initially; opponents retain current driving behavior.
+
+## Architecture
+- Extend the existing typed RaceInput.Command with a fire flag; retain every existing axis, button, deadzone, fallback and active-device rule. Include deliberate firing activity in device selection, preserve existing merge/decode callers. No new mapping assumptions beyond the already established Xbox-compatible path.
+- Separate ArcPulse combat controller, projectile state and per-racer shield state from track geometry and arcade motor.
+- In the active race physics step, update cooldown and bounded projectile movement. Sweep between previous and current positions using the scene physics query, excluding the owning body's RID. Include wall and vehicle layers. Terminate on the nearest contact. A single projectile can apply damage at most once.
+- Use scene-local state and original primitive visuals; explicitly free visuals on expiration/reset. Do not retain orphan projectile nodes across rounds.
+- Keep combat disabled during countdown and after player finish. No damage or cooldown progression while the race is frozen. Reset clears projectiles, cooldown and all shield values. No changes to checkpoint logic or car collision response.
+
+## Acceptance checks before a build
+1. Existing input, collision, race and 60-second AI regressions still pass.
+2. Holding fire obeys cooldown; released fire does not create packets. No firing before start or after finish.
+3. Swept test hits a real vehicle even when a physics step spans it; owner excluded; barrier blocks a target behind it. Miss expires at range.
+4. Exactly one shield deduction per hit; shield stays in [0,100], reset restores it.
+5. Tests verify actual scene contacts as well as deterministic cooldown and damage math. Verify no remaining projectile visuals after reset.
+6. HUD displays shield, cooldown readiness and hit confirmation. Keyboard and Xbox firing require separate practical tests; synthetic regression alone is not hardware evidence.
+
+## Following iterations
+A separate damage/disable/respawn lifecycle, AI firing with the same combat constraints, then the original risk-energy (Rage) mechanic and balanced counterplay. Do not implement all in one untested change. No external release or trademark clearance implied.

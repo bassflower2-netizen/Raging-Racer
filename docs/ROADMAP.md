@@ -22,7 +22,9 @@
 - [x] 0.0.11: Testtypisierung, CI-Preflight und 15-s-KI-Regression bestanden (Run 49415817621).
 - [ ] 0.0.12: 60-s-Szenentest mit mindestens einer gültigen Runde je Rivalen; CI ausstehend.
 - [ ] Vollständige Mehrfahrzeugrennen, zuverlässiges Überholen, Deadlock-Recovery und Balancing.
-- Eigenständige Waffenmechaniken, Treffer, Schaden, Respawn.
+- [x] Eigenständigen Arc-Pulse-Prototyp und Testkriterien spezifiziert (docs/COMBAT_DESIGN.md; noch kein Gameplay-Code).
+- [ ] Projektil, Feuersteuerung, Schildtreffer und HUD nach erfolgreichem 0.0.12-Lauf.
+- [ ] Zerstörung, Respawn, KI-Kampf und Rage separat entwickeln.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.
 ## M3 — Moderner Grafikstil

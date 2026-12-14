@@ -74,3 +74,6 @@
 - Gegenseitiger planarer Normalimpuls für Fahrzeugkontakte mit gleicher Masse, Restitution 0.18; keine Reaktion auf trennende Kontakte. Wandkontakt bleibt unverändert. Spieler-Kollisionszähler zählt auch eingehende KI-Stöße.
 - Paarimpuls-Regression plus physischer Szenenkontakt und Resetprüfung; bisherige KI-Schwellen unverändert, zusätzlich echter Rundennachweis jedes Rivalen innerhalb 60 s. Spieler ohne Fahrinput kann jetzt durch Kontakt bewegt werden. Skill v0.1.11.
 - CI für 0.0.12 ausstehend. Kein Nachweis zuverlässiger vollständiger Drei-Runden-Rennen; keine Waffen und keine Änderung der Controller-Belegung.
+
+### Vorbereitung Kampfsystem (2026-12-15)
+- Arc-Pulse-Entwurf mit eigener Mechanik, Schnittstellen, vorläufigen Parametern und szenenbasierten Abnahmekriterien dokumentiert. Keine Änderung an Spielcode, Version, Eingabebelegung oder Tests. Neuer Gameplay-Commit erst nach Auswertung von CI 49416204456.
