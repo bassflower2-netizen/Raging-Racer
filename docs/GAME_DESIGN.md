@@ -19,3 +19,6 @@ Erste eigenständige Mechanik: Arc Pulse, ein fiktiver vorwärts gerichteter Ene
 
 ## Verbindlicher Nutzerkanon (2026-12-15)
 Die zwölf Fahrzeuge und zwölf Welten in docs/VEHICLES_AND_WORLDS.md ersetzen den offenen Fahrzeug-/Weltentwurf. Die Heimatwelt-Eignung und die individuelle Ausstattung sind zentral für Fahrzeugwahl und Rennstrategie. Alle übrigen konkreten Balancing- und Kampagnenregeln bleiben Vorschläge.
+
+## Fahrerkanon (verbindlich)
+Die zwölf Fahrer nach docs/DRIVERS.md bilden neben Fahrzeug und Planet eine eigenständige dritte Dimension der Rennstrategie. Alle sechs dauerhaften Bonus-/Maluswerte pro Fahrer gelten unabhängig vom Fahrzeug. Signaturfahrzeuge und Heimatwelten sind Hintergrund, keine Bindung. Fahrerwerte können fahrzeug-/umweltbedingte Nachteile ausgleichen oder verstärken. 1.728 theoretische Kombinationen; konkrete Komposition und Balancing getrennt entwickeln.

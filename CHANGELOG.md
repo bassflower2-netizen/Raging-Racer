@@ -106,3 +106,8 @@
 - 0.0.16: zehn Testgruppen, Windows-Export und Upload bestanden (Run 49419502446).
 - Erste sechs experimentelle Fahrprofile V01/V10/V12 × P01/P10. Basisdaten und Sand-/Schottermodifikatoren getrennt, individuell skalierte Motorwerte und massengewichteter Paarstoß. KI verwendet drei definierte Testprofile und tatsächlichen Tempodeckel; übrige Paare bleiben neutral.
 - Menü/HUD kennzeichnen aktive Profile, Reset behält Auswahl und Werte. Neue Fahrprofil- und Menüregression, Skill v0.1.17. CI ausstehend. Keine neuen Modelle, Geometrie, Spezialantriebe, Waffen oder Panzerungsparameter.
+
+### Fahrerkanon — 2026-12-15
+- 0.0.17: CI 49419929387 vollständig erfolgreich (elf Testgruppen, Windows-Export/Upload).
+- Zwölf unabhängige Fahrerprofile, Lebensläufe, Stärken/Schwächen, 72 exakte Prozentwerte und visuelle Referenzzuordnungen als verbindlicher Kanon aufgenommen. P01-Arbeitsname beibehalten, D09 Text/Bild-Abweichung notiert. Daten und Dokumentation, keine öffentlichen Bilddateien.
+- Skill v0.1.18; drei Auswahldimensionen, 1.728 theoretische Kombinationen. Vorgeschlagene multiplikative Komposition, keine aktive Fahrerphysik, keine neue Spielversion. Laufzeitintegration folgt separat.

@@ -32,3 +32,6 @@
 
 - 0.0.16: zehn Testgruppen, Windows-Export und Upload bestanden (Run 49419502446).
 - 0.0.17: Fahrprofil-, Oberflächen-, Massen- und Szenenintegration statisch geprüft; neue Regression ausstehend. Vorläufige Werte, kein praktisches Balancing und keine vollständige 144-Paar-Abnahme.
+
+- 0.0.17: Run 49419929387 erfolgreich; elf Testgruppen und Windows-Export/Upload bestanden. Fahrprofil-Praxistest weiterhin offen.
+- Fahrerkanon: zwölf eindeutige IDs und sechs Werte pro Fahrer statisch geprüft; noch kein Laufzeitcode, keine Fahrerregression oder neue Spielversion. Keine neuen Spielassets.

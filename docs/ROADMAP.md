@@ -30,7 +30,9 @@
 - [x] Nutzerkanon: zwölf Fahrzeugidentitäten und zwölf Heimatwelten verbindlich dokumentiert.
 - [x] Datengesteuerter Katalog mit zwölf Fahrzeugen und zwölf Welten, qualitative 144-Paar-Matrix (0.0.15; Katalogregression bestanden).
 - [x] Fahrzeug-/Planetenauswahl und Übergabe an neutralen Testlauf (0.0.16; Regression und Export bestanden).
-- [x] Erste sechs experimentelle Radfahrzeug-/Sand-/Schotterprofile mit Masse und Motorparametern (0.0.17; CI ausstehend).
+- [x] Erste sechs experimentelle Radfahrzeug-/Sand-/Schotterprofile mit Masse und Motorparametern (0.0.17; CI bestanden).
+- [x] Zwölf Fahrer, 72 exakte Prozentwerte und unabhängige Kombinationen als Nutzerkanon dokumentiert (docs/DRIVERS.md, data/drivers.json).
+- [ ] Fahrerkatalog-Laufzeitprüfung, unabhängige Fahrerauswahl, Fahrer-/Fahrzeug-/Umwelt-Komposition für Spieler und KI. 1.728 theoretische Tripel enumerieren; neutrale Referenz erhalten.
 - [ ] Fahrgefühl und Rennbalance praktisch abnehmen; weitere Chassis, Oberflächen, Spezialantriebe und individuelle Ausstattung entwickeln.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.
@@ -38,5 +40,5 @@
 - Zwölf kanongetreue Fahrzeugmodelle, modulare Streckenarchitektur für zwölf Welten, Beleuchtung, Partikel, Sound. Referenzabgleich je Fahrzeug.
 - Grafische Qualität und Spielgefühl anhand des Vertical Slice freigeben lassen.
 ## M4 — Grundspiel
-- Fahrzeugauswahl, Upgrades, Kampagne, zwölf Welten, 12×12-Kompatibilitäts- und Balancing-Prüfung, Speichern.
+- Fahrzeugauswahl, Upgrades, Kampagne, zwölf Welten, 12×12×12-Fahrer-/Fahrzeug-/Welten-Kompatibilitäts- und Balancing-Prüfung, Speichern.
 - Windows-Export, Performance-Test, Regressionstests und dokumentierte Asset-Rechte.

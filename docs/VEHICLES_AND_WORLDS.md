@@ -128,3 +128,6 @@ Genau zwölf geplante Fahrzeuge und zwölf Welten, jeweils mit einer bevorzugten
 - Die bisherige planare Fahrphysik und Arc Pulse bleiben als technische Tests erhalten. Erweiterung für Ketten, Kufen, Wasser, Antigravitation, Höhenbewegung, Gravitation und unterschiedliche Massen schrittweise, unter Regression. Nicht behaupten, dass aktuelle Szene diese Antriebe schon abbildet.
 - Vor Modellierung verbindliche 3D-Ansichten und Abgleich mit der Nutzer-Konzepttafel; pro Fahrzeug Antrieb, Silhouette, Farben, Ausrüstung und Montagepunkte überprüfen. Herkunft und Weitergaberechte von Bild-/Modell-/Audioassets dokumentieren.
 - Abnahme: 12 eindeutige Fahrzeug-IDs, 12 eindeutige Welt-IDs, genau eine Heimatwelt pro Fahrzeug, vollständige Ausstattung, später 144 ausgewertete Kombinationen mit dokumentierten Vorteilen/Nachteilen, fahrbare Routen, kein ungewollter Fortschritt durch Sonderbewegung, keine Regression der Xbox-Steuerung. Tatsächlicher Umfang getrennt vom Zielumfang dokumentieren.
+
+## Ergänzung Fahrer
+Der Fahrzeug-/Weltenkanon bleibt unverändert. Die zwölf Fahrer aus docs/DRIVERS.md sind unabhängig von der Wahl des Fahrzeugs und der Welt. Signaturfahrzeug ist keine Einschränkung. Dauerhafte Fahrerwerte ergänzen, nicht ersetzen, die Fahrzeugspezialisierung. 144 Fahrzeug-Welt-Paare × 12 Fahrer = 1.728 theoretische Tripel.

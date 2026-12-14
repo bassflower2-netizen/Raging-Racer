@@ -39,3 +39,6 @@ Zero shield causes a temporary system shutdown rather than a physical explosion.
 
 ## Vorrang des Nutzerkanons
 Arc Pulse, identische Schildwerte und bisherige Parameter sind neutrale Testmechaniken, nicht die endgültige Bewaffnung aller Fahrzeuge. docs/VEHICLES_AND_WORLDS.md definiert je Fahrzeug die verbindliche offensive, defensive und Heckausrüstung. KI-Feuerlogik, Cooldowns und Effekte müssen künftig je Loadout konfigurierbar sein; individuelle Fähigkeiten schrittweise statt als ungetesteter Sammelpatch umsetzen.
+
+## Fahrerwerte (kanonisch, noch nicht aktiv)
+Offensive, Waffenstärke und Defensive aus docs/DRIVERS.md gelten dauerhaft auf jedem Fahrzeug. Vorgeschlagene separate Wirkung auf Feuerrate, Treffer-/Effektstärke und Schutzkapazität; vorläufig, keine doppelte Anwendung eines Bonus. Waffen bleiben fahrzeugspezifisch. Keine Änderungen der bisherigen Arc-Pulse-Regression durch die Datenaufnahme.

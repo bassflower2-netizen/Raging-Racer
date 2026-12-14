@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.17
+# GameBlamer Game Developer Skill v0.1.18
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -99,3 +99,8 @@
 - Chassis-Basiswerte und Oberflächenmodifier getrennt halten. Qualitative Eignung nicht automatisch in Physik übersetzen; nur explizit implementierte Paare aktivieren. Unbekannte Kombinationen als neutralen Testmodus markieren, nicht als reale Planeteneignung.
 - Motorparameter pro Teilnehmer instanzbasiert halten; KI auf den tatsächlichen Geschwindigkeitsdeckel abstimmen. Paarstoß mit Massen gewichten, neutralen Gleichmassenzweig beibehalten. Reset erhält das Profil, setzt Bewegung zurück.
 - Erst sechs Radfahrzeug-Sand/Schotter-Paare testen, danach Spezialantriebe. Menü, HUD, Daten, Szene und Messwerte müssen übereinstimmen. Teststrecken- und Hardwaregrenzen offen nennen.
+
+## Verbindliche unabhängige Fahrerprofile
+- Zwölf Fahrer D01–D12 mit Lebensläufen, Stärken/Schwächen, visuellen Referenzen und exakt sechs Nutzerprozentwerten je Fahrer gemäß docs/DRIVERS.md und data/drivers.json. Signaturfahrzeuge nicht als Auswahlzwang interpretieren. Fahrer, Fahrzeug und Welt separat auswählen; theoretisch 1.728 Tripel.
+- Dauerhafte Fahrerboni auch bei fremdem Fahrzeug und auf fremder Welt erhalten. Qualitative Hinweise nicht eigenmächtig in weitere Zahlen umwandeln; negative und Nullwerte nicht entfernen. Berechnung aus Basiswerten ohne kumulatives Stapeln; Spieler/KI gleich behandeln. Kompositionsformel und Zuordnung der Kampfwerte vorläufig, getrennt von kanonischen Prozenten dokumentieren. Keine fehlenden Antriebe durch Prozentbonus freischalten.
+- Bildreferenzen nicht ungeprüft öffentlich hochladen. Textkanon hat Vorrang, Abweichungen bei D09 vor Porträtproduktion klären. Neutralen Testmodus erhalten. Daten-, Auswahl-, Kompositions- und Szenenregression schrittweise ergänzen.

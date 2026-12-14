@@ -24,4 +24,7 @@ Keine Original-ROMs, extrahierten Daten, fremden Spielassets oder Zugangsdaten v
 
 0.0.16: Startmenü mit allen zwölf Fahrzeugen und Welten, Katalogdetails, qualitativer Eignung und Auswahlübergabe an neutralen Testlauf. Esc / Xbox View zurück. Keine individuellen Fahrzeugmodelle, Waffen oder planetaren Strecken aktiv. 0.0.16: zehn Testgruppen, Windows-Export und Upload bestanden (Run 49419502446).
 
-0.0.17: sechs aktive experimentelle Kombinationen aus Dune-Viper, Canyon-Wraith, Neon-Bastion und P01/P10; unterschiedliche Masse, Tempo, Beschleunigung, Bremsung, Grip und Lenkung. KI nutzt dieselben Profile. Andere Kombinationen bleiben neutral. Dieselbe Greybox-Strecke, keine neuen Modelle oder Spezialantriebe. Werte vorläufig; neue Regression ausstehend.
+0.0.17: sechs aktive experimentelle Kombinationen aus Dune-Viper, Canyon-Wraith, Neon-Bastion und P01/P10; unterschiedliche Masse, Tempo, Beschleunigung, Bremsung, Grip und Lenkung. KI nutzt dieselben Profile. Andere Kombinationen bleiben neutral. Dieselbe Greybox-Strecke, keine neuen Modelle oder Spezialantriebe. Werte vorläufig; elf Testgruppen, Windows-Export und Upload bestanden (Run 49419929387).
+
+## Fahrerkanon
+Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwölf Fahrzeugen und Welten kombinierbar. 1.728 theoretische Konfigurationen. Verbindlicher Katalog: docs/DRIVERS.md und data/drivers.json. Aktuell Daten und Design, noch keine Fahrerauswahl oder aktive Fahrerboni im Spiel.

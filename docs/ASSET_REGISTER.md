@@ -11,3 +11,5 @@ Keine Audio-, Bild-, Modell- oder ROM-Dateien enthalten. Neue Assets erst nach H
 | Ausfall-Warnmarker | Eigene prozedurale BoxMesh-Geometrie und Farbe | 0.0.14, keine fremden Assets |
 
 | Nutzer-Konzepttafel für zwölf Fahrzeuge/Welten | Vom Nutzer im Projektchat bereitgestellt; Textbeschreibung in docs/VEHICLES_AND_WORLDS.md | Visuelle Referenz außerhalb des öffentlichen Repositorys; Bilddatei nicht hochgeladen, Weitergaberechte vor Nutzung als öffentliches Spielasset prüfen |
+
+| Zwei Nutzer-Konzepttafeln Fahrer 1–6 und 7–12 | Vom Nutzer im Projektchat bereitgestellt; Zuordnung und sichtbare Merkmale in docs/DRIVERS.md | Nicht öffentlich hochgeladen; Rechte vor Verwendung prüfen, Textabweichung D09 vermerkt, fremde Logos nicht übernehmen |
