@@ -17,3 +17,5 @@ Godot 4.5.1 Standard (gepinnt, nicht als aktuellste Version behauptet), GDScript
 Grenzen: vereinfachte Kollisionshüllen, sequenzielle, approximative Fahrzeugkontakte ohne Winkelimpuls, Platzierung zwischen Toren approximiert per Sehnenprojektion, keine vollständige Ergebnisliste nach Spielerfinish; Torlogik erkennt kein Verlassen der Strecke zwischen zwei gültigen Toren.
 
 scripts/arc_pulse.gd: getrennte Kampfzustände, typisierte Feueranweisung, PhysicsDirectSpaceState3D-Ray-Sweep mit Besitzer-RID-Ausschluss, Schildwerte und Reset, eigene primitive Energieeffekte. tests/test_arc_pulse.gd: physische Treffer-, Barriere-, Reichweiten- und Zustandsregression. Zerstörung und KI-Kampf fehlen.
+
+0.0.14: ArcPulse verwaltet zusätzlich Ausfall-/Schutzzeiten und Ausfallzähler pro Fahrzeug. Main überspringt Offline-Motor/Checkpoint-Updates und behandelt Offline-Kontakt als Wandreaktion. Neustart ohne Positionsänderung; einfacher Warnmarker aus eigener Geometrie. tests/test_vehicle_lifecycle.gd prüft Zustandsmathematik und Szene. Keine KI-Waffen oder physische Zerstörung.

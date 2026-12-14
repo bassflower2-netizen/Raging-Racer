@@ -7,3 +7,5 @@
 Keine Audio-, Bild-, Modell- oder ROM-Dateien enthalten. Neue Assets erst nach Herkunfts- und Lizenzdokumentation aufnehmen.
 
 | Arc-Pulse-Energiepaket | Eigene prozedurale Godot SphereMesh-Geometrie und Emissionsfarbe | 0.0.13, keine fremden Bild- oder Modelldaten |
+
+| Ausfall-Warnmarker | Eigene prozedurale BoxMesh-Geometrie und Farbe | 0.0.14, keine fremden Assets |

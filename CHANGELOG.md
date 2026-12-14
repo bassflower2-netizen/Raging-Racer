@@ -82,3 +82,8 @@
 - CI 49416204456 erfolgreich: sämtliche bisherigen Tests, 60-s-KI-Regressionslauf mit je drei Runden ohne Recovery und Windows-Export bestanden.
 - Eigener Arc-Pulse-Prototyp: sichtbares Energiepaket, F/X, 0.6 s Cooldown, kontinuierliche Szenen-Trefferprüfung mit Eigentümerausschluss und Wandblockade, Schildwerte aller Fahrer und Treffer-HUD. Keine Zerstörung oder KI-Waffen.
 - Neue Eingabe- und physische Arc-Pulse-Regression; bestehende Fahrsteuerung unverändert, neues X-Mapping noch nicht praktisch geprüft. Skill v0.1.12, CI ausstehend.
+
+## 0.0.14 — 2026-12-15
+- 0.0.13 CI 49416748850: alle Regressionen und Windows-Export bestanden; Artefakt-Upload bei erster Prüfung noch aktiv.
+- Bei null Schild 2.5 s stationärer Systemausfall, sichtbarer Warnmarker, kein Fahren/Feuern/Torfortschritt, weiterhin fester Kollisionskörper. Automatischer Neustart am selben Ort, 100 Schild und 1 s Trefferschutz. Kein physisches Zerstörungsmodell, keine KI-Waffen. Werte vorläufig.
+- Lifecycle-Regression für Zustände, Timer, Schutz, Reset und Szenenintegration. Skill v0.1.13. Neuer CI-Lauf ausstehend; keine Eingabeänderung.

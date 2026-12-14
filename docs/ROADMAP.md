@@ -23,9 +23,10 @@
 - [x] 0.0.12: 60-s-Szenentest, je drei gültige Runden, keine Recovery (Run 49416204456).
 - [ ] Vollständige Mehrfahrzeugrennen, zuverlässiges Überholen, Deadlock-Recovery und Balancing.
 - [x] Eigenständigen Arc-Pulse-Prototyp und Testkriterien spezifiziert (docs/COMBAT_DESIGN.md; noch kein Gameplay-Code).
-- [x] Arc-Pulse-Projektil, Feuersteuerung, Schildtreffer und HUD implementiert (0.0.13; CI ausstehend).
+- [x] Arc-Pulse-Projektil, Feuersteuerung, Schildtreffer und HUD implementiert (0.0.13; Regression und Export bestanden).
 - [ ] Praktischer Test von F/X und sichtbaren Treffern.
-- [ ] Zerstörung, Respawn, KI-Kampf und Rage separat entwickeln.
+- [x] Vorläufiger Fahrzeug-Lifecycle mit stationärem Systemausfall und automatischem Neustart (0.0.14; CI ausstehend).
+- [ ] Zerstörungseffekte, KI-Kampf und Rage separat entwickeln.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.
 ## M3 — Moderner Grafikstil

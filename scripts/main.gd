@@ -15,6 +15,7 @@ const WALL_LAYER: int = 1
 var track: Array[Vector3] = []
 var player: CharacterBody3D
 var rivals: Array[CharacterBody3D] = []
+var shutdown_markers: Array[MeshInstance3D] = []
 const GRID_OFFSETS: Array[float] = [-4.0, -8.0, -12.0]
 var rival_drives: Array[ArcadeDrive] = []
 var rival_brains: Array[RivalBrain] = []
@@ -132,6 +133,9 @@ func car(color: Color) -> CharacterBody3D:
 	for x in [-0.88, 0.88]:
 		for z in [-0.88, 0.88]:
 			box(root, Vector3(0.4, 0.58, 0.65), Vector3(x, 0.34, z), Color("15181c"))
+	var marker := box(root, Vector3(1.0, 0.25, 1.0), Vector3(0, 1.45, 0), Color("ff5834"))
+	marker.visible = false
+	shutdown_markers.append(marker)
 	return root
 
 func reset_player() -> void:
@@ -144,6 +148,7 @@ func reset_player() -> void:
 	for i in range(rivals.size()):
 		place_rival_on_grid(i)
 	combat.reset(1 + rivals.size())
+	sync_combat_status()
 
 func place_rival_on_grid(i: int) -> void:
 	var t := fposmod(GRID_OFFSETS[i], float(N))
@@ -179,20 +184,23 @@ func step_race(delta: float, command: RaceInput.Command) -> void:
 		update_hud()
 		return
 	delta = racing_delta
-	var previous := player.position
-	var nearest: float = INF
-	for p in track:
-		nearest = minf(nearest, Vector2(p.x - player.position.x, p.z - player.position.z).length())
-	var displacement := drive.step(delta, command.throttle, command.brake, command.steer, command.handbrake, nearest < WIDTH * 0.5)
-	player.rotation.y = drive.heading
-	var hit := player.move_and_collide(Vector3(displacement.x, 0, displacement.y))
-	if hit != null:
-		resolve_contact(player, drive, hit)
-	if player.position.length() > 70.0:
-		reset_player()
-		update_hud()
-		return
-	director.record_motion(0, previous, player.position)
+	if combat.is_disabled(0):
+		drive.velocity = Vector2.ZERO
+	else:
+		var previous := player.position
+		var nearest: float = INF
+		for p in track:
+			nearest = minf(nearest, Vector2(p.x - player.position.x, p.z - player.position.z).length())
+		var displacement := drive.step(delta, command.throttle, command.brake, command.steer, command.handbrake, nearest < WIDTH * 0.5)
+		player.rotation.y = drive.heading
+		var hit := player.move_and_collide(Vector3(displacement.x, 0, displacement.y))
+		if hit != null:
+			resolve_contact(player, drive, hit)
+		if player.position.length() > 70.0:
+			reset_player()
+			update_hud()
+			return
+		director.record_motion(0, previous, player.position)
 	for i in range(rivals.size()):
 		step_rival(i, delta)
 	director.end_tick()
@@ -210,13 +218,28 @@ func step_combat(delta: float, fire: bool) -> void:
 	bodies.append_array(rivals)
 	var space := get_world_3d().direct_space_state
 	combat.advance(delta, space, bodies)
-	if fire:
+	sync_combat_status()
+	if fire and not combat.is_disabled(0):
 		var forward := drive.forward()
 		combat.try_fire(self, player, Vector3(forward.x, 0, forward.y))
+
+func sync_combat_status() -> void:
+	for id in range(shutdown_markers.size()):
+		var disabled := combat.is_disabled(id)
+		shutdown_markers[id].visible = disabled
+		if disabled:
+			var motor: ArcadeDrive = drive if id == 0 else rival_drives[id - 1]
+			motor.velocity = Vector2.ZERO
+			if id > 0:
+				rival_brains[id - 1].stuck_time = 0.0
+				rival_brains[id - 1].reverse_remaining = 0.0
 
 func step_rival(i: int, delta: float) -> void:
 	var rival := rivals[i]
 	var motor := rival_drives[i]
+	if combat.is_disabled(i + 1):
+		motor.velocity = Vector2.ZERO
+		return
 	var brain := rival_brains[i]
 	var obstacles: Array[Vector3] = [player.position]
 	for other in rivals:
@@ -242,12 +265,20 @@ func motor_for(body: Object) -> ArcadeDrive:
 			return rival_drives[i]
 	return null
 
+func racer_id(body: Object) -> int:
+	if body == player:
+		return 0
+	for i in range(rivals.size()):
+		if body == rivals[i]:
+			return i + 1
+	return -1
+
 func resolve_contact(body: CharacterBody3D, motor: ArcadeDrive, hit: KinematicCollision3D) -> void:
 	var normal := hit.get_normal()
 	var planar_normal := Vector2(normal.x, normal.z)
 	var other_body := hit.get_collider()
 	var other_motor := motor_for(other_body)
-	if other_motor == null:
+	if other_motor == null or combat.is_disabled(racer_id(other_body)):
 		if motor.resolve_impact(planar_normal) and body == player:
 			impact_count += 1
 		return
@@ -269,9 +300,14 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.13\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.14\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
 	hud.text += "\nRival shields: %d / %d / %d" % [combat.shields[1], combat.shields[2], combat.shields[3]]
+	if combat.is_disabled(0):
+		hud.text += "\nSYSTEM OFFLINE — restart in %.1fs" % combat.disabled_time[0]
+	elif combat.is_protected(0):
+		hud.text += "\nRestart protection: %.1fs" % combat.protection_time[0]
+	hud.text += "\nShutdowns: %d / %d / %d / %d" % [combat.shutdowns[0], combat.shutdowns[1], combat.shutdowns[2], combat.shutdowns[3]]
 	hud.text += "\n" + controls.diagnostic
 	if director.phase == RaceDirector.Phase.COUNTDOWN:
 		hud.text += "\nSTART IN %d" % ceili(director.remaining)

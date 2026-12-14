@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.12
+# GameBlamer Game Developer Skill v0.1.13
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -73,3 +73,8 @@
 - Bewegte Energieeffekte per begrenztem Sweep prüfen, Eigentümer ausschließen, ersten Kontakt abschließend verarbeiten. Effektzustand und Grafik synchron entfernen; Countdown, Finish und Reset ausdrücklich berücksichtigen.
 - Schaden begrenzen und Schildtreffer, Abklingzeit, Barriere, Fehlschuss, Selbsttrefferausschluss, Reset und tatsächliche Szene prüfen. Separate Zerstörungs-/Respawn-Regeln erst nach bestandener Regression ergänzen.
 - 0.0.12: 60-s-Regression bestanden, drei gültige Runden pro Gegner und keine Recoveries in dieser Fixture. Keine allgemeine Garantie für alle Strecken oder Verkehrssituationen.
+
+## Fahrzeug-Lifecycle
+- Ausfall, Wiederanlauf und Trefferschutz explizit pro Teilnehmer verwalten. Zeit ausschließlich während aktiver Rennphase fortschreiben; Überlauf zwischen Zuständen berücksichtigen.
+- Im ersten Prototyp an gleicher Position wieder aktivieren, keine Teleport-/Checkpoint-Gutschrift. Offline-Fahrzeug bleibt physisches Hindernis, bekommt keine Fahrbefehle und keine Impulse. Wiederholte Treffer verlängern den Ausfall nicht. Motor, KI-Recovery, Marker und Reset synchron halten.
+- Zustandswechsel, Mehrfachtreffer, Zeitgrenze, Schutz, Stillstand, fehlenden Torfortschritt und Reset sowohl isoliert als auch in der realen Szene prüfen. Optische Lesbarkeit und Balance separat praktisch testen. Kein automatischer Beweis vollständiger Rennen mit Kampf.

@@ -33,3 +33,6 @@ A packet disappears on its first vehicle or barrier contact, or at maximum range
 
 ## Following iterations
 A separate damage/disable/respawn lifecycle, AI firing with the same combat constraints, then the original risk-energy (Rage) mechanic and balanced counterplay. Do not implement all in one untested change. No external release or trademark clearance implied.
+
+## Vehicle lifecycle prototype 0.0.14
+Zero shield causes a temporary system shutdown rather than a physical explosion. The car remains solid, stationary and visibly marked at its last position for 2.5 seconds of active race time. It cannot drive, fire, gain checkpoints or be pushed while offline; contacts treat it as a static obstacle. Extra hits do not extend the timer. Automatic restart restores 100 shield at the same position, with 1 second of hit protection. Protection does not remove physical collision. No position advance or lap credit on restart. Countdown and finish freeze combat timers. Restart and protection timing are original provisional game-design values. Full race reset clears timers and counters. No AI firing yet. The earlier statement that zero shield has no driving effect applies only to 0.0.13.

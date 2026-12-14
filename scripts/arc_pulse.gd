@@ -5,8 +5,13 @@ const RANGE: float = 26.0
 const COOLDOWN: float = 0.6
 const MAX_SHIELD: int = 100
 const DAMAGE: int = 18
+const DISABLE_SECONDS: float = 2.5
+const PROTECTION_SECONDS: float = 1.0
 const HIT_MASK: int = 3
 var shields: Array[int] = []
+var disabled_time: Array[float] = []
+var protection_time: Array[float] = []
+var shutdowns: Array[int] = []
 var cooldown: float = 0.0
 var hits: int = 0
 var fired: int = 0
@@ -23,8 +28,14 @@ var shots: Array[Shot] = []
 func reset(count: int) -> void:
 	clear_shots()
 	shields.clear()
+	disabled_time.clear()
+	protection_time.clear()
+	shutdowns.clear()
 	for i in range(count):
 		shields.append(MAX_SHIELD)
+		disabled_time.append(0.0)
+		protection_time.append(0.0)
+		shutdowns.append(0)
 	cooldown = 0.0
 	hits = 0
 	fired = 0
@@ -42,11 +53,36 @@ func remove_visual(shot: Shot) -> void:
 			parent.remove_child(shot.visual)
 		shot.visual.queue_free()
 
+func is_disabled(index: int) -> bool:
+	return index >= 0 and index < disabled_time.size() and disabled_time[index] > 0.0
+
+func is_protected(index: int) -> bool:
+	return index >= 0 and index < protection_time.size() and protection_time[index] > 0.0
+
 func apply_hit(index: int) -> void:
-	if index < 0 or index >= shields.size():
+	if index < 0 or index >= shields.size() or is_disabled(index) or is_protected(index):
 		return
 	shields[index] = maxi(0, shields[index] - DAMAGE)
 	hits += 1
+	if shields[index] == 0:
+		disabled_time[index] = DISABLE_SECONDS
+		shutdowns[index] += 1
+
+## Advance race-time only. Excess time beyond restart consumes protection.
+## Vehicles stay in their last physical position; no checkpoint is granted.
+func advance_recovery(delta: float) -> void:
+	if delta <= 0.0:
+		return
+	for i in range(shields.size()):
+		var remaining := delta
+		if is_disabled(i):
+			var used := minf(remaining, disabled_time[i])
+			disabled_time[i] = maxf(0.0, disabled_time[i] - used)
+			remaining -= used
+			if disabled_time[i] <= 0.0:
+				shields[i] = MAX_SHIELD
+				protection_time[i] = PROTECTION_SECONDS
+		protection_time[i] = maxf(0.0, protection_time[i] - remaining)
 
 func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3) -> bool:
 	if cooldown > 0.0 or not is_instance_valid(source):
@@ -81,6 +117,7 @@ func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3) -> bool
 func advance(delta: float, space: PhysicsDirectSpaceState3D, bodies: Array[CharacterBody3D]) -> void:
 	if delta <= 0.0:
 		return
+	advance_recovery(delta)
 	cooldown = maxf(0.0, cooldown - delta)
 	for i in range(shots.size() - 1, -1, -1):
 		var shot := shots[i]

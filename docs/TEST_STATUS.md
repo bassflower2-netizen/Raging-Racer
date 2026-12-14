@@ -1,4 +1,4 @@
-# Prüfstand 0.0.13
+# Prüfstand 0.0.14
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -21,4 +21,6 @@
 - 0.0.12: Paarimpulse, echte Kontaktprüfung, Reset und 60-s-Langzeitregression: CI 49416204456 erfolgreich; Windows-Export bestanden. Bisherige 3-s- und 15-s-Schwellen bleiben aktiv. Spieler ohne Fahrinput ist durch Stöße beweglich. Keine vollständige Mehrfahrzeug-Abnahme; Xbox-Code unverändert.
 
 - 0.0.12: nach 60 s 693.577 / 773.123 / 842.207 m Fahrstrecke, je drei gültige Runden, keine Recoveries. Ein Szenario ohne Spielerfahrbefehle; kein allgemeiner KI-Nachweis.
-- 0.0.13: Arc Pulse, Input-Erweiterung und neue Szenenregression statisch geprüft; CI ausstehend. Bestehende Fahrbelegung bleibt erhalten; F/X sowie Effekte noch nicht praktisch abgenommen. Null Schild hat noch keine Fahrwirkung.
+- 0.0.13: Arc Pulse, Input-Erweiterung und Szenenregression: CI 49416748850 Regression und Windows-Export bestanden; Artefakt-Upload bei erster Prüfung laufend. Bestehende Fahrbelegung bleibt erhalten; F/X sowie Effekte noch nicht praktisch abgenommen. Null Schild hatte in 0.0.13 noch keine Fahrwirkung.
+
+- 0.0.14: Lifecycle-Code und neue Regression statisch geprüft; CI ausstehend. Kein Nachweis praktischer Kampfqualität oder KI-Kampf. Keine Änderung der Eingabebelegung.
