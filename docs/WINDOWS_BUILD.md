@@ -1,4 +1,4 @@
-# Windows x64 development build 0.0.15
+# Windows x64 development build 0.0.16
 This is an unsigned technical preview, not a commercial release. No installer or Godot editor required.
 1. Open the Actions tab of the Raging-Racer repository and choose a successful main run.
 2. Download the Raging-Racer-Windows-x64 artifact (GitHub login required). Extract the entire archive into one folder.
@@ -19,3 +19,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.14: zero shield now causes a 2.5-second stationary shutdown, red indicator, full shield restart and 1-second hit protection. This is a system shutdown, not a destruction animation. Values provisional. No change to driving or firing bindings. New regression pending.
 
 0.0.14 passed CI and exported a Windows build. 0.0.15 adds the canonical vehicle/world catalog and a provisional compatibility assessment; driving scene and bindings are unchanged. Vehicle selection, specialized driving and planetary tracks are not yet available.
+
+0.0.16: select a vehicle and world in the garage menu, review the provisional fit and start the neutral test race. Escape / Xbox View returns to the menu. The choice is retained during the session, not saved to disk. Selected vehicle and planet are metadata only; specialized driving and tracks are not active. Keyboard/controller menu navigation requires practical verification.

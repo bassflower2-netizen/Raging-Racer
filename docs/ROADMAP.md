@@ -28,8 +28,9 @@
 - [x] Vorläufiger Fahrzeug-Lifecycle mit stationärem Systemausfall und automatischem Neustart (0.0.14; CI bestanden).
 - [ ] Zerstörungseffekte, KI-Kampf und Rage separat entwickeln; KI und Kampfschnittstellen für individuelle Fahrzeugausrüstung auslegen.
 - [x] Nutzerkanon: zwölf Fahrzeugidentitäten und zwölf Heimatwelten verbindlich dokumentiert.
-- [x] Datengesteuerter Katalog mit zwölf Fahrzeugen und zwölf Welten, qualitative 144-Paar-Matrix (0.0.15; CI ausstehend).
-- [ ] Fahrzeugauswahl und erste getestete unterschiedliche Fahrprofile für Radfahrzeuge auf Sand/Schotter; anschließend Spezialantriebe und individuelle Ausstattung; neutrale Greybox-Regression erhalten.
+- [x] Datengesteuerter Katalog mit zwölf Fahrzeugen und zwölf Welten, qualitative 144-Paar-Matrix (0.0.15; Katalogregression bestanden).
+- [x] Fahrzeug-/Planetenauswahl und Übergabe an neutralen Testlauf (0.0.16; CI ausstehend).
+- [ ] Erste getestete unterschiedliche Fahrprofile für Radfahrzeuge auf Sand/Schotter; anschließend Spezialantriebe und individuelle Ausstattung; neutrale Greybox-Regression erhalten.
 - HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.
 ## M3 — Moderner Grafikstil

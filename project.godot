@@ -2,8 +2,8 @@ config_version=5
 
 [application]
 config/name="Raging Racer - Prototype"
-config/version="0.0.15"
-run/main_scene="res://scenes/main.tscn"
+config/version="0.0.16"
+run/main_scene="res://scenes/game_shell.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 
 [display]

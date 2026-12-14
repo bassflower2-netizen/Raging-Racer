@@ -96,3 +96,8 @@
 - CI 49417155987 erfolgreich: acht Testgruppen einschließlich Lifecycle, Windows-Export und Upload bestanden.
 - Nutzerkanon als GDScript-Datenkatalog mit zwölf Fahrzeugen, zwölf Welten, Antrieb, Optik, separaten Ausstattungs-IDs und vollständigen Beschreibungen übertragen. Baryon-Gravitation 3× als Kanonwert, übrige konkrete Gravitation nicht festgelegt.
 - 144 Paarungen qualitativ erfasst: 19 vorgeschlagene Vorteile, 29 vorgeschlagene Nachteile, 96 unbewertet. Keine Physikmodifier oder Befahrbarkeitszusage. Katalogregression hinzugefügt, Skill v0.1.15; CI ausstehend. Gameplay außer Versionsanzeige unverändert.
+
+## 0.0.16 — 2026-12-15
+- 0.0.15: neun Testgruppen und Windows-Export/Upload bestanden (Run 49419081091).
+- Kataloggestütztes Startmenü, Auswahl aller 12+12 Einträge, Originalbeschreibungen, Heimatwelt und qualitative Eignung; stabile IDs an neutralen Testlauf übergeben und im HUD anzeigen. Rückkehr via Esc/View, Auswahl bleibt in Sitzung erhalten. Keine individuelle Physik oder Modelle aktiv.
+- GameShell verwaltet Szenenwechsel, Menüregression ergänzt, separaten Starttest der neutralen Rennszene erhalten. Skill v0.1.16; CI ausstehend. Controller-Fahrbelegung unverändert; Menü-Hardwaretest offen.

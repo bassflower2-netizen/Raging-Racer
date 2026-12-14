@@ -5,6 +5,10 @@ const ArcadeDrive = preload("res://scripts/arcade_drive.gd")
 const RaceInput = preload("res://scripts/race_input.gd")
 const RivalBrain = preload("res://scripts/rival_brain.gd")
 const ArcPulse = preload("res://scripts/arc_pulse.gd")
+const Catalog = preload("res://scripts/content_catalog.gd")
+signal return_to_selection
+var selected_vehicle_id: String = ""
+var selected_world_id: String = ""
 const N: int = 80
 const RX: float = 35.0
 const RZ: float = 23.0
@@ -27,6 +31,14 @@ var director := RaceDirector.new()
 var combat := ArcPulse.new()
 var reset_was_down: bool = false
 var impact_count: int = 0
+
+## Selection is metadata for the neutral prototype, never an implicit physics override.
+func configure_selection(vehicle_id: String, world_id: String) -> bool:
+	if is_inside_tree() or Catalog.assess(vehicle_id, world_id).is_empty():
+		return false
+	selected_vehicle_id = vehicle_id
+	selected_world_id = world_id
+	return true
 
 func _ready() -> void:
 	var world := WorldEnvironment.new()
@@ -166,8 +178,13 @@ func place_rival_on_grid(i: int) -> void:
 
 func _input(event: InputEvent) -> void:
 	controls.note_event(event)
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2:
-		controls.show_details = not controls.show_details
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_F2:
+			controls.show_details = not controls.show_details
+		elif event.keycode == KEY_ESCAPE and not selected_vehicle_id.is_empty():
+			return_to_selection.emit()
+	elif event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_BACK and not selected_vehicle_id.is_empty():
+		return_to_selection.emit()
 
 func _physics_process(delta: float) -> void:
 	var command := controls.sample()
@@ -300,7 +317,7 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.15\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.16\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
 	hud.text += "\nRival shields: %d / %d / %d" % [combat.shields[1], combat.shields[2], combat.shields[3]]
 	if combat.is_disabled(0):
@@ -308,6 +325,8 @@ func update_hud() -> void:
 	elif combat.is_protected(0):
 		hud.text += "\nRestart protection: %.1fs" % combat.protection_time[0]
 	hud.text += "\nShutdowns: %d / %d / %d / %d" % [combat.shutdowns[0], combat.shutdowns[1], combat.shutdowns[2], combat.shutdowns[3]]
+	if not selected_vehicle_id.is_empty():
+		hud.text += "\nSelection: %s / %s (neutral test physics) | Esc / View: menu" % [Catalog.vehicle(selected_vehicle_id)["name"], Catalog.world(selected_world_id)["name"]]
 	hud.text += "\n" + controls.diagnostic
 	if director.phase == RaceDirector.Phase.COUNTDOWN:
 		hud.text += "\nSTART IN %d" % ceili(director.remaining)

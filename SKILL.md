@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.15
+# GameBlamer Game Developer Skill v0.1.16
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -89,3 +89,8 @@
 - Nutzerkanon mechanisch in stabile Fahrzeug-/Welt-IDs übertragen; vollständige Originalbeschreibungen im Datenprofil erhalten. Fähigkeiten getrennt nach Antrieb, Offensive, Defensive und Heckausrüstung modellieren. Kein Ersatz durch einheitliche Ausrüstung.
 - Qualitative Eignung von gemessenen Physikparametern trennen. Nicht bewertete Kombinationen als unassessed kennzeichnen; keine automatische Neutralität, Fahrbarkeit oder finale Balance ableiten.
 - Katalog auf Eindeutigkeit, Referenzen, vollständige Ausstattung, Heimatwelt-Eignung, nicht widersprüchliche Tags und sämtliche 144 Paarungen prüfen. Kopien gegen Mutation schützen. Neutrale Gameplay-Regression unverändert erhalten.
+
+## Auswahl und Szenenlebenszyklus
+- Auswahlmenüs unmittelbar aus dem verbindlichen Katalog erzeugen, IDs statt Listenpositionen als Übergabe verwenden. Unbekannte IDs ablehnen, Auswahl beim Rückweg erhalten. Keine unbewertete Eignung als neutral darstellen.
+- Auswahl und aktive Spielmechanik ausdrücklich unterscheiden. Neutrale Testszene bleibt separat startbar; Metadaten dürfen keine impliziten Physikänderungen verursachen.
+- Szenenübergang verzögert aus Eingabesignal durchführen, Mehrfachstart sperren, alte Szene freigeben. UI-Signale, Übergabe, Rückkehr, erneuten Start und Reset automatisiert testen; reale Controller-Menünavigation und Layout separat praktisch abnehmen.

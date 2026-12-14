@@ -1,4 +1,4 @@
-# Prüfstand 0.0.15
+# Prüfstand 0.0.16
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -26,3 +26,6 @@
 - 0.0.14: CI 49417155987 erfolgreich; acht Testgruppen, Windows-Export und Upload bestanden. Kein Nachweis praktischer Kampfqualität oder KI-Kampf. Keine Änderung der Eingabebelegung.
 
 - 0.0.15: Katalog aus Nutzerkanon statisch abgeglichen, 12+12 IDs und 144 Paarungen bei Erstellung geprüft; GDScript-Katalogregression noch ausstehend. Qualitative Eignung ist Hypothese, keine gemessene Leistung; keine neuen spielbaren Fahrzeuge oder Welten.
+
+- 0.0.15: neun Testgruppen und Windows-Export/Upload bestanden (Run 49419081091).
+- 0.0.16: Auswahlmenü und Szenenübergänge statisch geprüft; automatisierte Regression erstellt, CI ausstehend. Keine reale Menünavigation oder Grafikabnahme. Neutrale Rennphysik und Waffen unverändert.
