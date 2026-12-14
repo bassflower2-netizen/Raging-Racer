@@ -1,0 +1,80 @@
+extends SceneTree
+const Profiles = preload("res://scripts/drive_profiles.gd")
+const Drive = preload("res://scripts/arcade_drive.gd")
+const DriverProfiles = preload("res://scripts/driver_profiles.gd")
+const Catalog = preload("res://scripts/content_catalog.gd")
+const Race = preload("res://scripts/main.gd")
+const RaceScene = preload("res://scenes/main.tscn")
+const RaceInput = preload("res://scripts/race_input.gd")
+const DT: float = 1.0 / 60.0
+var failures: int = 0
+
+func check(condition: bool, message: String) -> void:
+	if not condition:
+		failures += 1
+		printerr("FAIL: " + message)
+
+func _initialize() -> void:
+	call_deferred("run_tests")
+
+func run_tests() -> void:
+	var supported := 0
+	for v: Dictionary in Catalog.vehicles():
+		for w: Dictionary in Catalog.worlds():
+			var p := Profiles.resolve(v["id"], w["id"])
+			if p.is_empty():
+				continue
+			supported += 1
+			for key in ["mass", "speed", "dirt", "accel", "brake", "grip", "dirt_grip", "steer"]:
+				check(float(p[key]) > 0.0, "positive parameter " + key)
+			check(p["dirt"] <= p["speed"], "offroad cap within road cap")
+			var motor := Drive.new()
+			motor.configure(p)
+			for i in range(600):
+				motor.step(DT, 1.0, 0.0, 0.0, false, true)
+			check(is_equal_approx(motor.velocity.length(), float(p["speed"])), "straight speed cap " + v["id"] + "/" + w["id"])
+	check(supported == 30, "exactly 30 supported pairs")
+	for pair in [["V02", "P02", "V12"], ["V03", "P03", "V12"], ["V04", "P04", "V02"]]:
+		var home := Profiles.resolve(pair[0], pair[1])
+		var visitor := Profiles.resolve(pair[2], pair[1])
+		check(home["speed"] > visitor["speed"] and home["grip"] > visitor["grip"], "home advantage over visitor " + pair[0])
+	check(Profiles.resolve("V02", "P02")["grip"] > Profiles.resolve("V02", "P04")["grip"], "cryo prefers ice to ash")
+	check(Profiles.resolve("V03", "P03")["accel"] > Profiles.resolve("V03", "P02")["accel"], "mire prefers mud to ice")
+	check(Profiles.resolve("V04", "P04")["grip"] > Profiles.resolve("V04", "P02")["grip"], "magma prefers ash to ice")
+	check(Profiles.resolve("V01", "P01")["mass"] == 950.0 and is_equal_approx(float(Profiles.resolve("V01", "P01")["speed"]), 28.2), "old sand profile unchanged")
+	check(Profiles.resolve("V05", "P05").is_empty() and Profiles.resolve("V04", "P05").is_empty(), "water remains unsupported")
+	var ice := Drive.new()
+	var mud := Drive.new()
+	ice.configure(Profiles.resolve("V12", "P02"))
+	mud.configure(Profiles.resolve("V03", "P03"))
+	ice.velocity = Vector2(8.0, 0.0)
+	mud.velocity = Vector2(8.0, 0.0)
+	ice.step(0.1, 0.0, 0.0, 0.0, false, true)
+	mud.step(0.1, 0.0, 0.0, 0.0, false, true)
+	check(ice.velocity.x > mud.velocity.x, "slippery ice retains more sideways motion")
+	for pair in [["V02", "P02", "D02"], ["V03", "P03", "D03"], ["V04", "P04", "D04"]]:
+		var scene: Race = RaceScene.instantiate() as Race
+		check(scene.configure_selection(pair[0], pair[1], pair[2]), "new scene selection")
+		root.add_child(scene)
+		scene.set_physics_process(false)
+		scene.ai_combat_enabled = false
+		var p := DriverProfiles.driving(Profiles.resolve(pair[0], pair[1]), pair[2])
+		check(scene.experimental_handling and scene.drive.mass == float(p["mass"]), "actual new chassis mass")
+		check(is_equal_approx(scene.drive.road_grip, float(p["grip"])), "driver grip composed in scene")
+		check(scene.rival_vehicle_ids == ["V02", "V03", "V04"], "new rivals use compatible chassis")
+		check(scene.rival_drives[0].mass == 1450.0 and scene.rival_drives[2].mass == 3200.0, "rival masses applied")
+		check(scene.hud.text.contains(Profiles.mode_label(pair[0], pair[1])), "surface mode visible")
+		scene.step_race(3.0, RaceInput.Command.new())
+		await physics_frame
+		await physics_frame
+		var cmd := RaceInput.Command.new()
+		cmd.throttle = 1.0
+		scene.step_race(DT, cmd)
+		check(is_equal_approx(scene.drive.velocity.length(), float(p["accel"]) * DT), "new profile controls actual acceleration")
+		scene.reset_player()
+		check(scene.drive.velocity == Vector2.ZERO and scene.drive.mass == float(p["mass"]), "restart retains new profile")
+		scene.queue_free()
+		await process_frame
+	if failures == 0:
+		print("PASS: expanded surface tests")
+	quit(0 if failures == 0 else 1)

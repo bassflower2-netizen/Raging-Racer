@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.21
+# GameBlamer Game Developer Skill v0.1.22
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -117,3 +117,7 @@
 ## Autonome Arcade-Kampf-KI
 - Schussentscheidung von Fahrbefehlen trennen; dieselbe Projektilrichtung, Kollisionsabfrage, Reichweite, individuellen Cooldown und Schaden wie beim Spieler verwenden. Keine automatische Zielkorrektur. Ersten Kontakt prüfen, kein Durchschießen von Wänden oder geschützten/ausgefallenen Gegnern. Spieler und Rivalen gleichwertige Ziele.
 - Countdown, Finish, Offline-Zustand und Recovery respektieren. Testschuss-Counter pro Fahrer; Reset räumt alles auf. Direkte neutrale Fahrfixture ohne KI-Kampf behalten, bisherige isolierte Schusstests explizit isolieren. Autonome Entscheidung mit echten Szenenkörpern separat prüfen. Vollständige Rennen unter Beschuss, Balance und fahrzeugspezifische Loadouts bleiben gesonderte Abnahme.
+
+## Erweiterte Oberflächenprofile
+- Explizite kartesische Profile schrittweise erweitern, alte Werte als Regression erhalten. Basis und Modifier nicht vermischen; nicht vorhandene Paare sicher als neutral zurückgeben. Gleiche Komposition für Fahrer und KI. KI-Chassis je Testwelt explizit wählen und im HUD nennen.
+- 0.0.21: sechs Chassis × fünf Oberflächen, 30 Paare / 360 Fahrertripel; übrige 1368 Tripel neutrale Basis. Eistraktion, Sumpf und Asche zunächst nur als planare Motorparameter, keine Behauptung über implementierte Kufen-/Ketten-/Lava-/Temperaturmechanik. Alle 30 Tempodeckel, qualitative Heimatspezialisierung, Seitengleitverhalten, reale Szene und Reset prüfen. Vollständiges Rennbalancing separat.

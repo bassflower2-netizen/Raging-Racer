@@ -1,7 +1,7 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.20 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.21 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
@@ -32,3 +32,5 @@ Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwö
 0.0.19: alle sechs Fahrerwerte aktiv, unveränderte kanonische Prozentwerte. Fahrwerte aus Chassis/Oberfläche oder neutraler Testbasis × Fahrerfaktor; Feuerrate, gerundeter Schaden und Schildkapazität pro Teilnehmer. Drei KI-Fahrer deterministisch unabhängig zugewiesen; keine autonome KI-Feuerentscheidung. 72 Tripel mit sechs spezifischen Fahrprofilen, 1656 mit neutraler Basis; keine neuen Spezialantriebe. 0.0.18: CI 49422203936 vollständig erfolgreich. Neue Regression ausstehend.
 
 0.0.19: 13 Testgruppen, Windows-Export und Upload bestanden (Run 49422637094). 0.0.20: autonome KI-Kampfentscheidung in Menü-Rennen mit Fahrer; KI feuert dieselben Arc-Pulse-Projektile entlang der Fahrzeugrichtung, bei freier Sicht auf Spieler oder Rivalen, unter individuellen Cooldowns. Keine Zielverfolgung, keine fahrzeugspezifischen Waffen. Neutraler direkter Szenenstart weiterhin ohne KI-Feuer. Neue Regression ausstehend.
+
+0.0.20: 14 Testgruppen, Windows-Export und Upload bestanden (Run 49423158583). 0.0.21: sechs Chassis auf fünf Oberflächen (30 Paare), darunter Cryo-Fang, Mire-Crusher, Magma-Breaker sowie Eis, Schlamm und Vulkanasche. 360 spezifische Fahrertripel, 1368 neutrale Basis. KI nutzt auf neuen Welten die drei neuen Chassis. Planare Parameter, unveränderte Greybox; keine Kufen-/Kettenmechanik, Lava-/Hitzeeffekte, neuen Modelle oder Strecken. Neue Tests ausstehend.

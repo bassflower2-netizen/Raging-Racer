@@ -128,3 +128,8 @@
 - CI 49422637094 erfolgreich: 13 Testgruppen, Windows-Export und Upload.
 - Autonome KI-Schussentscheidung in Fahrer-Menürennen. Freie Vorwärtslinie im vorläufigen 20-m-Spielbereich; Spieler oder nächster Rivale, keine Schüsse auf geschützte/ausgefallene oder fertig gefahrene Ziele, keine Schüsse während Recovery. Identische Arc-Pulse-Sweep-Funktion, eigene Cooldowns, eigener Schaden und Schusszähler. Fahrbefehle unverändert.
 - Neue Szenenregression für autonome Spieler-/Rivalentreffer, Sichtbarrieren, Countdown, Schutz, Cooldown, Finish und Reset. Neutraler direkter Szenenstart bleibt ohne KI-Feuer. Skill v0.1.21; CI ausstehend. Kein Nachweis vollständiger Kampfrunden oder endgültiger KI-Balance; alle kanonischen Daten unverändert.
+
+## 0.0.21 — 2026-12-15
+- CI 49423158583 erfolgreich: 14 Testgruppen, Windows-Export und Upload.
+- Cryo-Fang, Mire-Crusher und Magma-Breaker als neue planare Chassis-Profile; Glacies, Bog-Prime und Vulcanis als Eis-/Schlamm-/Aschemodifier. Sechs Chassis auf fünf Oberflächen (30 Paare), vorherige sechs Werte unverändert, 360 spezifische Fahrertripel/1368 neutrale Basis. Eigene vorläufige Zahlen, keine Änderung der 72 Fahrerwerte oder kanonischer Fahrzeugidentitäten.
+- Neue Welten erhalten drei passende KI-Testchassis, alte Welten behalten bisherige KI-Chassis. HUD zeigt Chassis. Erweiterte Oberflächenregression; Skill v0.1.22. CI ausstehend. Keine Spezialantriebe, Hitze/Lava, neuen Modelle/Strecken oder vollständige Kampf-Rennabnahme.
