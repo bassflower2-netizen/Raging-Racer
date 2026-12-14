@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.3
+# GameBlamer Game Developer Skill v0.1.4
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -24,3 +24,9 @@
 - Für Arcade-Fahrzeuge zunächst rotationsinvariante vereinfachte Kollisionshüllen; Bewegungen mit kontinuierlichem Bewegungstest statt Positionssprung ausführen. Abweichung zur sichtbaren Karosserie dokumentieren.
 - Aufprallreaktion in Normal- und Tangentialgeschwindigkeit zerlegen, Energie dämpfen und trennende Kontakte nicht erneut reflektieren. Nur echte eingehende Stöße zählen.
 - Physiktests müssen neben reinen Mathematiktests die tatsächlich instanziierte Spielszene und Kontaktpartner prüfen. Reset muss freie Startpositionen wiederherstellen.
+
+## Geräteunabhängige Eingabe
+- Physische Geräte in eine gemeinsame typisierte Fahranweisung übersetzen; Fahrphysik kennt weder Tastencodes noch Controller-IDs.
+- Analoge Achsen und Trigger begrenzen, Totzonen kontinuierlich auf den verbleibenden Wertebereich umskalieren. Gemappte Standardcontroller verwenden, nicht gerätespezifische Rohachsen voraussetzen.
+- Aktives Gerät bis zum Abziehen behalten, Ersatz deterministisch auswählen; ohne Controller neutrale Werte. Digitale Lenkung hat bei einem eindeutigen Tastendruck Vorrang, Bremspriorität bleibt in der Fahrphysik.
+- Normalisierung, Geräteauswahl, Eingabemischung und Integration mit dem Fahrmodell getrennt testen. Synthetische Tests ersetzen keinen physischen Controller- und Hotplug-Test.

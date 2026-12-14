@@ -2,6 +2,7 @@ extends Node3D
 ## Original greybox prototype; no original game assets or code.
 const RaceProgress = preload("res://scripts/race_progress.gd")
 const ArcadeDrive = preload("res://scripts/arcade_drive.gd")
+const RaceInput = preload("res://scripts/race_input.gd")
 const N: int = 80
 const RX: float = 35.0
 const RZ: float = 23.0
@@ -16,6 +17,7 @@ var rival_distance: Array[float] = [3.0, 6.0, 9.0]
 var camera: Camera3D
 var hud: Label
 var drive := ArcadeDrive.new()
+var controls := RaceInput.new()
 var race := RaceProgress.new()
 var elapsed: float = 0.0
 var reset_was_down: bool = false
@@ -152,11 +154,9 @@ func place_rival(i: int, teleport: bool, delta: float = 0.0) -> void:
 		rival.move_and_collide(motion)
 	rival.rotation.y = atan2(d.x, d.z)
 
-func pressed(key: Key) -> bool:
-	return Input.is_physical_key_pressed(key)
-
 func _physics_process(delta: float) -> void:
-	var reset_down := pressed(KEY_R)
+	var command := controls.sample()
+	var reset_down := command.reset
 	if reset_down and not reset_was_down:
 		reset_player()
 	reset_was_down = reset_down
@@ -164,13 +164,10 @@ func _physics_process(delta: float) -> void:
 		return
 	elapsed += delta
 	var previous := player.position
-	var throttle := pressed(KEY_W) or pressed(KEY_UP)
-	var brake := pressed(KEY_S) or pressed(KEY_DOWN)
-	var steer := float(pressed(KEY_D) or pressed(KEY_RIGHT)) - float(pressed(KEY_A) or pressed(KEY_LEFT))
 	var nearest: float = INF
 	for p in track:
 		nearest = minf(nearest, Vector2(p.x - player.position.x, p.z - player.position.z).length())
-	var displacement := drive.step(delta, float(throttle), float(brake), steer, pressed(KEY_SPACE), nearest < WIDTH * 0.5)
+	var displacement := drive.step(delta, command.throttle, command.brake, command.steer, command.handbrake, nearest < WIDTH * 0.5)
 	player.rotation.y = drive.heading
 	var hit := player.move_and_collide(Vector3(displacement.x, 0, displacement.y))
 	if hit != null:
@@ -193,6 +190,6 @@ func _physics_process(delta: float) -> void:
 	update_hud()
 
 func update_hud() -> void:
-	hud.text = "RAGING RACER | Greybox 0.0.5\nSpeed: %d km/h | Laps: %d/3 | Time: %.1f s | Impacts: %d\nWASD / arrows: drive | Space: handbrake | R: reset" % [roundi(drive.velocity.length() * 3.6), race.laps, elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.6\nSpeed: %d km/h | Laps: %d/3 | Time: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset" % [roundi(drive.velocity.length() * 3.6), race.laps, elapsed, impact_count]
 	if race.finished:
-		hud.text += "\nFINISH — Press R to race again"
+		hud.text += "\nFINISH — R / Start to race again"

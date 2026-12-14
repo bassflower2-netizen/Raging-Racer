@@ -2,6 +2,8 @@
 Godot 4.5.1 Standard (gepinnt, nicht als aktuellste Version behauptet), GDScript, Windows x64 als erstes Ziel. Compatibility-Renderer für frühe Tests; Zielrenderer nach Messung.
 - scenes/main.tscn: Einstieg.
 - scripts/main.gd: prozedurale Szene, Eingabe, Kamera, Platzhaltergegner; später aufteilen in Track, Vehicle, RaceDirector und HUD.
+- scripts/race_input.gd: typisierte Fahranweisung, Tastatur-/Standardgamepad-Mischung, kontinuierliche Totzonen, deterministische Auswahl eines gemappten Controllers.
+- tests/test_race_input.gd: synthetische Normalisierungs-, Auswahl-, Mischungs- und Fahrmodellintegrationstests; kein Hardwaretest.
 - scripts/arcade_drive.gd: eigenständiges planares Geschwindigkeitsmodell mit longitudinaler Beschleunigung, lateraler Dämpfung und geschwindigkeitsabhängiger Lenkung; Integration über CharacterBody3D.move_and_collide; gedämpfte planare Aufprallreaktion. Statische Leitplanken Layer 1, Fahrzeuge Layer 2, rotationsinvariante Zylinderhüllen.
 - tests/test_arcade_drive.gd: deterministische Grenzfalltests.
 - tests/test_collisions.gd: mathematische Aufpralltests und echte Szenenkontakte gegen innere/äußere Begrenzung sowie Rivalen.

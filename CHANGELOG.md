@@ -27,3 +27,9 @@
 - Physische Leitplanken innen/außen, Fahrzeugkollisionshüllen, kollisionsgeprüfte Bewegung und gedämpfte Aufprallreaktion des Spielers.
 - Platzhalterrivalen bewegen sich kollisionsgeprüft, kein gegenseitiger Impuls; Reset setzt alle Fahrzeuge zurück. HUD zählt eingehende Stöße.
 - Szenenbasierte Kollisionsregression und Skill v0.1.3. CI für 0.0.5 ausstehend; Controller und Fahrgefühltests offen.
+
+## 0.0.6 — 2026-12-14
+- CI-Lauf 49412119152 für 0.0.5 erfolgreich: Kollisionsregression und Windows-Export bestätigt.
+- Geräteunabhängige Fahranweisung, analoger linker Stick, Trigger, D-pad, A-Handbremse und Start-Neustart für gemappte Xbox-kompatible Controller; Tastatur bleibt nutzbar.
+- Skalierte Totzonen (Stick 18 %, Trigger 8 %), stabile Geräteauswahl und automatischer Fallback nach Abziehen. Synthetische Eingabe- und Fahrmodelltests, Skill v0.1.4.
+- Neue CI-Ausführung sowie echte Windows-/Controller-Hardwaretests offen. Keine Änderung an KI oder Kollisionsreaktion.

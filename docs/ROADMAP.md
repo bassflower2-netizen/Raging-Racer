@@ -8,8 +8,9 @@
 - [ ] Manuellen Windows-Start testen.
 ## M1 — Fahrgefühl
 - [x] Separates Arcade-Fahrmodell, Tastatur, Beschleunigung, Bremsen, Traktion und Handbremse implementiert (0.0.4; CI bestanden).
-- [x] Physische Leitplanken und Fahrzeugkontakte mit Spieler-Aufprallreaktion implementiert (0.0.5; CI ausstehend).
-- [ ] Controller, gegenseitige Impulsreaktion und Fahrgefühltests.
+- [x] Physische Leitplanken und Fahrzeugkontakte mit Spieler-Aufprallreaktion implementiert (0.0.5; CI bestanden).
+- [x] Analoge Controller-Steuerung und geräteunabhängige Eingabe implementiert (0.0.6; CI ausstehend).
+- [ ] Physischer Controller-/Hotplug-Test, gegenseitige Impulsreaktion und Fahrgefühltests.
 - Streckenmesh, Kollisionsgrenzen, Checkpoints, Runden und Rennende.
 - Akzeptanz: drei gültige Runden möglich, keine Abkürzungen, stabiler Neustart.
 ## M2 — Combat-Racing Vertical Slice
