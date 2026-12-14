@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.19
+# GameBlamer Game Developer Skill v0.1.20
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -108,3 +108,8 @@
 ## Fahrerwahl und Laufzeitdaten
 - Eine kanonische JSON-Quelle für Fahrerwerte; nicht unabhängig in UI und Motor kopieren. Daten beim Laden prüfen und tiefe Kopien ausgeben. Nicht importierte Datendateien ausdrücklich in Exportfilter aufnehmen.
 - Stabile Fahrer-ID unabhängig von Fahrzeug-/Welt-ID durch Menü, Szenenwechsel, Reset und Rückweg transportieren. Ungültige IDs atomar ablehnen. Neutralen direkten Szenenstart ohne Fahrer erhalten. 72 exakte Prozentwerte und 1.728 eindeutige Tripel testen; reine Auswahl nicht mit aktiver Komposition verwechseln.
+
+## Aktive Fahrerkomposition
+- Fahrbasis (explizites Chassis/Oberfläche oder eindeutig markierte neutrale Testbasis) unverändert lassen, Tempo/Beschleunigung/Grip je einmal mit Fahrerfaktor multiplizieren. Kein Massen-, Brems- oder zusätzlicher Lenkbonus. Kein Bonus beim direkten neutralen Start ohne Fahrer.
+- Offensivwert als Feuerrate: Basisintervall durch Faktor teilen; Waffenstärke und Schildkapazität auf ganze Spielpunkte runden. Pro Teilnehmer eigene Abklingzeit, Schildkapazität und Schaden; Projektil speichert Schaden beim Abfeuern. Besitzer-/Wandprüfung bleibt. Reset und Wiederanlauf stellen individuellen Schild wieder her, keine Stapelung. KI gleiche API, autonome Feuerentscheidung separat.
+- 1728 Tripel mathematisch prüfen, 72 spezifische und 1656 neutrale Testbasis ausdrücklich unterscheiden; Szenentreffer für Spieler und explizite KI-Schussfixture, Reset und Malus testen. Keine neuen Fahrzeugmodelle/Antriebe als umgesetzt ausgeben.

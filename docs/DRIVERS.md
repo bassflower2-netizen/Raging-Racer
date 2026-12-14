@@ -155,3 +155,6 @@ Effektiver numerischer Wert = Fahrzeugbasis × Umweltfaktor × (1 + Fahrerbonus 
 
 ## Umsetzung 0.0.18
 Laufzeitkatalog und unabhängige Fahrerauswahl implementiert. Fahrer-ID bleibt bei Fahrzeug-/Weltwechsel, Rennreset und Rückweg erhalten. Prozentwerte werden angezeigt, aber noch nicht auf Fahr- oder Kampfparameter angewandt. Neue Regression für alle 72 Werte und 1.728 Tripel ausstehend.
+
+## Umsetzung 0.0.19
+Alle sechs Prozentwerte werden nach der vorgeschlagenen multiplikativen Formel als vorläufige Spielmechanik angewandt. Tempo auf Straßen-/Offroad-Deckel, Beschleunigung auf Motorbeschleunigung, Handling auf normalen Straßen-/Offroad-Grip (nicht zusätzlich Bremse oder Lenkung). Offensive als Intervall / Faktor, Waffenstärke und Schildkapazität auf ganze Spielpunkte gerundet. Nicht spezialisierte Paare nutzen neutrale Basis plus Fahrerwerte; kein Sonderantrieb. KI erhält drei andere Fahrer nach Katalogreihenfolge und dieselben Parameter; autonome Schussentscheidung noch nicht aktiv. 72 konkrete Profiltripel, 1656 neutrale Testbasis. Reset erhält Werte ohne Stapelung. CI ausstehend.

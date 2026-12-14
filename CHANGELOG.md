@@ -118,3 +118,8 @@
 ## 0.0.18 — 2026-12-15
 - 0.0.17 CI 49419929387 bestätigt. Laufzeit-Fahrerkatalog aus data/drivers.json mit explizitem Exportfilter, 12 unabhängige Fahrer im Menü, Biografien, Stärken/Schwächen, sechs unveränderte Bonuswerte und Fahrer-ID im Renn-HUD (Boni nicht aktiv).
 - Auswahl über Fahrzeug-/Weltwechsel, Reset und Rückweg erhalten. D04 GameBlamer, D05 Dennis. Regression prüft 72 kanonische Werte, 1.728 eindeutige Tripel, ungültige IDs und Szenenübergänge. Skill v0.1.19. CI ausstehend; keine neue Fahrphysik, KI oder Assets.
+
+## 0.0.19 — 2026-12-15
+- 0.0.18: CI 49422203936 vollständig erfolgreich.
+- Fahrerkomposition: Tempo, Beschleunigung, Grip, Feuerrate, gerundeter Schaden und Schildkapazität aus unveränderten 72 Prozentwerten. Alle ausgewählten Fahrer aktiv auch auf neutraler Testbasis. Drei KI-Fahrer unabhängig zugewiesen, pro Teilnehmer eigene Kampfparameter und Abklingzeit; KI feuert noch nicht autonom.
+- Neue Regression für alle 1728 Tripel, 72 mit konkretem Fahrzeug-/Oberflächenprofil und 1656 neutraler Basis, realen Projektiltreffer in beide Richtungen, individuellen Wiederanlauf und idempotenten Reset. Skill v0.1.20. CI ausstehend, keine neuen Modelle/Strecken oder Eingabebelegungen.

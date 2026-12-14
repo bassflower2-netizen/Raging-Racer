@@ -42,3 +42,5 @@ Arc Pulse, identische Schildwerte und bisherige Parameter sind neutrale Testmech
 
 ## Fahrerwerte (kanonisch, noch nicht aktiv)
 Offensive, Waffenstärke und Defensive aus docs/DRIVERS.md gelten dauerhaft auf jedem Fahrzeug. Vorgeschlagene separate Wirkung auf Feuerrate, Treffer-/Effektstärke und Schutzkapazität; vorläufig, keine doppelte Anwendung eines Bonus. Waffen bleiben fahrzeugspezifisch. Keine Änderungen der bisherigen Arc-Pulse-Regression durch die Datenaufnahme.
+
+0.0.19: individual driver-based Arc-Pulse interval, rounded damage and shield capacity are implemented for all racers. Each racer has its own cooldown; a shot stores damage at launch. Recovery restores individual capacity. Direct neutral test uses original values. AI firing decisions are not implemented, only the shared per-racer API. New regression pending.

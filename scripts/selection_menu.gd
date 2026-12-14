@@ -2,6 +2,7 @@ extends Control
 const Catalog = preload("res://scripts/content_catalog.gd")
 const DriveProfiles = preload("res://scripts/drive_profiles.gd")
 const Drivers = preload("res://scripts/driver_catalog.gd")
+const DriverProfiles = preload("res://scripts/driver_profiles.gd")
 signal launch_requested(vehicle_id: String, world_id: String, driver_id: String)
 var driver_picker: OptionButton
 var driver_summary: Label
@@ -34,7 +35,7 @@ func _ready() -> void:
 	heading.add_theme_font_size_override("font_size", 32)
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.18"
+	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.19"
 	column.add_child(subtitle)
 	var fields := HBoxContainer.new()
 	fields.add_theme_constant_override("separation", 20)
@@ -60,7 +61,7 @@ func _ready() -> void:
 	details.add_theme_font_size_override("normal_font_size", 19)
 	column.add_child(details)
 	var warning := Label.new()
-	warning.text = "Erste Sand-/Schotter-Fahrprofile für Dune-Viper, Canyon-Wraith und Neon-Bastion. Andere Kombinationen: neutrale Physik. Immer dieselbe Teststrecke und Platzhaltermodelle."
+	warning.text = "Erste Sand-/Schotter-Fahrprofile für Dune-Viper, Canyon-Wraith und Neon-Bastion. Andere Kombinationen: neutrale Basis. Fahrerboni wirken in beiden Modi. Immer dieselbe Teststrecke und Platzhaltermodelle."
 	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	warning.modulate = Color("ffce79")
 	column.add_child(warning)
@@ -141,7 +142,7 @@ func refresh() -> void:
 		driver_summary.text = "Fahrerkatalog fehlt oder ist ungültig."
 		launch_button.disabled = true
 		return
-	driver_summary.text = Drivers.format_bonuses(d) + " (noch nicht aktiv)"
+	driver_summary.text = Drivers.format_bonuses(d) + " (aktiv)"
 	var v := Catalog.vehicle(vehicle_id)
 	var w := Catalog.world(world_id)
 	var home := Catalog.world(v["home"])
@@ -156,11 +157,14 @@ func refresh() -> void:
 	details.text = "%s | Heimatwelt: %s\n\nANTRIEB UND BAUWEISE\n%s\n\nOPTIK\n%s\n\nOFFENSIVE\n%s\n\nDEFENSIVE UND HECK\n%s\n\nHEIMATWELT-EIGNUNG\n%s" % [v["name"], home["name"], v["construction"], v["appearance"], v["offense"]["description"], v["defense_and_rear"], v["home_fit"]]
 	var p := DriveProfiles.resolve(vehicle_id, world_id)
 	if p.is_empty():
-		details.text += "\n\nTESTMODUS: Neutrale Fahrphysik."
+		details.text += "\n\nTESTMODUS: Neutrale Fahrphysik als Basis, mit Fahrerboni. Kein spezialisiertes Fahrzeug-/Planetenprofil."
 		launch_button.text = "NEUTRALEN TESTLAUF STARTEN"
 	else:
 		details.text += "\n\nAKTIVES PROTOTYP-FAHRPROFIL\nMasse: %.0f kg | Tempo-Obergrenze: %.1f km/h | Beschleunigung: %.1f m/s² | Grip: %.2f" % [p["mass"], p["speed"] * 3.6, p["accel"], p["grip"]]
 		launch_button.text = "FAHRPROFIL-TEST STARTEN"
+	var effective := DriverProfiles.driving(p, driver_id)
+	var fight := DriverProfiles.combat(driver_id)
+	details.text += "\n\nEFFEKTIVE WERTE MIT FAHRER\nTempo: %.1f km/h | Beschleunigung: %.1f m/s² | Grip: %.2f\nSchild: %d | Arc-Pulse-Schaden: %d | Abklingzeit: %.3f s" % [effective["speed"] * 3.6, effective["accel"], effective["grip"], fight["shield"], fight["damage"], fight["cooldown"]]
 	var signature := Catalog.vehicle(d["signature_vehicle"])
 	var origin := Catalog.world(d["home_world"])
 	details.text = "%s | Signatur: %s | Herkunft: %s\n%s\n\nSTÄRKEN\n%s\n\nSCHWÄCHEN\n%s\n\nFAHRZEUG\n" % [d["name"], signature["name"], origin["name"], d["biography"], d["strengths"], d["weaknesses"]] + details.text

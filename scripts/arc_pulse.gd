@@ -12,7 +12,11 @@ var shields: Array[int] = []
 var disabled_time: Array[float] = []
 var protection_time: Array[float] = []
 var shutdowns: Array[int] = []
-var cooldown: float = 0.0
+var tuning: Array[Dictionary] = []
+var cooldowns: Array[float] = []
+var cooldown: float:
+	get:
+		return cooldown_for(0)
 var hits: int = 0
 var fired: int = 0
 
@@ -20,10 +24,36 @@ class Shot:
 	var position: Vector3
 	var direction: Vector3
 	var owner: RID
+	var damage: int = DAMAGE
 	var remaining: float = RANGE
 	var visual: MeshInstance3D
 
 var shots: Array[Shot] = []
+
+## Configure before reset; reset/recovery read the same immutable per-racer values.
+func configure_racers(profiles: Array[Dictionary]) -> void:
+	tuning.clear()
+	for p in profiles:
+		tuning.append(p.duplicate(true))
+
+func parameters(index: int) -> Dictionary:
+	if index >= 0 and index < tuning.size():
+		return tuning[index].duplicate(true)
+	return {}
+
+func shield_cap(index: int) -> int:
+	return int(parameters(index).get("shield", MAX_SHIELD))
+
+func fire_interval(index: int) -> float:
+	return float(parameters(index).get("cooldown", COOLDOWN))
+
+func shot_damage(index: int) -> int:
+	return int(parameters(index).get("damage", DAMAGE))
+
+func cooldown_for(index: int) -> float:
+	if index < 0 or index >= cooldowns.size():
+		return 0.0
+	return cooldowns[index]
 
 func reset(count: int) -> void:
 	clear_shots()
@@ -31,12 +61,13 @@ func reset(count: int) -> void:
 	disabled_time.clear()
 	protection_time.clear()
 	shutdowns.clear()
+	cooldowns.clear()
 	for i in range(count):
-		shields.append(MAX_SHIELD)
+		shields.append(shield_cap(i))
+		cooldowns.append(0.0)
 		disabled_time.append(0.0)
 		protection_time.append(0.0)
 		shutdowns.append(0)
-	cooldown = 0.0
 	hits = 0
 	fired = 0
 
@@ -59,10 +90,10 @@ func is_disabled(index: int) -> bool:
 func is_protected(index: int) -> bool:
 	return index >= 0 and index < protection_time.size() and protection_time[index] > 0.0
 
-func apply_hit(index: int) -> void:
+func apply_hit(index: int, damage: int = DAMAGE) -> void:
 	if index < 0 or index >= shields.size() or is_disabled(index) or is_protected(index):
 		return
-	shields[index] = maxi(0, shields[index] - DAMAGE)
+	shields[index] = maxi(0, shields[index] - maxi(0, damage))
 	hits += 1
 	if shields[index] == 0:
 		disabled_time[index] = DISABLE_SECONDS
@@ -80,12 +111,12 @@ func advance_recovery(delta: float) -> void:
 			disabled_time[i] = maxf(0.0, disabled_time[i] - used)
 			remaining -= used
 			if disabled_time[i] <= 0.0:
-				shields[i] = MAX_SHIELD
+				shields[i] = shield_cap(i)
 				protection_time[i] = PROTECTION_SECONDS
 		protection_time[i] = maxf(0.0, protection_time[i] - remaining)
 
-func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3) -> bool:
-	if cooldown > 0.0 or not is_instance_valid(source):
+func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3, racer_index: int = 0) -> bool:
+	if racer_index < 0 or racer_index >= shields.size() or cooldown_for(racer_index) > 0.0 or is_disabled(racer_index) or not is_instance_valid(source):
 		return false
 	var flat := Vector3(forward.x, 0.0, forward.z)
 	if flat.length_squared() < 0.000001:
@@ -94,6 +125,7 @@ func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3) -> bool
 	shot.position = source.global_position + Vector3.UP * 0.55
 	shot.direction = flat.normalized()
 	shot.owner = source.get_rid()
+	shot.damage = shot_damage(racer_index)
 	var visual := MeshInstance3D.new()
 	var shape := SphereMesh.new()
 	shape.radius = 0.22
@@ -110,7 +142,7 @@ func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3) -> bool
 	visual.global_position = shot.position
 	shot.visual = visual
 	shots.append(shot)
-	cooldown = COOLDOWN
+	cooldowns[racer_index] = fire_interval(racer_index)
 	fired += 1
 	return true
 
@@ -118,7 +150,8 @@ func advance(delta: float, space: PhysicsDirectSpaceState3D, bodies: Array[Chara
 	if delta <= 0.0:
 		return
 	advance_recovery(delta)
-	cooldown = maxf(0.0, cooldown - delta)
+	for id in range(cooldowns.size()):
+		cooldowns[id] = maxf(0.0, cooldowns[id] - delta)
 	for i in range(shots.size() - 1, -1, -1):
 		var shot := shots[i]
 		var distance := minf(shot.remaining, SPEED * delta)
@@ -132,7 +165,7 @@ func advance(delta: float, space: PhysicsDirectSpaceState3D, bodies: Array[Chara
 			var collider: Object = contact.get("collider")
 			for id in range(bodies.size()):
 				if bodies[id] == collider and bodies[id].get_rid() != shot.owner:
-					apply_hit(id)
+					apply_hit(id, shot.damage)
 					break
 			remove_visual(shot)
 			shots.remove_at(i)

@@ -25,3 +25,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.17: choose Dune-Viper, Canyon-Wraith or Neon-Bastion on DESERT-01 or Rubicon to activate experimental handling. Menu and HUD identify the profile. All other combinations remain neutral. Models and geometry are unchanged; no specialized propulsion or weapon loadouts yet. Parameters are provisional; practical verification pending.
 
 0.0.18: independently select one of twelve drivers, a vehicle and a world. Driver biography, strengths, weaknesses and bonuses are shown; bonuses are not yet active. Escape/View returns to the retained selection. No driving or weapon binding changes. New tests and export pending.
+
+0.0.19: driver bonuses now apply in all menu-started races. Unsupported vehicle/world pairs use neutral prototype handling plus driver bonuses. Shield cap, pulse damage and interval are individual; rivals have their own driver stats but do not fire autonomously yet. Direct race fixture remains neutral. New tests pending.

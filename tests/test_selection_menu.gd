@@ -19,7 +19,7 @@ func run_tests() -> void:
 	check(shell.menu.vehicle_picker.item_count == 12 and shell.menu.world_picker.item_count == 12, "all catalog entries selectable")
 	check(shell.menu.driver_picker.item_count == 12, "all drivers selectable")
 	check(shell.menu.select_driver("D04"), "GameBlamer selectable")
-	check(shell.menu.details.text.contains("GameBlamer") and shell.menu.driver_summary.text.contains("noch nicht aktiv"), "driver and inactive bonus displayed")
+	check(shell.menu.details.text.contains("GameBlamer") and shell.menu.driver_summary.text.contains("(aktiv)"), "driver and active bonus displayed")
 	check(shell.menu.select_pair("V05", "P05"), "select valid pair")
 	check(shell.menu.driver_id == "D04", "driver independent of vehicle and planet")
 	check(not shell.menu.select_driver("bad") and shell.menu.driver_id == "D04", "invalid driver rejected")
@@ -48,7 +48,7 @@ func run_tests() -> void:
 		return
 	shell.race.set_physics_process(false)
 	check(shell.race.selected_vehicle_id == "V06" and shell.race.selected_world_id == "P06", "selection reaches race")
-	check(shell.race.selected_driver_id == "D05" and shell.race.hud.text.contains("Dennis") and shell.race.hud.text.contains("bonuses not active"), "driver reaches HUD as metadata")
+	check(shell.race.selected_driver_id == "D05" and shell.race.hud.text.contains("Dennis") and shell.race.hud.text.contains("bonuses active"), "driver reaches HUD with active bonuses")
 	check(shell.race.track.size() == 80 and shell.race.rivals.size() == 3, "neutral fixture remains intact")
 	check(shell.race.hud.text.contains("Gale-Phantom") and shell.race.hud.text.contains("neutral test physics"), "HUD identifies selection as prototype")
 	check(not shell.race.configure_selection("V01", "P01"), "no live race selection mutation")

@@ -1,4 +1,4 @@
-# Prüfstand 0.0.18
+# Prüfstand 0.0.19
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -37,3 +37,6 @@
 - Fahrerkanon: zwölf eindeutige IDs und sechs Werte pro Fahrer statisch geprüft; noch kein Laufzeitcode, keine Fahrerregression oder neue Spielversion. Keine neuen Spielassets.
 
 - 0.0.18: Fahrerdaten gegen 72 kanonische Prozentwerte bei Erstellung statisch geprüft; Laufzeitkatalog und Menü-/Szenenänderungen implementiert. Neue Regression und Export ausstehend. Fahrerwahl ist Metadaten; Boni und KI-Fahrerprofile noch nicht aktiv. Menünavigation und Layout nicht praktisch abgenommen.
+
+- 0.0.18: CI 49422203936 vollständig erfolgreich.
+- 0.0.19: Komposition, individuelle Kampfparameter und Szenenanbindung statisch geprüft; neue Regression ausstehend. 72 spezifische und 1656 neutrale Tripel mathematisch testbar; keine Rennabnahme aller Kombinationen oder praktischer Hardwaretest. KI-Feuerentscheidung nicht aktiv.
