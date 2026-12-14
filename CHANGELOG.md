@@ -40,3 +40,9 @@
 - Unabhängige Tor-/Rundenfortschritte für alle vier Fahrzeuge, sektorbasierte Live-Platzierung, stabile Zielreihenfolge und Spielergebnis; Rennen friert bei Spielerfinish ein.
 - Neuer RaceDirector, Szenen- und Zustandsregression, Skill v0.1.5. CI ausstehend.
 - Platzierung zwischen Toren näherungsweise; Gleichstand innerhalb desselben Physikschritts nach Verarbeitungsreihenfolge. Rivalen weiterhin Platzhalter, keine vollständige Ergebnisliste nach Spielerfinish.
+
+## 0.0.8 — 2026-12-14
+- CI-Lauf 49413047610 für 0.0.7 erfolgreich. Nutzer meldet Xbox-Controller in 0.0.6 ohne Funktion; Ursache noch nicht bestätigt.
+- Controller-Auswahl reagiert auf tatsächliche Aktivität statt ausschließlich auf erste Geräte-ID. Xbox-/XInput-Namensfallback für unbekannte Zuordnung (Standardindices, best effort).
+- Live-Diagnose für alle erkannten Geräte, Rohwerte, letztes Joypad-Event, normalisierte Eingaben; F2 blendet Details aus/ein. RB/LB als digitale Gas-/Bremsalternative.
+- Synthetische Regression ergänzt; Skill v0.1.6. CI und Hardwarebestätigung ausstehend.

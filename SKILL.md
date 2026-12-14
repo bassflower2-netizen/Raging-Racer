@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.5
+# GameBlamer Game Developer Skill v0.1.6
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -36,3 +36,9 @@
 - Checkpoint- und Rundenfortschritt getrennt pro Fahrer aus tatsächlich zurückgelegter Bewegung erfassen, niemals allein aus KI-Zielwegpunkten ableiten.
 - Platzierung auf bestätigten Toren plus begrenzter Sektorinterpolation aufbauen; abgeschlossene Fahrer nach unveränderlicher Zielreihenfolge sortieren. Gleichstandregel und Näherungen dokumentieren.
 - Reset setzt alle Teilnehmer, Countdown, Zeit und Ergebnis zurück. Tests müssen Zustand, Reihenfolge, ungültige Tore und Integration der Szene umfassen.
+
+## Controller-Hardwarefehler
+- Synthetische Eingabetests als solche benennen; physische Windows-Controller separat abnehmen.
+- Bei Geräteproblemen alle von der Engine erkannten IDs, Zuordnungsstatus, rohe Achsen und letztes Joypad-Event lokal anzeigen. Keine GUIDs oder personenbezogenen Daten veröffentlichen.
+- Nicht stillschweigend unbekannte Geräte verwerfen: Diagnose für alle, Standardindex-Fallback nur ausdrücklich begrenzt (hier Xbox-/XInput-Name); unbekannte Belegung nicht als sicher darstellen. Aktivität kann ein bisher unbenutztes Gerät ablösen.
+- Alternative digitale Fahrbelegung bereitstellen. Fehlerursache erst nach Hardwaretest oder eindeutiger Diagnose als bestätigt markieren.

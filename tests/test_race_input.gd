@@ -47,6 +47,32 @@ func _initialize() -> void:
 		full.step(1.0 / 60.0, 1.0, 0.0, 0.0, false, true)
 	check(is_equal_approx(partial.velocity.length(), ArcadeDrive.ROAD_SPEED * 0.5), "partial trigger changes speed target")
 	check(full.velocity.length() > partial.velocity.length(), "full trigger drives faster")
+	check(RaceInput.eligible(false, "Xbox Wireless Controller"), "unknown Xbox is eligible")
+	check(RaceInput.eligible(false, "XInput Gamepad"), "unknown XInput is eligible")
+	check(not RaceInput.eligible(false, "Generic joystick"), "unknown generic diagnostic only")
+	check(RaceInput.eligible(true, "Generic joystick"), "mapped generic is eligible")
+	var candidates: Array[int] = [1, 4]
+	var active: Array[int] = [4]
+	check(RaceInput.select_active(1, candidates, active) == 4, "activity overrides idle device")
+	active.append(1)
+	check(RaceInput.select_active(1, candidates, active) == 1, "retain active current device")
+	active.clear()
+	check(RaceInput.select_active(4, candidates, active) == 4, "retain idle current device")
+	candidates.clear()
+	check(RaceInput.select_active(4, candidates, active) == -1, "no candidate")
+	var decoded := RaceInput.decode_pad(0.59, 0.54, 0.0, false, false, false, false, false, false)
+	check(is_equal_approx(decoded.steer, 0.5) and is_equal_approx(decoded.throttle, 0.5), "analog decode")
+	check(RaceInput.has_activity(decoded), "analog activity")
+	decoded = RaceInput.decode_pad(0.0, 0.0, 0.0, true, false, true, true, true, true)
+	check(decoded.steer == -1.0 and decoded.throttle == 1.0 and decoded.brake == 1.0 and decoded.handbrake and decoded.reset, "button fallback decode")
+	check(not RaceInput.has_activity(RaceInput.Command.new()), "neutral no activity")
+	var adapter := RaceInput.new()
+	var event := InputEventJoypadMotion.new()
+	event.device = 4
+	event.axis = JOY_AXIS_LEFT_X
+	event.axis_value = 0.5
+	adapter.note_event(event)
+	check(adapter.last_event.contains("device 4") and adapter.last_event.contains("0.50"), "raw event diagnostic")
 	if failures == 0:
 		print("PASS: race input tests")
 	quit(0 if failures == 0 else 1)

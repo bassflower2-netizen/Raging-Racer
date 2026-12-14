@@ -10,8 +10,9 @@
 - [x] Separates Arcade-Fahrmodell, Tastatur, Beschleunigung, Bremsen, Traktion und Handbremse implementiert (0.0.4; CI bestanden).
 - [x] Physische Leitplanken und Fahrzeugkontakte mit Spieler-Aufprallreaktion implementiert (0.0.5; CI bestanden).
 - [x] Analoge Controller-Steuerung und geräteunabhängige Eingabe implementiert (0.0.6; CI bestanden).
+- [ ] Controller-Hotfix 0.0.8: Nutzer meldet fehlende Xbox-Eingaben in 0.0.6; CI und erneuter Hardwaretest offen.
 - [ ] Physischer Controller-/Hotplug-Test, gegenseitige Impulsreaktion und Fahrgefühltests.
-- [x] Countdown, gestaffeltes Startfeld, individueller Torfortschritt, Rennzeit und Spielerplatzierung implementiert (0.0.7; CI ausstehend).
+- [x] Countdown, gestaffeltes Startfeld, individueller Torfortschritt, Rennzeit und Spielerplatzierung implementiert (0.0.7; CI bestanden).
 - [ ] Vollständige Ergebnisliste, robuste Streckenfortschrittsmessung und Abkürzungsprüfung.
 - Akzeptanz: drei gültige Runden möglich, keine Abkürzungen, stabiler Neustart.
 ## M2 — Combat-Racing Vertical Slice

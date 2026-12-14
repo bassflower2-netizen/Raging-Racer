@@ -155,6 +155,11 @@ func place_rival(i: int, teleport: bool, delta: float = 0.0) -> void:
 		rival.move_and_collide(motion)
 	rival.rotation.y = atan2(d.x, d.z)
 
+func _input(event: InputEvent) -> void:
+	controls.note_event(event)
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2:
+		controls.show_details = not controls.show_details
+
 func _physics_process(delta: float) -> void:
 	var command := controls.sample()
 	var reset_down := command.reset
@@ -209,7 +214,8 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.7\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.8\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text += "\n" + controls.diagnostic
 	if director.phase == RaceDirector.Phase.COUNTDOWN:
 		hud.text += "\nSTART IN %d" % ceili(director.remaining)
 	elif director.phase == RaceDirector.Phase.PLAYER_FINISHED:
