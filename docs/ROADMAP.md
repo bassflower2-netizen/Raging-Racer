@@ -9,14 +9,15 @@
 ## M1 — Fahrgefühl
 - [x] Separates Arcade-Fahrmodell, Tastatur, Beschleunigung, Bremsen, Traktion und Handbremse implementiert (0.0.4; CI bestanden).
 - [x] Physische Leitplanken und Fahrzeugkontakte mit Spieler-Aufprallreaktion implementiert (0.0.5; CI bestanden).
-- [x] Analoge Controller-Steuerung und geräteunabhängige Eingabe implementiert (0.0.6; CI ausstehend).
+- [x] Analoge Controller-Steuerung und geräteunabhängige Eingabe implementiert (0.0.6; CI bestanden).
 - [ ] Physischer Controller-/Hotplug-Test, gegenseitige Impulsreaktion und Fahrgefühltests.
-- Streckenmesh, Kollisionsgrenzen, Checkpoints, Runden und Rennende.
+- [x] Countdown, gestaffeltes Startfeld, individueller Torfortschritt, Rennzeit und Spielerplatzierung implementiert (0.0.7; CI ausstehend).
+- [ ] Vollständige Ergebnisliste, robuste Streckenfortschrittsmessung und Abkürzungsprüfung.
 - Akzeptanz: drei gültige Runden möglich, keine Abkürzungen, stabiler Neustart.
 ## M2 — Combat-Racing Vertical Slice
 - Drei echte KI-Gegner mit Überholen, Hindernisreaktion und Wiedereinstieg.
 - Eigenständige Waffenmechaniken, Treffer, Schaden, Respawn.
-- HUD, Countdown, Ergebnis und einfache Effekte.
+- HUD und Countdown vorhanden; vollständige Ergebnisse und einfache Effekte offen.
 - Akzeptanz: vollständiges Rennen einschließlich Kampf und Neustart.
 ## M3 — Moderner Grafikstil
 - Neue Fahrzeugmodelle, modularer Streckenbau, Beleuchtung, Partikeleffekte, Sound.

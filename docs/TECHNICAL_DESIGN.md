@@ -7,7 +7,9 @@ Godot 4.5.1 Standard (gepinnt, nicht als aktuellste Version behauptet), GDScript
 - scripts/arcade_drive.gd: eigenständiges planares Geschwindigkeitsmodell mit longitudinaler Beschleunigung, lateraler Dämpfung und geschwindigkeitsabhängiger Lenkung; Integration über CharacterBody3D.move_and_collide; gedämpfte planare Aufprallreaktion. Statische Leitplanken Layer 1, Fahrzeuge Layer 2, rotationsinvariante Zylinderhüllen.
 - tests/test_arcade_drive.gd: deterministische Grenzfalltests.
 - tests/test_collisions.gd: mathematische Aufpralltests und echte Szenenkontakte gegen innere/äußere Begrenzung sowie Rivalen.
-- scripts/race_progress.gd: unabhängige zustandsbasierte Rundenlogik, sequenzielle gerichtete Tore.
+- scripts/race_progress.gd: unabhängige zustandsbasierte Rundenlogik, sequenzielle gerichtete Tore und begrenzte Sektor-Schätzung für Ranking.
+- scripts/race_director.gd: Countdown, Rennuhr, separate Fortschrittsinstanzen, Zielreihenfolge, Live-Platzierung und Spielerfinish.
+- tests/test_race_director.gd: Zustands-, Reihenfolge- und Szenenintegrationstests.
 - tests/test_race_progress.gd: Headless-Selbsttest.
 - .github/workflows/ci.yml: Import, Regression und Start auf Standard-Linux-Runner. Nach bestandenem Smoke-Test Export mit gepinnter 4.5.1-Standardvorlage, getrennte EXE/PCK, CI-Artefakt mit Lizenzdateien und Prüfsummen. Kein Signieren oder Installer; kein nativer ARM64-Build.
-Grenzen: vereinfachte Kollisionshüllen, keine gegenseitige Impulsübertragung, keine Platzierung; Torlogik erkennt kein Verlassen der Strecke zwischen zwei gültigen Toren.
+Grenzen: vereinfachte Kollisionshüllen, keine gegenseitige Impulsübertragung, Platzierung zwischen Toren approximiert per Sehnenprojektion, keine vollständige Ergebnisliste nach Spielerfinish; Torlogik erkennt kein Verlassen der Strecke zwischen zwei gültigen Toren.

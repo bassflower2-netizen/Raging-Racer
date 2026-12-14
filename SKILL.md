@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.4
+# GameBlamer Game Developer Skill v0.1.5
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -30,3 +30,9 @@
 - Analoge Achsen und Trigger begrenzen, Totzonen kontinuierlich auf den verbleibenden Wertebereich umskalieren. Gemappte Standardcontroller verwenden, nicht gerätespezifische Rohachsen voraussetzen.
 - Aktives Gerät bis zum Abziehen behalten, Ersatz deterministisch auswählen; ohne Controller neutrale Werte. Digitale Lenkung hat bei einem eindeutigen Tastendruck Vorrang, Bremspriorität bleibt in der Fahrphysik.
 - Normalisierung, Geräteauswahl, Eingabemischung und Integration mit dem Fahrmodell getrennt testen. Synthetische Tests ersetzen keinen physischen Controller- und Hotplug-Test.
+
+## Rennorganisation
+- Explizite Zustände für Countdown, laufendes Rennen und Spielerfinish; Bewegung und Rennzeit während des Countdowns sperren. Überlauf eines Zeitschritts an der Startgrenze korrekt aufteilen.
+- Checkpoint- und Rundenfortschritt getrennt pro Fahrer aus tatsächlich zurückgelegter Bewegung erfassen, niemals allein aus KI-Zielwegpunkten ableiten.
+- Platzierung auf bestätigten Toren plus begrenzter Sektorinterpolation aufbauen; abgeschlossene Fahrer nach unveränderlicher Zielreihenfolge sortieren. Gleichstandregel und Näherungen dokumentieren.
+- Reset setzt alle Teilnehmer, Countdown, Zeit und Ergebnis zurück. Tests müssen Zustand, Reihenfolge, ungültige Tore und Integration der Szene umfassen.

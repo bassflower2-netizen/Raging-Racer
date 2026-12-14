@@ -1,6 +1,6 @@
 extends Node3D
 ## Original greybox prototype; no original game assets or code.
-const RaceProgress = preload("res://scripts/race_progress.gd")
+const RaceDirector = preload("res://scripts/race_director.gd")
 const ArcadeDrive = preload("res://scripts/arcade_drive.gd")
 const RaceInput = preload("res://scripts/race_input.gd")
 const N: int = 80
@@ -13,13 +13,12 @@ const WALL_LAYER: int = 1
 var track: Array[Vector3] = []
 var player: CharacterBody3D
 var rivals: Array[CharacterBody3D] = []
-var rival_distance: Array[float] = [3.0, 6.0, 9.0]
+var rival_distance: Array[float] = [-3.0, -6.0, -9.0]
 var camera: Camera3D
 var hud: Label
 var drive := ArcadeDrive.new()
 var controls := RaceInput.new()
-var race := RaceProgress.new()
-var elapsed: float = 0.0
+var director := RaceDirector.new()
 var reset_was_down: bool = false
 var impact_count: int = 0
 
@@ -55,7 +54,10 @@ func _ready() -> void:
 	var gates: Array[Vector3] = []
 	for i in range(0, N, 10):
 		gates.append(track[i])
-	race.configure(gates, WIDTH * 0.5, 3)
+	director.configure(gates, WIDTH * 0.5, 3, 4)
+	var start_line := box(self, Vector3(WIDTH, 0.025, 0.55), track[0] + Vector3.UP * 0.08, Color("f5e6bb"))
+	var start_direction := track[1] - track[N - 1]
+	start_line.rotation.y = atan2(start_direction.x, start_direction.z)
 	player = car(Color("32bfff"))
 	for color in [Color("d64b38"), Color("a9dc55"), Color("eb9c30")]:
 		rivals.append(car(color))
@@ -130,9 +132,8 @@ func reset_player() -> void:
 	var tangent := track[1] - track[0]
 	drive.reset(atan2(tangent.x, tangent.z))
 	player.rotation.y = drive.heading
-	race.reset()
-	elapsed = 0.0
-	rival_distance = [3.0, 6.0, 9.0]
+	director.reset()
+	rival_distance = [-3.0, -6.0, -9.0]
 	impact_count = 0
 	for i in range(rivals.size()):
 		place_rival(i, true)
@@ -160,9 +161,15 @@ func _physics_process(delta: float) -> void:
 	if reset_down and not reset_was_down:
 		reset_player()
 	reset_was_down = reset_down
-	if race.finished:
+	step_race(delta, command)
+
+func step_race(delta: float, command: RaceInput.Command) -> void:
+	var racing_delta := director.tick(delta)
+	if racing_delta <= 0.0:
+		update_camera(delta)
+		update_hud()
 		return
-	elapsed += delta
+	delta = racing_delta
 	var previous := player.position
 	var nearest: float = INF
 	for p in track:
@@ -177,19 +184,35 @@ func _physics_process(delta: float) -> void:
 			impact_count += 1
 	if player.position.length() > 70.0:
 		reset_player()
-	else:
-		race.advance(previous, player.position)
+		update_hud()
+		return
+	director.record_motion(0, previous, player.position)
 	for i in range(rivals.size()):
 		# Do not advance the waypoint indefinitely when a placeholder rival is blocked.
 		var idx := int(fposmod(rival_distance[i], float(N)))
 		if rivals[i].position.distance_to(track[idx]) < 5.0:
 			rival_distance[i] += (4.4 + float(i) * 0.35) * delta
+		var rival_previous := rivals[i].position
 		place_rival(i, false, delta)
-	camera.position = camera.position.lerp(player.position + Vector3(17, 25, 17), 1.0 - exp(-5.0 * delta))
-	camera.look_at(camera.position - Vector3(17, 25, 17))
+		director.record_motion(i + 1, rival_previous, rivals[i].position)
+	director.end_tick()
+	update_camera(delta)
 	update_hud()
 
+func update_camera(delta: float) -> void:
+	camera.position = camera.position.lerp(player.position + Vector3(17, 25, 17), 1.0 - exp(-5.0 * delta))
+	camera.look_at(camera.position - Vector3(17, 25, 17))
+
 func update_hud() -> void:
-	hud.text = "RAGING RACER | Greybox 0.0.6\nSpeed: %d km/h | Laps: %d/3 | Time: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset" % [roundi(drive.velocity.length() * 3.6), race.laps, elapsed, impact_count]
-	if race.finished:
-		hud.text += "\nFINISH — R / Start to race again"
+	var positions: Array[Vector3] = [player.position]
+	for rival in rivals:
+		positions.append(rival.position)
+	var progress := director.entries[0]
+	var rank := director.rank_for(0, positions)
+	hud.text = "RAGING RACER | Greybox 0.0.7\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	if director.phase == RaceDirector.Phase.COUNTDOWN:
+		hud.text += "\nSTART IN %d" % ceili(director.remaining)
+	elif director.phase == RaceDirector.Phase.PLAYER_FINISHED:
+		hud.text += "\nFINISH — Position %d/4 — R / Start to race again" % rank
+	elif director.elapsed < 1.0:
+		hud.text += "\nGO!"

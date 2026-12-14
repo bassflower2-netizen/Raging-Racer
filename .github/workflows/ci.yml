@@ -39,6 +39,8 @@ jobs:
           grep -F 'PASS: collision tests' "$RUNNER_TEMP/godot.log"
           run_checked --script res://tests/test_race_input.gd
           grep -F 'PASS: race input tests' "$RUNNER_TEMP/godot.log"
+          run_checked --script res://tests/test_race_director.gd
+          grep -F 'PASS: race director tests' "$RUNNER_TEMP/godot.log"
           run_checked --quit-after 120
       - name: Install matching Windows export template
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

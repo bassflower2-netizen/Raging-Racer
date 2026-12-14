@@ -42,3 +42,26 @@ func advance(previous: Vector3, current: Vector3) -> bool:
 		finished = laps >= target_laps
 	next_gate = (next_gate + 1) % centers.size()
 	return true
+
+## Ranking estimate restricted to the sector after the last validated gate.
+## No credit for a future sector before its directed gate has been passed.
+func ranking_score(position: Vector3) -> float:
+	var count := centers.size()
+	if count < 3:
+		return 0.0
+	if finished:
+		return float(target_laps * count)
+	var last := posmod(next_gate - 1, count)
+	var chord := centers[next_gate] - centers[last]
+	chord.y = 0.0
+	if chord.length_squared() < 0.000001:
+		return float(laps * count + last)
+	var offset := position - centers[last]
+	offset.y = 0.0
+	var fraction := clampf(offset.dot(chord) / chord.length_squared(), 0.0, 0.999)
+	# Starting grid extends behind gate zero; do not treat it as a full lap.
+	if laps == 0 and next_gate == 1:
+		var signed_start := offset.dot(tangents[0])
+		if signed_start < 0.0:
+			fraction = clampf(signed_start / chord.length(), -1.0, 0.0)
+	return float(laps * count + last) + fraction

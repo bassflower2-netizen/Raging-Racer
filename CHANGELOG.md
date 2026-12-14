@@ -33,3 +33,10 @@
 - Geräteunabhängige Fahranweisung, analoger linker Stick, Trigger, D-pad, A-Handbremse und Start-Neustart für gemappte Xbox-kompatible Controller; Tastatur bleibt nutzbar.
 - Skalierte Totzonen (Stick 18 %, Trigger 8 %), stabile Geräteauswahl und automatischer Fallback nach Abziehen. Synthetische Eingabe- und Fahrmodelltests, Skill v0.1.4.
 - Neue CI-Ausführung sowie echte Windows-/Controller-Hardwaretests offen. Keine Änderung an KI oder Kollisionsreaktion.
+
+## 0.0.7 — 2026-12-14
+- CI-Lauf 49412425677 für 0.0.6 erfolgreich: Eingaberegression und Windows-Export.
+- Gestaffelte Startpositionen hinter dem Spieler, sichtbare Startlinie, 3-Sekunden-Countdown, Rennuhr erst ab Start.
+- Unabhängige Tor-/Rundenfortschritte für alle vier Fahrzeuge, sektorbasierte Live-Platzierung, stabile Zielreihenfolge und Spielergebnis; Rennen friert bei Spielerfinish ein.
+- Neuer RaceDirector, Szenen- und Zustandsregression, Skill v0.1.5. CI ausstehend.
+- Platzierung zwischen Toren näherungsweise; Gleichstand innerhalb desselben Physikschritts nach Verarbeitungsreihenfolge. Rivalen weiterhin Platzhalter, keine vollständige Ergebnisliste nach Spielerfinish.
