@@ -6,9 +6,12 @@ const N: int = 80
 const RX: float = 35.0
 const RZ: float = 23.0
 const WIDTH: float = 9.0
+const BARRIER_OFFSET: float = 6.0
+const CAR_LAYER: int = 2
+const WALL_LAYER: int = 1
 var track: Array[Vector3] = []
-var player: Node3D
-var rivals: Array[Node3D] = []
+var player: CharacterBody3D
+var rivals: Array[CharacterBody3D] = []
 var rival_distance: Array[float] = [3.0, 6.0, 9.0]
 var camera: Camera3D
 var hud: Label
@@ -16,6 +19,7 @@ var drive := ArcadeDrive.new()
 var race := RaceProgress.new()
 var elapsed: float = 0.0
 var reset_was_down: bool = false
+var impact_count: int = 0
 
 func _ready() -> void:
 	var world := WorldEnvironment.new()
@@ -45,6 +49,7 @@ func _ready() -> void:
 		for side in [-1, 1]:
 			var curb := box(self, Vector3(0.35, 0.14, d.length() + 0.3), (p + q) * 0.5 + normal * (WIDTH * 0.5 * float(side)) + Vector3.UP * 0.04, Color("e3b44e") if i % 2 == 0 else Color("ddd8ce"))
 			curb.rotation.y = tile.rotation.y
+			barrier((p + q) * 0.5 + normal * BARRIER_OFFSET * float(side), tile.rotation.y, d.length() + 1.3)
 	var gates: Array[Vector3] = []
 	for i in range(0, N, 10):
 		gates.append(track[i])
@@ -80,9 +85,36 @@ func box(parent: Node3D, size: Vector3, pos: Vector3, color: Color) -> MeshInsta
 	node.position = pos
 	return node
 
-func car(color: Color) -> Node3D:
-	var root := Node3D.new()
+func barrier(center: Vector3, yaw: float, length: float) -> void:
+	var wall := StaticBody3D.new()
+	wall.collision_layer = WALL_LAYER
+	wall.collision_mask = 0
+	add_child(wall)
+	wall.position = center + Vector3.UP * 0.5
+	wall.rotation.y = yaw
+	var dimensions := Vector3(0.55, 1.0, length)
+	var shape := BoxShape3D.new()
+	shape.size = dimensions
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	wall.add_child(collider)
+	box(wall, dimensions, Vector3.ZERO, Color("495663"))
+	box(wall, Vector3(0.58, 0.12, length), Vector3.UP * 0.48, Color("e3b44e"))
+
+func car(color: Color) -> CharacterBody3D:
+	var root := CharacterBody3D.new()
+	root.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
+	root.collision_layer = CAR_LAYER
+	root.collision_mask = WALL_LAYER | CAR_LAYER
 	add_child(root)
+	# Rotation-invariant planar hull; avoids a rotating rectangular collider wedging in rails.
+	var hull := CylinderShape3D.new()
+	hull.radius = 1.35
+	hull.height = 0.9
+	var collider := CollisionShape3D.new()
+	collider.shape = hull
+	collider.position.y = 0.55
+	root.add_child(collider)
 	box(root, Vector3(1.7, 0.6, 2.8), Vector3(0, 0.45, 0), color)
 	box(root, Vector3(1.2, 0.5, 1.1), Vector3(0, 0.95, -0.2), Color("263745"))
 	box(root, Vector3(1.2, 0.18, 0.2), Vector3(0, 0.65, 1.37), Color("eff5d0"))
@@ -99,6 +131,26 @@ func reset_player() -> void:
 	race.reset()
 	elapsed = 0.0
 	rival_distance = [3.0, 6.0, 9.0]
+	impact_count = 0
+	for i in range(rivals.size()):
+		place_rival(i, true)
+
+func place_rival(i: int, teleport: bool, delta: float = 0.0) -> void:
+	var t := fposmod(rival_distance[i], float(N))
+	var idx := int(t)
+	var p := track[idx]
+	var q := track[(idx + 1) % N]
+	var d := (q - p).normalized()
+	var lane := Vector3(d.z, 0, -d.x) * (float(i) - 1.0) * 2.0
+	var target := p.lerp(q, t - float(idx)) + lane + Vector3.UP * 0.12
+	var rival := rivals[i]
+	if teleport:
+		rival.position = target
+	else:
+		var motion := (target - rival.position).limit_length(18.0 * delta)
+		motion.y = 0.0
+		rival.move_and_collide(motion)
+	rival.rotation.y = atan2(d.x, d.z)
 
 func pressed(key: Key) -> bool:
 	return Input.is_physical_key_pressed(key)
@@ -120,26 +172,27 @@ func _physics_process(delta: float) -> void:
 		nearest = minf(nearest, Vector2(p.x - player.position.x, p.z - player.position.z).length())
 	var displacement := drive.step(delta, float(throttle), float(brake), steer, pressed(KEY_SPACE), nearest < WIDTH * 0.5)
 	player.rotation.y = drive.heading
-	player.position += Vector3(displacement.x, 0, displacement.y)
+	var hit := player.move_and_collide(Vector3(displacement.x, 0, displacement.y))
+	if hit != null:
+		var normal := hit.get_normal()
+		var planar_normal := Vector2(normal.x, normal.z)
+		if drive.resolve_impact(planar_normal):
+			impact_count += 1
 	if player.position.length() > 70.0:
 		reset_player()
 	else:
 		race.advance(previous, player.position)
 	for i in range(rivals.size()):
-		rival_distance[i] += (4.4 + float(i) * 0.35) * delta
-		var t := fposmod(rival_distance[i], float(N))
-		var idx := int(t)
-		var p := track[idx]
-		var q := track[(idx + 1) % N]
-		var d := (q - p).normalized()
-		var lane := Vector3(d.z, 0, -d.x) * (float(i) - 1.0) * 2.0
-		rivals[i].position = p.lerp(q, t - float(idx)) + lane + Vector3.UP * 0.12
-		rivals[i].rotation.y = atan2(d.x, d.z)
+		# Do not advance the waypoint indefinitely when a placeholder rival is blocked.
+		var idx := int(fposmod(rival_distance[i], float(N)))
+		if rivals[i].position.distance_to(track[idx]) < 5.0:
+			rival_distance[i] += (4.4 + float(i) * 0.35) * delta
+		place_rival(i, false, delta)
 	camera.position = camera.position.lerp(player.position + Vector3(17, 25, 17), 1.0 - exp(-5.0 * delta))
 	camera.look_at(camera.position - Vector3(17, 25, 17))
 	update_hud()
 
 func update_hud() -> void:
-	hud.text = "RAGING RACER | Greybox 0.0.4\nSpeed: %d km/h | Laps: %d/3 | Time: %.1f s\nWASD / arrows: drive | Space: handbrake | R: reset" % [roundi(drive.velocity.length() * 3.6), race.laps, elapsed]
+	hud.text = "RAGING RACER | Greybox 0.0.5\nSpeed: %d km/h | Laps: %d/3 | Time: %.1f s | Impacts: %d\nWASD / arrows: drive | Space: handbrake | R: reset" % [roundi(drive.velocity.length() * 3.6), race.laps, elapsed, impact_count]
 	if race.finished:
 		hud.text += "\nFINISH — Press R to race again"

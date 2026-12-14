@@ -65,3 +65,16 @@ func step(delta: float, throttle: float, brake: float, steer: float, handbrake: 
 	# Bound total speed without forcing an instantaneous road-to-dirt speed drop.
 	velocity = velocity.limit_length(ROAD_SPEED)
 	return velocity * delta
+
+## Remove the inward normal component and retain a damped tangential component.
+## Returns true only for a meaningful incoming impact; resting contacts don't count.
+func resolve_impact(normal: Vector2, restitution: float = 0.12, tangent_retention: float = 0.82) -> bool:
+	if normal.length_squared() < 0.000001:
+		return false
+	var unit := normal.normalized()
+	var incoming := velocity.dot(unit)
+	if incoming >= 0.0:
+		return false
+	var tangent := velocity - unit * incoming
+	velocity = tangent * clampf(tangent_retention, 0.0, 1.0) - unit * incoming * clampf(restitution, 0.0, 1.0)
+	return incoming < -0.5

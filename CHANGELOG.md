@@ -21,3 +21,9 @@
 - Eigenständiges separates planares Fahrmodell mit Trägheit, Quergrip, geschwindigkeitsabhängiger Lenkung, Bremspriorität, Rückwärtsfahrt, Handbremsdrift und reduziertem Offroad-Tempo.
 - Neue deterministische Fahrdynamiktests in CI. Skill v0.1.2 ergänzt.
 - Kollisionen, Controller und praktisches Fahrgefühl bleiben offen; neuer Lauf ausstehend.
+
+## 0.0.5 — 2026-12-14
+- CI-Lauf 49411779149 für 0.0.4 erfolgreich: Fahrdynamik, Rundenlogik, Szenenstart, Windows-Export.
+- Physische Leitplanken innen/außen, Fahrzeugkollisionshüllen, kollisionsgeprüfte Bewegung und gedämpfte Aufprallreaktion des Spielers.
+- Platzhalterrivalen bewegen sich kollisionsgeprüft, kein gegenseitiger Impuls; Reset setzt alle Fahrzeuge zurück. HUD zählt eingehende Stöße.
+- Szenenbasierte Kollisionsregression und Skill v0.1.3. CI für 0.0.5 ausstehend; Controller und Fahrgefühltests offen.

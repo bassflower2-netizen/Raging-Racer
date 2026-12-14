@@ -1,4 +1,4 @@
-# Windows x64 development build 0.0.4
+# Windows x64 development build 0.0.5
 This is an unsigned technical preview, not a commercial release. No installer or Godot editor required.
 1. Open the Actions tab of the Raging-Racer repository and choose a successful main run.
 2. Download the Raging-Racer-Windows-x64 artifact (GitHub login required). Extract the entire archive into one folder.

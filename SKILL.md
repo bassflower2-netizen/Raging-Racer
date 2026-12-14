@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.2
+# GameBlamer Game Developer Skill v0.1.3
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -18,3 +18,9 @@
 - Bewegungsmodell separat von Szene, Eingabe und Darstellung halten. Weltgeschwindigkeit in Längs- und Queranteil zerlegen; Traktion und Drift getrennt steuern.
 - Feste Physikschritte; Beschleunigung, Bremsen, Rückwärtsfahrt, Stillstand, Traktionswechsel und Reset deterministisch testen. Bremse darf nicht in einem Schritt von Vorwärts- zu Rückwärtsfahrt wechseln.
 - Parameter sind zunächst eigene Designhypothesen. Automatisierte Grenzwerttests ersetzen keinen praktischen Fahrgefühltest.
+
+## Physische Kollisionsintegration
+- Statische Hindernisse und bewegliche Fahrzeuge in getrennten Kollisionslayern; sichtbare Begrenzungen und physische Körper aus denselben Geometriedaten erzeugen.
+- Für Arcade-Fahrzeuge zunächst rotationsinvariante vereinfachte Kollisionshüllen; Bewegungen mit kontinuierlichem Bewegungstest statt Positionssprung ausführen. Abweichung zur sichtbaren Karosserie dokumentieren.
+- Aufprallreaktion in Normal- und Tangentialgeschwindigkeit zerlegen, Energie dämpfen und trennende Kontakte nicht erneut reflektieren. Nur echte eingehende Stöße zählen.
+- Physiktests müssen neben reinen Mathematiktests die tatsächlich instanziierte Spielszene und Kontaktpartner prüfen. Reset muss freie Startpositionen wiederherstellen.

@@ -7,8 +7,9 @@
 - [x] Exportlauf und Artefakt-Upload bestätigt (0.0.3, Run 49411549406).
 - [ ] Manuellen Windows-Start testen.
 ## M1 — Fahrgefühl
-- [x] Separates Arcade-Fahrmodell, Tastatur, Beschleunigung, Bremsen, Traktion und Handbremse implementiert (0.0.4; CI ausstehend).
-- [ ] Controller, physische Kollisionen und Fahrgefühltests.
+- [x] Separates Arcade-Fahrmodell, Tastatur, Beschleunigung, Bremsen, Traktion und Handbremse implementiert (0.0.4; CI bestanden).
+- [x] Physische Leitplanken und Fahrzeugkontakte mit Spieler-Aufprallreaktion implementiert (0.0.5; CI ausstehend).
+- [ ] Controller, gegenseitige Impulsreaktion und Fahrgefühltests.
 - Streckenmesh, Kollisionsgrenzen, Checkpoints, Runden und Rennende.
 - Akzeptanz: drei gültige Runden möglich, keine Abkürzungen, stabiler Neustart.
 ## M2 — Combat-Racing Vertical Slice
