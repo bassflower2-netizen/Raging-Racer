@@ -7,6 +7,20 @@ var _world_points: Dictionary = {}
 var _posted_races: Dictionary = {}
 var _credits: int = 0
 var _session_serial: int = 0
+var _owned_vehicles: Array[String] = ["V01"]
+
+func owned_vehicles() -> Array[String]:
+	return _owned_vehicles.duplicate()
+
+func owns_vehicle(id: String) -> bool:
+	return id in _owned_vehicles
+
+# Domain transaction; the caller must validate dealer availability and price.
+func purchase_vehicle(id: String, price: int) -> bool:
+	if Catalog.vehicle(id).is_empty() or owns_vehicle(id) or not spend(price):
+		return false
+	_owned_vehicles.append(id)
+	return true
 
 ## Allocate unique session prefixes within this career state; callers cannot reuse them.
 func allocate_session_id() -> String:
@@ -42,14 +56,22 @@ func spend(amount: int) -> bool:
 
 # Preserve integer types through Godot Variant serialization (not JSON floats).
 func snapshot() -> Dictionary:
-	return {"schema_version": 1, "world_points": _world_points.duplicate(true),
+	return {"schema_version": 2, "owned_vehicles": _owned_vehicles.duplicate(), "world_points": _world_points.duplicate(true),
 		"posted_races": _posted_races.duplicate(true), "credits": _credits,
 		"session_serial": _session_serial}
 
 ## Validate all fields before changing any live state.
 func restore_snapshot(data: Dictionary) -> bool:
-	if not data.get("schema_version") is int or data.get("schema_version") != 1:
+	if not data.get("schema_version") is int or data.get("schema_version") not in [1, 2]:
 		return false
+	var owned: Variant = data.get("owned_vehicles") if data["schema_version"] == 2 else ["V01"]
+	if not owned is Array or not "V01" in owned:
+		return false
+	var validated_owned: Array[String] = []
+	for vehicle in owned:
+		if not vehicle is String or Catalog.vehicle(vehicle).is_empty() or vehicle in validated_owned:
+			return false
+		validated_owned.append(vehicle)
 	var points: Variant = data.get("world_points")
 	var posted: Variant = data.get("posted_races")
 	var credits: Variant = data.get("credits")
@@ -72,6 +94,7 @@ func restore_snapshot(data: Dictionary) -> bool:
 				return false
 			if parts[0].to_int() <= 0 or parts[0].to_int() > serial or parts[1].to_int() <= 0:
 				return false
+	_owned_vehicles = validated_owned
 	_world_points = points.duplicate(true)
 	_posted_races = posted.duplicate(true)
 	_credits = credits

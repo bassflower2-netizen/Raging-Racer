@@ -14,4 +14,4 @@ static func unlocked_worlds(progress: Progress) -> Array[String]:
 	return result
 
 static func can_start(progress: Progress, driver: String, vehicle: String, world: String) -> bool:
-	return progress != null and not Drivers.driver(driver).is_empty() and vehicle == START_VEHICLE and world in unlocked_worlds(progress) and not Catalog.assess(vehicle, world).is_empty()
+	return progress != null and not Drivers.driver(driver).is_empty() and progress.owns_vehicle(vehicle) and world in unlocked_worlds(progress) and not Catalog.assess(vehicle, world).is_empty()

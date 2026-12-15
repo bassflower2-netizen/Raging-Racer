@@ -119,7 +119,7 @@ func run_tests() -> void:
 	bad["world_points"]["INVALID"] = 10
 	check(not loaded.restore_snapshot(bad), "unknown world rejected")
 	bad = saved.duplicate(true)
-	bad["schema_version"] = 2
+	bad["schema_version"] = 999
 	check(not loaded.restore_snapshot(bad), "unknown schema rejected")
 	check(loaded.points_for("P01") == 19 and loaded.total_credits() == 15, "failed restore leaves state unchanged")
 	saved["world_points"]["P01"] = 0
@@ -234,6 +234,26 @@ func run_tests() -> void:
 	root.remove_child(entry_menu)
 	entry_menu.free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path + ".menu"))
+	var garage := Progress.new()
+	check(garage.owns_vehicle("V01") and not garage.owns_vehicle("V02"), "starter ownership")
+	var income := Ledger.new()
+	check(income.begin("garage-income", "P01", Ledger.Mode.CAREER, 4), "garage income attempt")
+	check(income.record_value_pickup("garage-value", "value", 0, 100), "garage credits from pickup")
+	check(income.finish(1, true) and garage.post_result(income), "garage income settled")
+	check(not garage.purchase_vehicle("INVALID", 10) and not garage.purchase_vehicle("V01", 10), "invalid and duplicate purchases denied")
+	check(not garage.purchase_vehicle("V02", 101) and garage.total_credits() == 100, "unaffordable purchase denied")
+	check(garage.purchase_vehicle("V02", 80) and garage.total_credits() == 20, "purchase debits once")
+	check(not garage.purchase_vehicle("V02", 1) and garage.total_credits() == 20, "duplicate purchase no debit")
+	var garage_copy := Progress.new()
+	check(garage_copy.restore_snapshot(garage.snapshot()) and garage_copy.owns_vehicle("V02"), "ownership persists")
+	var legacy := garage.snapshot()
+	legacy["schema_version"] = 1
+	legacy.erase("owned_vehicles")
+	check(garage_copy.restore_snapshot(legacy) and garage_copy.owns_vehicle("V01") and not garage_copy.owns_vehicle("V02"), "v1 migration grants starter only")
+	var invalid_owned := garage.snapshot()
+	invalid_owned["owned_vehicles"] = ["V01", "V01"]
+	check(not garage_copy.restore_snapshot(invalid_owned), "duplicate ownership rejected")
+	check(garage_copy.total_credits() == 20 and garage_copy.owned_vehicles() == ["V01"], "invalid ownership leaves state intact")
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)

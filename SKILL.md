@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.57
+# GameBlamer Game Developer Skill v0.1.58
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -238,3 +238,5 @@
 - Karriere-UI und freie Entwicklung getrennt halten; sichtbare Optionen aus zentralen Startregeln ableiten und beim Rennstart erneut prüfen. Vorläufige Karriere ausdrücklich kennzeichnen, Hardwarebedienung separat abnehmen.
 
 - Controller-Menüs müssen deaktivierte/unsichtbare Elemente beim Fokuswechsel überspringen, Stick-Hysterese verwenden und wiederholte Szenenwechsel blockieren. Synthetische Fokusregression ersetzt keine Hardwareabnahme.
+
+- Fahrzeugbesitz getrennt von Händlerangebot und Weltfreischaltung speichern. Käufe nur einmal und bei ausreichendem Guthaben verbuchen. Schema-Migration muss bisherigen legitimen Besitz erhalten; fehlende historische Besitzdaten auf den tatsächlich bisherigen Starter begrenzen. Händlerpreis und Verfügbarkeit vor öffentlichem Kauf prüfen.

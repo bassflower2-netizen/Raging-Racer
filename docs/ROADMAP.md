@@ -134,4 +134,7 @@
 
 - [x] 0.0.52: sichtbares separates Testkarrieremenü mit Rennstart (CI bestanden).
 
-- [x] 0.0.53: Controller-Navigation im Testkarrieremenü (CI offen).
+- [x] 0.0.53: Controller-Navigation im Testkarrieremenü (CI bestanden).
+
+- [x] 0.0.54: persistenter Fahrzeugbesitz und Kauf-Domänenbaustein (CI offen).
+- [ ] Händlerangebot und Kauf-/Fahrzeugwahl im Karrieremenü.

@@ -295,3 +295,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.53 — 2026-12-15
 - 0.0.52 CI 49447797583 bestanden.
 - Karriere-Menü mit direkter Controller-Navigation, Stick-Hysterese, A-Bestätigung, Start und View-Rückweg. View öffnet Karriere aus Entwicklungsmenü; doppelte Menüwechsel blockiert. Fokus- und Auswahlregression ergänzt. Physischer Controller-Test weiterhin offen. CI ausstehend.
+
+## 0.0.54 — 2026-12-15
+- 0.0.53 CI 49448213714 bestanden.
+- Persistenter Fahrzeugbesitz und atomarer Kaufbaustein; Startvalidierung prüft Besitz. Save-Schema 2 mit Migration von Schema 1 auf bisheriges Starterfahrzeug V01. Tests für Besitz, Kauf, Budget, Migration und ungültige Daten. Kaufpreise im Test sind keine Balanceentscheidung. Händlerfreigabe und Fahrzeugwahl im Menü noch nicht angebunden. CI offen.
