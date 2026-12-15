@@ -243,3 +243,8 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 - 0.0.40: 30 Testgruppen und Windows-Export/Upload bestanden (Run 49435854834).
 - 0.0.41: begrenzte offensive Waffenladungen in ausgewählten Entwicklungsrennen, je erfolgreichem Impuls eine Ladung. Vorläufige Kapazitäten V02 24, V03 8, V05 16, V06 32, V11 14, übrige sieben Arc-Pulse-Platzhalter 12. Fahrerwerte unverändert; Kapazität kein Fahrerbonus. Vier zusätzliche blaue Auflade-Pickups pro Rennen (12 Gesamt), halbe individuelle Kapazität aufgerundet bis Maximum, volle Vorräte lassen Item liegen. Spieler und KI gleicher Verbrauch, kein Aufladen beim Respawn, voller Vorrat beim Rennreset. Keine Ladung bei Fehlversuch, KI ohne Ladung schießt nicht. Neutraler Direktfixture unbegrenzt. HUD zeigt Vorrat/EMPTY und tatsächlich aufgeladene Menge. Keine Heckmunition, gezielte KI-Pickup-Suche, finalen Modelle oder Karriere-Save. Zahlen und Respawn-Ladungsregel vorläufig.
 - Neue Regression, Skill v0.1.44, CI ausstehend.
+
+## 0.0.42 — 2026-12-15
+- 0.0.41: 31 Testgruppen und Windows-Export/Upload bestanden (Run 49436597570).
+- 0.0.42: KI-Pickup-Prioritäten im Vorwärtskorridor 1–18 Spielmeter entlang der Strecke. Reparatur bei Schild <=70%, Ladung <=50%, Werte nur bei kleinem seitlichem Umweg; Score mit Distanz-/Spurkosten. Spur innerhalb +/-2, keine Kehrtwende, offroad/Recovery/Offline/Finish ausgeschlossen, Verkehr und Überhol-Haltezeit haben Vorrang. Bestehende Fahrphysik und regulärer Sammelpfad unverändert; keine Teleportation, keine garantierte Aufnahme bei Konkurrenz. HUD KI-Sammelzähler. Schwellen vorläufig; keine finale KI-Balance, Karriere-Save oder neue Waffen.
+- Skill v0.1.45, neue Regression, CI offen.

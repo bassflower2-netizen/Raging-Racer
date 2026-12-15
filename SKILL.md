@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.44
+# GameBlamer Game Developer Skill v0.1.45
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -209,3 +209,7 @@
 ## Waffenladungen 0.0.41
 - 0.0.41: begrenzte offensive Waffenladungen in ausgewählten Entwicklungsrennen, je erfolgreichem Impuls eine Ladung. Vorläufige Kapazitäten V02 24, V03 8, V05 16, V06 32, V11 14, übrige sieben Arc-Pulse-Platzhalter 12. Fahrerwerte unverändert; Kapazität kein Fahrerbonus. Vier zusätzliche blaue Auflade-Pickups pro Rennen (12 Gesamt), halbe individuelle Kapazität aufgerundet bis Maximum, volle Vorräte lassen Item liegen. Spieler und KI gleicher Verbrauch, kein Aufladen beim Respawn, voller Vorrat beim Rennreset. Keine Ladung bei Fehlversuch, KI ohne Ladung schießt nicht. Neutraler Direktfixture unbegrenzt. HUD zeigt Vorrat/EMPTY und tatsächlich aufgeladene Menge. Keine Heckmunition, gezielte KI-Pickup-Suche, finalen Modelle oder Karriere-Save. Zahlen und Respawn-Ladungsregel vorläufig.
 - Tests: alle 12 Fahrer unabhängig, 5 spezifische Kapazitäten und Platzhalter, tatsächliches Feuern, Fehlversuch, leer, Wiederaufladung, Deckel, Offline/Countdown/Finish/Reset, KI-Bewegung und neutraler Fixture. Keine stillen Änderungen von Fahr- oder Schadenswerten.
+
+## KI-Pickup-Strategie
+- 0.0.42: KI-Pickup-Prioritäten im Vorwärtskorridor 1–18 Spielmeter entlang der Strecke. Reparatur bei Schild <=70%, Ladung <=50%, Werte nur bei kleinem seitlichem Umweg; Score mit Distanz-/Spurkosten. Spur innerhalb +/-2, keine Kehrtwende, offroad/Recovery/Offline/Finish ausgeschlossen, Verkehr und Überhol-Haltezeit haben Vorrang. Bestehende Fahrphysik und regulärer Sammelpfad unverändert; keine Teleportation, keine garantierte Aufnahme bei Konkurrenz. HUD KI-Sammelzähler. Schwellen vorläufig; keine finale KI-Balance, Karriere-Save oder neue Waffen.
+- Modelltests für Prioritäten, hintere/ferne Items, falsche Richtung, Recovery/Verkehr; physischer Szenentest für gezielte Reparaturaufnahme. Neutraler Fixture unverändert.

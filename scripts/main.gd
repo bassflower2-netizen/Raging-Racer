@@ -7,6 +7,7 @@ const RivalBrain = preload("res://scripts/rival_brain.gd")
 const ArcPulse = preload("res://scripts/arc_pulse.gd")
 const RaceLedger = preload("res://scripts/race_ledger.gd")
 const TrackPickups = preload("res://scripts/track_pickups.gd")
+const PickupStrategy = preload("res://scripts/rival_pickup_strategy.gd")
 const CareerPoints = preload("res://scripts/career_points.gd")
 # Provisional credit amount, not a final economy value.
 const DESTRUCTION_CREDITS: int = 20
@@ -522,6 +523,7 @@ func sync_combat_status() -> void:
 			if id > 0:
 				rival_brains[id - 1].stuck_time = 0.0
 				rival_brains[id - 1].reverse_remaining = 0.0
+			rival_brains[id - 1].pickup_target = ""
 
 func step_rival(i: int, delta: float) -> void:
 	var rival := rivals[i]
@@ -535,7 +537,10 @@ func step_rival(i: int, delta: float) -> void:
 		if other != rival:
 			obstacles.append(other.position)
 	var previous := rival.position
-	var command := brain.decide(track, previous, motor, obstacles, delta)
+	var preference: Dictionary = {}
+	if director.phase == RaceDirector.Phase.RUNNING and not director.entries[i + 1].finished:
+		preference = PickupStrategy.choose(track, previous, motor.forward(), brain, pickups, combat, i + 1)
+	var command := brain.decide(track, previous, motor, obstacles, delta, preference)
 	var displacement := step_motor(i + 1, motor, previous, delta, command, brain.on_road)
 	if wind.active():
 		displacement = apply_wind(motor, previous, rival_vehicle_ids[i], delta, displacement)
@@ -596,7 +601,7 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.41\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.42\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | %s: %s | Hits: %d" % [combat.shields[0], combat.weapon_name(0), "EMPTY" if not combat.has_charge(0) else ("READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown), combat.hits]
 	if not selected_world_id.is_empty():
 		hud.text += "\nRace credits (test): %d | Rivals: %d / %d / %d" % [ledger.credits_for(0), ledger.credits_for(1), ledger.credits_for(2), ledger.credits_for(3)]
@@ -604,6 +609,8 @@ func update_hud() -> void:
 		hud.text += "\nWeapon charges: %d/%d | Recharged: %d" % [combat.charges[0], combat.charge_cap(0), pickups.recharged[0]]
 	if not pickups.items.is_empty():
 		hud.text += "\nPickups: %d left | Collected: %d | Shield repaired: %d" % [pickups.remaining_count(), pickups.collected[0], pickups.repaired[0]]
+	if not pickups.items.is_empty():
+		hud.text += "\nAI pickups: %d / %d / %d" % [pickups.collected[1], pickups.collected[2], pickups.collected[3]]
 	if ai_combat_enabled:
 		hud.text += "\nShots: you %d | rivals %d / %d / %d" % [combat.fired_by[0], combat.fired_by[1], combat.fired_by[2], combat.fired_by[3]]
 	if terrain.active():

@@ -109,3 +109,7 @@
 
 - 0.0.39: CI 49435291211 erfolgreich, 29 Testgruppen und Windows-Export/Upload.
 - 0.0.40: neue Pickup-Modell-/Szenenregression, statische Prüfung; CI und physische Hardware-/Audioabnahme offen.
+
+- 0.0.40: 30 Gruppen und Export/Upload bestanden (49435854834).
+- 0.0.41: 31 Gruppen und Export/Upload bestanden (49436597570).
+- 0.0.42: neue KI-Pickup-Regression, statische Prüfung; CI und Hardwareabnahme offen.

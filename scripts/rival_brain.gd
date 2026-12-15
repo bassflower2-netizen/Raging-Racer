@@ -17,6 +17,7 @@ var reverse_remaining: float = 0.0
 var recovery_steer: float = 0.0
 var recoveries: int = 0
 var on_road: bool = true
+var pickup_target: String = ""
 
 class PathSample:
 	var index: int = 0
@@ -35,6 +36,7 @@ func reset(id: int, _position: Vector3) -> void:
 	recovery_steer = 0.0
 	recoveries = 0
 	on_road = true
+	pickup_target = ""
 
 static func nearest_path(path: Array[Vector3], position: Vector3) -> PathSample:
 	var result := PathSample.new()
@@ -80,7 +82,8 @@ static func ahead(path: Array[Vector3], sample: PathSample, distance: float) -> 
 static func turn_error(heading: float, target: Vector3) -> float:
 	return wrapf(atan2(target.x, target.z) - heading, -PI, PI)
 
-func decide(path: Array[Vector3], position: Vector3, motor: ArcadeDrive, obstacles: Array[Vector3], delta: float) -> RaceInput.Command:
+func decide(path: Array[Vector3], position: Vector3, motor: ArcadeDrive, obstacles: Array[Vector3], delta: float, pickup: Dictionary = {}) -> RaceInput.Command:
+	pickup_target = ""
 	var command := RaceInput.Command.new()
 	if path.size() < 3 or delta <= 0.0:
 		return command
@@ -122,10 +125,22 @@ func decide(path: Array[Vector3], position: Vector3, motor: ArcadeDrive, obstacl
 		lane_hold = 2.0
 	elif nearest_blocker == INF and lane_hold <= 0.0:
 		desired_lane = PROFILE_LANES[profile]
+		if not pickup.is_empty() and on_road:
+			var candidate := clampf(float(pickup.get("lane", desired_lane)), -2.0, 2.0)
+			var clear := true
+			for traffic in traffic_lanes:
+				if absf(candidate - traffic) < CLEARANCE:
+					clear = false
+					break
+			if clear:
+				desired_lane = candidate
+				pickup_target = String(pickup.get("id", ""))
 	lane = move_toward(lane, desired_lane, 4.0 * delta)
 	var look_distance := clampf(4.0 + speed * 0.23, 4.0, 9.0)
 	if lane_hold > 0.0:
 		look_distance = minf(look_distance, 5.0)
+	elif not pickup_target.is_empty():
+		look_distance = minf(look_distance, maxf(2.0, float(pickup.get("distance", look_distance))))
 	var look := ahead(path, sample, look_distance)
 	var look_normal := Vector3(look.tangent.z, 0, -look.tangent.x)
 	var target := look.point + look_normal * lane - position

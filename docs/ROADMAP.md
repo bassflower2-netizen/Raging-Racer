@@ -104,5 +104,7 @@
 - [ ] Zufällige Wert-/Reparatur-/Waffenlade-Pickups auf geprüften Spawnslots, begrenzte Waffenladungen, HUD und gemeinsame KI-Regeln.
 - [ ] Ergebnisverbuchung/Save und praktische Wirtschaftsbalance, keine Vermischung von Credits und Karrierepunkten.
 
-- [x] 0.0.40: zufällige Wert-/Reparatur-Pickups und gemeinsamer Bewegungspfad (CI offen).
-- [ ] Waffenladungen, dritte Pickup-Kategorie und KI-Pickup-Strategie.
+- [x] 0.0.40: zufällige Wert-/Reparatur-Pickups und gemeinsamer Bewegungspfad (CI bestanden).
+- [x] 0.0.41: offensive Waffenladungen und dritte Pickup-Kategorie (CI bestanden).
+- [x] 0.0.42: gezielte KI-Pickup-Strategie (CI offen).
+- [ ] Karriere-Kontext und echte Ergebnisverbuchung, anschließend Save/Load.
