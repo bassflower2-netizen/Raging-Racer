@@ -98,3 +98,6 @@
 - 0.0.37: Run 49431812965 fehlgeschlagen: ungültige Base64-Testfixture, dadurch leere MP3-Testdateien. Vorherige 26 Testgruppen bestanden. Korrektur: 504-Byte-Hex-Fixture mit Längenprüfung. Erneute Regression und Export ausstehend; reale Audiowiedergabe weiterhin unbestätigt.
 
 - 0.0.37: korrigierte Audio-Regression CI 49432481651 erfolgreich; reale Menü-/Audiowiedergabe auf Windows weiter offen. Neue Rennbelohnungen/Pickups/Respawn ausschließlich dokumentiert, noch keine Laufzeittests dafür.
+
+- 0.0.37: CI 49433024387, 27 Gruppen und Export bestanden.
+- 0.0.38: isolierte Punkte-/Ledger-/Fortschrittsregression ergänzt, CI offen. Physische Menü-/Audioabnahme weiterhin offen; keine tatsächliche Karriere-Rennabnahme.

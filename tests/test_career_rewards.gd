@@ -1,0 +1,73 @@
+extends SceneTree
+const Points = preload("res://scripts/career_points.gd")
+const Ledger = preload("res://scripts/race_ledger.gd")
+const Progress = preload("res://scripts/career_progress.gd")
+var failures: int = 0
+
+func check(condition: bool, message: String) -> void:
+	if not condition:
+		failures += 1
+		printerr("FAIL: " + message)
+
+func _initialize() -> void:
+	call_deferred("run_tests")
+
+func completed(id: String, world: String, rank: int, mode: Ledger.Mode = Ledger.Mode.CAREER) -> Ledger:
+	var race := Ledger.new()
+	check(race.begin(id, world, mode, 4), "valid attempt")
+	check(race.finish(rank, true), "valid finish")
+	return race
+
+func run_tests() -> void:
+	check(Points.for_rank(1) == 10 and Points.for_rank(2) == 9 and Points.for_rank(3) == 8, "approved 10/9/8")
+	for rank in [-1, 0, 4, 5, 12]:
+		check(Points.for_rank(rank) == 0, "no other placement points")
+	check(not Points.qualified(49) and Points.qualified(50) and Points.qualified(51), "threshold boundaries")
+	check(not Points.qualified(0, 0), "invalid threshold")
+	for rank in [1, 2, 3]:
+		var p := Progress.new()
+		var count: int = [5, 6, 7][rank - 1]
+		for i in range(count):
+			check(not p.is_qualified("P01"), "not qualified early")
+			check(p.post_result(completed("rank-%d-%d" % [rank, i], "P01", rank)), "post result")
+		check(p.is_qualified("P01") and not p.is_qualified("P02"), "separate worlds")
+		check(p.total_credits() == 0, "no placement prize money")
+	var p := Progress.new()
+	var race := Ledger.new()
+	check(not race.begin("bad", "INVALID", Ledger.Mode.CAREER, 4), "invalid world rejected")
+	check(race.begin("event-race", "P03", Ledger.Mode.CAREER, 4), "start")
+	check(not race.begin("again", "P03", Ledger.Mode.CAREER, 4), "cannot replace attempt")
+	check(not race.record_destruction("hit", 0, 1, 0, 20, false, "weapon"), "hit not kill")
+	check(not race.record_destruction("environment", 0, 1, 0, 20, true, "environment"), "environment not credited")
+	check(not race.record_destruction("self", 0, 0, 0, 20, true, "weapon"), "self not credited")
+	check(not race.record_destruction("invalid", 0, 9, 0, 20, true, "weapon"), "invalid target")
+	check(race.record_destruction("kill", 0, 1, 0, 20, true, "weapon"), "confirmed kill")
+	check(not race.record_destruction("kill-duplicate", 2, 1, 0, 20, true, "weapon"), "same life cannot pay twice")
+	check(race.record_destruction("kill-next-life", 0, 1, 1, 20, true, "weapon"), "new life can pay")
+	check(race.record_value_pickup("pickup", "item-a", 0, 15), "value pickup")
+	check(not race.record_value_pickup("pickup", "item-b", 0, 15), "duplicate event")
+	check(not race.record_value_pickup("pickup-other", "item-a", 2, 15), "pickup consumed globally")
+	check(race.record_value_pickup("ai-pickup", "item-c", 2, 15), "AI separate credits")
+	check(not race.record_value_pickup("negative", "item-d", 0, -5), "negative rejected")
+	check(race.credits_for(0) == 55 and race.credits_for(2) == 15, "credit ledger separate")
+	check(not p.post_result(race), "unfinished result rejected")
+	check(not race.finish(2, false), "unconfirmed finish")
+	check(race.finish(4, true), "fourth can earn credits")
+	check(not race.finish(1, true) and not race.record_value_pickup("late", "item-d", 0, 20), "finished attempt frozen")
+	check(p.post_result(race), "valid credit settlement")
+	check(p.points_for("P03") == 0 and p.total_credits() == 55, "no points from fighting")
+	check(not p.post_result(race) and not p.post_result(completed("event-race", "P03", 1)), "race ID settles once")
+	check(p.spend(10) and p.total_credits() == 45 and not p.spend(46) and not p.spend(-1), "safe spending")
+	var aborted := Ledger.new()
+	check(aborted.begin("aborted", "P03", Ledger.Mode.CAREER, 4), "abort attempt")
+	check(aborted.record_value_pickup("a", "item", 0, 100), "pending credits")
+	check(aborted.abandon() and not aborted.finish(1, true) and not p.post_result(aborted), "abort cannot settle")
+	for mode in [Ledger.Mode.DEVELOPMENT, Ledger.Mode.NETWORK_MATCH]:
+		check(not p.post_result(completed("other-%d" % mode, "P03", 1, mode)), "other mode isolated")
+	for i in range(6):
+		var rank := [1, 1, 2, 2, 3, 3][i]
+		check(p.post_result(completed("mixed-%d" % i, "P02", rank)), "mixed results")
+	check(p.points_for("P02") == 54 and p.is_qualified("P02") and p.points_for("P03") == 0 and p.total_credits() == 45, "mixed qualification independent of wallet")
+	if failures == 0:
+		print("PASS: career reward tests")
+	quit(0 if failures == 0 else 1)

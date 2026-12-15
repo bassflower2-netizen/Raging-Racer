@@ -77,3 +77,5 @@ Siehe docs/CAREER_DESIGN.md. CAREER/DEVELOPMENT/NETWORK_MATCH getrennt, Karriere
 
 ## Geplante RaceLedger-, Pickup- und Respawn-Schicht
 RaceContext mit Race-ID/Seed; bestätigte Zerstörungsereignisse mit Verursacher/ID; atomarer Pickup-Verbrauch an geprüften zufällig gewählten Slots; einmalige Credits getrennt von Rangpunkten. Gegner-Respawn exakt 1s am gespeicherten Zerstörungsort ohne Torfortschritt, Ladungskapazitäten pro Waffe. Technische Abnahmekriterien in docs/RACE_REWARDS_AND_PICKUPS.md. Keine Laufzeitänderung.
+
+0.0.38: CareerPoints (10/9/8/0, Schwelle 50), RaceLedger pro Versuch (Status, Modus, Welt, Ereignis-/Leben-/Pickup-Deduplizierung, getrennte Racer-Credits), CareerProgress in-memory (Race-ID-Settlement, Punkte je Welt, Budget). Bestätigungsparameter sind Verträge für spätere Simulationsanbindung, keine aktuelle Verifikation von realen Treffern. Keine neue Start-/Save-/Garage-/Freischaltlogik.

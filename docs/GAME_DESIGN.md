@@ -28,3 +28,5 @@ Die Einzelspielerkarriere ist das Hauptspiel: Punkte durch Rennen, schrittweise 
 
 ## Verbindliche Rennbelohnungen (2026-12-15)
 Credits aus zerstörten gegnerischen Fahrzeugen und/oder Wertgegenständen auf der Strecke, keine regulären Platzierungs-Credits. Karrierepunkte nur Plätze 1–3 absteigend; fünf Siege als Richtwert zur nächsten Welt. Zufällig neu angeordnete Wert-, Reparatur- und Waffenladegegenstände je Rennen. Gegner nach 1 Sekunde am Zerstörungsort zurück. Siehe docs/RACE_REWARDS_AND_PICKUPS.md. Noch nicht implementiert.
+
+Nutzerentscheidung: Plätze 1–3 ergeben verbindlich 10/9/8 Punkte, übrige 0. Schwelle 50 pro Welt vorläufig. Keine Platzierungs-Credits.

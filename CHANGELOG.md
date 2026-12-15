@@ -220,3 +220,8 @@ CI 49431812965 scheiterte ausschließlich in der neuen Soundtrack-Suite: ungült
 ## Designergänzung — Rennbelohnungen und Respawn
 - 0.0.37 Audio-Testkorrektur: CI 49432481651 erfolgreich.
 - Nutzerkanon: Credits aus Abschüssen/Wert-Pickups, Karrierepunkte nur Platz 1–3, fünf Siege als Aufstiegsbeispiel; zufällige Wert-/Reparatur-/Waffenlade-Pickups je Rennen und Gegner-Respawn nach 1s am Zerstörungsort. Vorschlag 10/6/4/0 und 50 Punkte, getrennt von verbindlichen Regeln. docs/RACE_REWARDS_AND_PICKUPS.md und Skill v0.1.40, nur Design; bisherige Spielwerte/Runtime unverändert.
+
+## 0.0.38 — 2026-12-15
+- 0.0.37: 27 Testgruppen und Export bestanden (Run 49433024387).
+- Nutzer korrigiert Platzierungspunkte verbindlich auf 10/9/8/0; 50 Punkte vorläufige Qualifikation (5/6/7 Rennen bei gleicher Platzierung).
+- Isolierte CareerPoints, RaceLedger und CareerProgress mit getrennten Weltpunkten/Credits, Event-/Leben-/Pickup-/Race-ID-Deduplizierung, Modustrennung und vorläufiger Abbruchregel. Neue Regression. Skill v0.1.41. Keine Renn-/Save-/Shop-Anbindung und noch keine Pickups oder 1s-Respawn. CI offen.

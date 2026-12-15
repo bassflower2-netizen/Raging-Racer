@@ -98,6 +98,7 @@
 - [ ] Netzwerk-Multiplayer mit eigener Lobby-/Auswahl-/Balancinglogik, ohne Karrierebelohnungen.
 
 - [x] Verbindliche Rennbelohnungen, zufällige Pickups und 1s-Gegner-Respawn als Design festgelegt.
-- [ ] Isolierte Platzierungspunkte/Qualifikation und Credit-Ledger; Abschussattribution und 1s-Respawn am Ort.
+- [x] 0.0.38: isolierte Platzierungspunkte 10/9/8/0, Credit-Ledger und In-Memory-Fortschritt (CI offen).
+- [ ] Abschussattribution und 1s-Respawn am Ort; tatsächliche Rennereignisse an Ledger anbinden.
 - [ ] Zufällige Wert-/Reparatur-/Waffenlade-Pickups auf geprüften Spawnslots, begrenzte Waffenladungen, HUD und gemeinsame KI-Regeln.
 - [ ] Ergebnisverbuchung/Save und praktische Wirtschaftsbalance, keine Vermischung von Credits und Karrierepunkten.

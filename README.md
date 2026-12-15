@@ -71,3 +71,5 @@ Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwö
 Verbindliche Nutzerentscheidung 15.12.2026: fortlaufende Karriere mit Rennpunkten, Planetenqualifikation, neuen Fahrzeugen, Waffen und Motor-/Reifen-/Defensivupgrades. Freie Auswahl bleibt Entwicklungsmodus und spätere Grundlage für Netzwerk-Matches. Siehe [Karrieredesign](docs/CAREER_DESIGN.md). Aktuell noch nicht implementiert; 0.0.37-Laufzeit unverändert.
 
 0.0.37: Audio-Testkorrektur erfolgreich, CI 49432481651. Erweiterter Nutzerkanon: Credits durch gegnerische Zerstörung und Wert-Pickups; Karrierepunkte nur Plätze 1–3; zufällige Reparatur-/Waffenlade-/Wert-Pickups je Rennen; Gegner nach 1s am Zerstörungsort. Siehe [Rennbelohnungen und Pickups](docs/RACE_REWARDS_AND_PICKUPS.md). Noch nicht implementiert.
+
+0.0.38: CI der 0.0.37 einschließlich Audio bestanden (Run 49433024387). Nutzerentscheidung: Platzierungspunkte 10/9/8/0, vorläufig 50 je Welt. Isolierte Punkte-, Credit-Ledger- und In-Memory-Fortschrittslogik, einmalige Verbuchung, getrennte Modi, keine Rang-Credits. Noch nicht mit Rennen, Pickups, Respawn, Garage oder Save verbunden. CI ausstehend.
