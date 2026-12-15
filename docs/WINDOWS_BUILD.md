@@ -57,3 +57,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.33: Cryo-Fang and Hydro-Dart have individual fast energy bolt prototypes, composed with the selected driver's bonuses. AI uses the same loadout. F/X unchanged. Other ten vehicles retain Arc Pulse placeholders. No final twin mounts or rear/defense systems. New CI pending.
 
 0.0.34: Mire-Crusher, Gale-Phantom and Zero-G Striker now have distinct plasma orb prototypes. Five individual weapon profiles; seven remaining placeholders. Same F/X controls, shield/recovery and driver bonuses. Orb size is visual only. New CI pending.
+
+0.0.35 menu hotfix: Race Start button directly below the three pickers. D-pad/left stick left/right selects field, up/down changes value, A advances or confirms Race Start, Start launches from any picker. F5 starts directly on keyboard; mouse dropdowns retained. Esc/View returns from race. Report whether selection and launch work on physical hardware. CI pending. No gameplay changes.

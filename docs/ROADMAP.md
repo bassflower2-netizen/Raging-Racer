@@ -78,5 +78,8 @@
 - [x] 0.0.33: erste zwei individuelle Impulslaser-Profile für V02/V05 (Regression bestanden).
 - [ ] Weitere Energie-, Plasma-, Raketen- und Spezialeffekte nach Nutzerkanon; individuelle Defensive und Heckausrüstung; vollständige Kampfrunden.
 
-- [x] 0.0.34: drei individuelle Plasma-Offensivprofile V03/V06/V11 (CI ausstehend).
+- [x] 0.0.34: drei individuelle Plasma-Offensivprofile V03/V06/V11 (CI bestanden).
 - [ ] V09/V12 Energieprofile, V07 Säure-Plasma-Statuswirkung, V01/V04/V08/V10 fiktive Raketenfamilien; anschließend Defensive und Heckausrüstung.
+
+- [x] 0.0.35: Menü-Hotfix nach Nutzerbericht, sichtbarer Rennstart und explizite Controller-Direktauswahl; CI ausstehend.
+- [ ] Nutzer-Hardwareabnahme von Rennstart und Controller, vor Fortsetzung der Waffenentwicklung.

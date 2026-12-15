@@ -1,4 +1,4 @@
-# Prüfstand 0.0.34
+# Prüfstand 0.0.35
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -85,3 +85,6 @@
 
 - 0.0.33: alle 24 Testgruppen, Windows-Export und Upload bestanden (Run 49429381808).
 - 0.0.34: drei Plasma-Profile und Kugelgrößen statisch geprüft, bestehende Testfälle erhalten, zusätzliche Modell-/Szenenregression ausstehend. Keine visuelle Abnahme, praktische Kampf-Balance oder fertige Waffenmodelle.
+
+- 0.0.34: CI 49429790860 erfolgreich, 25 Testgruppen und Windows-Export/Upload bestanden.
+- Nutzerbericht 0.0.33: Rennstart nicht möglich, Controller fokussiert nur Felder; bisherige Signaltests deckten physische UI-Bedienung und Layout nicht ab. 0.0.35: Layout-/Viewport-Eingabetests ergänzt. CI und echte Windows-Hardwareabnahme ausstehend, genaue ursprüngliche Ursache nicht reproduziert.

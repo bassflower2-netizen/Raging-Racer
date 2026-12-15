@@ -37,8 +37,7 @@ func start_race(v: String, w: String, d: String) -> void:
 		next_race.free()
 		transition_pending = false
 		if is_instance_valid(menu):
-			menu.launch_pending = false
-			menu.launch_button.disabled = false
+			menu.launch_failed("Rennstart fehlgeschlagen. Bitte Auswahl erneut bestätigen.")
 		return
 	vehicle_id = v
 	world_id = w

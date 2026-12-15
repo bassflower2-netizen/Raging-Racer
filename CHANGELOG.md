@@ -197,3 +197,8 @@
 - 0.0.33: alle 24 Testgruppen, Windows-Export und Upload bestanden (Run 49429381808).
 - V03 Mire Heavy Plasma, V06 Gale Rotary Plasma und V11 Vacuum Twin Plasma erhalten eigene Offensivprototypen, Kugelvisualisierung, Schaden, Kadenz und Reichweite. Fünf individuelle Profile, sieben Arc-Pulse-Platzhalter. Keine Änderungen der bisherigen Waffen-, Fahr- oder Fahrerwerte.
 - Bestehende Waffentests auf fünf Profile erweitert, neue Plasma-Szenenregression für Spieler/KI, Schutz und Reset. Skill v0.1.35. CI ausstehend. Kein Flächenschaden, reale Waffenphysik, rotierendes Modell, Zwillingsläufe oder finale Ausrüstung.
+
+## 0.0.35 — 2026-12-15 — Menü-Hotfix
+- 0.0.34: alle 25 Testgruppen, Windows-Export und Upload bestanden (Run 49429790860).
+- Nutzer meldet auf 0.0.33: keine Rennstartmöglichkeit, Gamepad nur Feldfokus. Startbutton direkt unter Auswahl, expliziter Viewport-Anker, kurze Hinweise, scrollbare Details, Controller-Direktauswahl via D-Pad/Stick, A/Start, F5. Fehlermeldung und erneuter Startversuch.
+- Neue Viewport-Ereignisregression statt ausschließlich programmatischer Signalaufrufe; Skill v0.1.36. CI ausstehend; reale Hardwareursache und Abnahme noch offen. Keine Gameplay-Änderung.

@@ -15,8 +15,12 @@ var driver_id: String = "D01"
 var vehicle_id: String = "V01"
 var world_id: String = "P01"
 var launch_pending: bool = false
+var menu_controls: Array[Control] = []
+var stick_latches: Dictionary = {}
+var status_label: Label
 
 func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
 	bg.color = Color("101a27")
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -26,16 +30,16 @@ func _ready() -> void:
 	add_child(margins)
 	margins.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for edge in ["left", "right", "top", "bottom"]:
-		margins.add_theme_constant_override("margin_" + edge, 32)
+		margins.add_theme_constant_override("margin_" + edge, 20)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 12)
+	column.add_theme_constant_override("separation", 8)
 	margins.add_child(column)
 	var heading := Label.new()
 	heading.text = "RAGING RACER  /  GARAGE & WORLDS"
 	heading.add_theme_font_size_override("font_size", 32)
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.34"
+	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.35"
 	column.add_child(subtitle)
 	var fields := HBoxContainer.new()
 	fields.add_theme_constant_override("separation", 20)
@@ -46,6 +50,27 @@ func _ready() -> void:
 	world_picker = add_picker(fields, "PLANET", Catalog.worlds())
 	vehicle_picker.item_selected.connect(_on_vehicle)
 	world_picker.item_selected.connect(_on_world)
+	# Primary action stays above scrolling details and explanatory copy.
+	launch_button = Button.new()
+	launch_button.text = "RENNEN STARTEN"
+	launch_button.custom_minimum_size.y = 48
+	launch_button.pressed.connect(request_launch)
+	column.add_child(launch_button)
+	var help := Label.new()
+	help.text = "Pad: links/rechts Feld • hoch/runter Auswahl • A weiter/bestätigen • Start Rennen | Maus / Tab / Enter • F5 Rennen"
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(help)
+	status_label = Label.new()
+	status_label.text = "Wähle Fahrer, Fahrzeug und Planet."
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(status_label)
+	menu_controls.assign([driver_picker, vehicle_picker, world_picker, launch_button])
+	for i in range(menu_controls.size()):
+		var control := menu_controls[i]
+		var previous := menu_controls[posmod(i - 1, menu_controls.size())]
+		var next := menu_controls[posmod(i + 1, menu_controls.size())]
+		control.focus_previous = control.get_path_to(previous)
+		control.focus_next = control.get_path_to(next)
 	fit_label = Label.new()
 	fit_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	fit_label.add_theme_font_size_override("font_size", 19)
@@ -56,24 +81,15 @@ func _ready() -> void:
 	details = RichTextLabel.new()
 	details.bbcode_enabled = false
 	details.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	details.focus_mode = Control.FOCUS_ALL
-	details.custom_minimum_size = Vector2(0, 170)
+	details.focus_mode = Control.FOCUS_NONE
+	details.custom_minimum_size = Vector2(0, 48)
 	details.add_theme_font_size_override("normal_font_size", 19)
 	column.add_child(details)
 	var warning := Label.new()
-	warning.text = "144 Fahrprofile: alle zwölf Chassis auf zwölf Weltprofilen. Planare Fahrwerte plus Hitze-/Korrosionszonen auf Vulcanis und Corrosia sowie Windböen auf Aeolus. Begrenzte Sprungzonen auf Baryon und Selene-V. Flachwasserpassagen auf Pelagia mit Wasserstrahlmodus für Hydro-Dart. Begrenzte Antigrav-Schwebehöhe für Gale-Phantom auf allen Welten. Lokale Eis-, Tiefsand- und Schlammzonen, nachwachsende Rankenfelder auf Mycelia, Geröll und Bodenwellen auf Rubicon sowie tempoabhängiges Aquaplaning auf Aethelgard. Keine Tiefwasserfahrt, freier Flug oder massive Dschungelobjekte. Fahrerboni und KI-Kampf aktiv. Individuelle Impulslaser V02/V05 und Plasmawaffen V03/V06/V11; sieben weitere Waffen noch Arc-Pulse-Platzhalter. Immer dieselbe Teststrecke und Platzhaltermodelle."
+	warning.text = "Prototyp: 12 Weltmechaniken, 5 individuelle Waffen, 7 Waffenplatzhalter. Gemeinsame Teststrecke und Platzhaltermodelle. Esc / View im Rennen: zurück."
 	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	warning.modulate = Color("ffce79")
 	column.add_child(warning)
-	launch_button = Button.new()
-	launch_button.text = "TESTLAUF STARTEN"
-	launch_button.custom_minimum_size.y = 48
-	launch_button.pressed.connect(request_launch)
-	column.add_child(launch_button)
-	var help := Label.new()
-	help.text = "Maus / Tab / Pfeiltasten / Enter • Controller: Steuerkreuz / A • Im Rennen Esc / View zurück"
-	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	column.add_child(help)
 	if not select_driver(driver_id):
 		driver_summary.text = "Fahrerkatalog fehlt oder ist ungültig."
 		launch_button.disabled = true
@@ -142,6 +158,7 @@ func refresh() -> void:
 		driver_summary.text = "Fahrerkatalog fehlt oder ist ungültig."
 		launch_button.disabled = true
 		return
+	launch_button.disabled = launch_pending
 	driver_summary.text = Drivers.format_bonuses(d) + " (aktiv)"
 	var v := Catalog.vehicle(vehicle_id)
 	var w := Catalog.world(world_id)
@@ -158,10 +175,10 @@ func refresh() -> void:
 	var p := DriveProfiles.resolve(vehicle_id, world_id)
 	if p.is_empty():
 		details.text += "\n\nTESTMODUS: Neutrale Fahrphysik als Basis, mit Fahrerboni. Kein spezialisiertes Fahrzeug-/Planetenprofil."
-		launch_button.text = "NEUTRALEN TESTLAUF STARTEN"
+		launch_button.text = "RENNEN STARTEN (NEUTRAL)"
 	else:
 		details.text += "\n\nAKTIVES PROTOTYP-FAHRPROFIL\nMasse: %.0f kg | Tempo-Obergrenze: %.1f km/h | Beschleunigung: %.1f m/s² | Grip: %.2f" % [p["mass"], p["speed"] * 3.6, p["accel"], p["grip"]]
-		launch_button.text = "FAHRPROFIL-TEST STARTEN"
+		launch_button.text = "RENNEN STARTEN"
 	var effective := DriverProfiles.driving(p, driver_id)
 	var fight := DriverProfiles.combat(driver_id, vehicle_id)
 	details.text += "\n\nEFFEKTIVE WERTE MIT FAHRER\nTempo: %.1f km/h | Beschleunigung: %.1f m/s² | Grip: %.2f\nSchild: %d | Waffe: %s | Schaden: %d | Abklingzeit: %.3f s" % [effective["speed"] * 3.6, effective["accel"], effective["grip"], fight["shield"], String(fight.get("weapon_name", "Arc Pulse (Platzhalter)")), fight["damage"], fight["cooldown"]]
@@ -170,9 +187,90 @@ func refresh() -> void:
 	details.text = "%s | Signatur: %s | Herkunft: %s\n%s\n\nSTÄRKEN\n%s\n\nSCHWÄCHEN\n%s\n\nFAHRZEUG\n" % [d["name"], signature["name"], origin["name"], d["biography"], d["strengths"], d["weaknesses"]] + details.text
 	details.scroll_to_line(0)
 
+# Raw gamepad events are handled before Godot's default OptionButton navigation.
+# No controller popup is needed; mouse/keyboard retain their native dropdowns.
+func focused_index() -> int:
+	var focus := get_viewport().gui_get_focus_owner()
+	return maxi(0, menu_controls.find(focus))
+
+func move_field(direction: int) -> void:
+	var index := posmod(focused_index() + direction, menu_controls.size())
+	menu_controls[index].grab_focus()
+
+func change_value(direction: int) -> void:
+	var index := focused_index()
+	if index >= 3:
+		move_field(direction)
+		return
+	var picker := menu_controls[index] as OptionButton
+	if picker.item_count == 0:
+		return
+	var item := posmod(picker.selected + direction, picker.item_count)
+	picker.select(item)
+	# Programmatic select does not emit item_selected.
+	picker.item_selected.emit(item)
+	picker.grab_focus()
+
+func confirm_field() -> void:
+	if focused_index() == 3:
+		request_launch()
+	else:
+		move_field(1)
+
+func _input(event: InputEvent) -> void:
+	if menu_controls.size() != 4:
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F5:
+		get_viewport().set_input_as_handled()
+		request_launch()
+		return
+	if event is InputEventJoypadButton:
+		if event.button_index not in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_A, JOY_BUTTON_START]:
+			return
+		get_viewport().set_input_as_handled()
+		if not event.pressed or launch_pending:
+			return
+		match event.button_index:
+			JOY_BUTTON_DPAD_LEFT: move_field(-1)
+			JOY_BUTTON_DPAD_RIGHT: move_field(1)
+			JOY_BUTTON_DPAD_UP: change_value(-1)
+			JOY_BUTTON_DPAD_DOWN: change_value(1)
+			JOY_BUTTON_A: confirm_field()
+			JOY_BUTTON_START: request_launch()
+	elif event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+		get_viewport().set_input_as_handled()
+		if launch_pending:
+			return
+		# Hysteresis, one step per deliberate stick deflection.
+		var key := "%d:%d" % [event.device, event.axis]
+		var previous := int(stick_latches.get(key, 0))
+		if absf(event.axis_value) <= 0.35:
+			stick_latches.erase(key)
+			return
+		if absf(event.axis_value) < 0.65:
+			return
+		var direction := 1 if event.axis_value > 0.0 else -1
+		if direction == previous:
+			return
+		stick_latches[key] = direction
+		if event.axis == JOY_AXIS_LEFT_X:
+			move_field(direction)
+		else:
+			change_value(direction)
+
+func launch_failed(message: String) -> void:
+	launch_pending = false
+	launch_button.disabled = false
+	status_label.text = message
+	launch_button.grab_focus()
+
 func request_launch() -> void:
-	if launch_pending or Catalog.assess(vehicle_id, world_id).is_empty() or Drivers.driver(driver_id).is_empty():
+	if launch_pending:
+		return
+	if Catalog.assess(vehicle_id, world_id).is_empty() or Drivers.driver(driver_id).is_empty():
+		status_label.text = "Ungültige Auswahl. Bitte Fahrer, Fahrzeug und Planet prüfen."
 		return
 	launch_pending = true
 	launch_button.disabled = true
+	status_label.text = "Rennen wird geladen ..."
 	launch_requested.emit(vehicle_id, world_id, driver_id)

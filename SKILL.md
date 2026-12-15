@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.35
+# GameBlamer Game Developer Skill v0.1.36
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -172,3 +172,7 @@
 ## Plasma-Profile
 - V03/V06/V11 als schwere, schnelle bzw. reichweitenbetonte fiktive Energieimpulse, jeweils eigener visueller Kugelradius. Nur Darstellung, kein vergrößerter Trefferbereich. Gemeinsamer Sweep und unveränderte Fahrerkomposition; vorhandene Laser und neutrale Arc Pulse unverändert. Keine neuen Status- oder Flächeneffekte, keine echten Montagepunkte oder Rotation behaupten.
 - Alle 144 Chassis-/Fahrer-Paare prüfen, neue Plasma-Szenen mit gleicher KI-Chassis-ID und unabhängigem Fahrer, Cooldown, Schutz, Wand, Eigentümer, Ablauf, Finish und Reset. Vorläufige eigene Spielwerte; separate praktische Balanceabnahme.
+
+## UI-Hardware-Hotfix und Abnahme
+- Nutzer meldet 0.0.33: Rennen nicht startbar und Xbox-Controller fokussiert nur Auswahlfelder. Hardwarebericht hat Vorrang vor grüner CI. Ursache nicht ohne Reproduktion als bewiesen ausgeben. Menü-Root an Viewport ankern, Startaktion vor scrollbaren Details halten, lange technische Hinweise kürzen. Controller-Rohereignisse explizit verarbeiten, nicht allein auf GUI-Popups verlassen; D-Pad/Stick links/rechts Feld, hoch/runter Wert, A weiter/bestätigen, Start direkt, F5 direkt. Ein Schritt pro Stick-Auslenkung mit Hysterese; kein doppeltes GUI-Ereignis. Maus-Dropdowns und native Tastaturbedienung erhalten. Fehler beim Übergang sichtbar machen, erneuten Versuch ermöglichen.
+- Neue Regression muss echte synthetische Eingabeereignisse über den Viewport schicken, Layoutgrenzen prüfen, die drei Auswahlwerte im gestarteten Rennen prüfen, Rückkehr und erneuten Start testen; direkte Signal-/Methodentests allein reichen nicht. Windows-Controller und Darstellung erst nach Nutzer-Hardwaretest als bestätigt bezeichnen. Keine weiteren Features vor Behebung einer gemeldeten Startblockade.
