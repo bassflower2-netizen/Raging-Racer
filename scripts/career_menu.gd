@@ -17,6 +17,9 @@ var driver_picker: OptionButton
 var world_picker: OptionButton
 var vehicle_picker: OptionButton
 var buy_button: Button
+var upgrade_picker: OptionButton
+var upgrade_button: Button
+const UPGRADE_NAMES: Dictionary = {"engine": "Motor", "traction": "Traktion", "offense": "Offensive", "defense": "Defensive"}
 var active: bool = false
 var stick_latches: Dictionary = {}
 
@@ -54,6 +57,14 @@ func _ready() -> void:
 	vehicle_picker = OptionButton.new()
 	column.add_child(vehicle_picker)
 	buy_button = add_action(column, "Fahrzeug kaufen", buy_offer)
+	upgrade_picker = OptionButton.new()
+	column.add_child(upgrade_picker)
+	for category in UPGRADE_NAMES:
+		upgrade_picker.add_item(UPGRADE_NAMES[category])
+		upgrade_picker.set_item_metadata(upgrade_picker.item_count - 1, category)
+	upgrade_button = add_action(column, "Upgrade kaufen", buy_upgrade)
+	vehicle_picker.item_selected.connect(func(_index: int): refresh_upgrade())
+	upgrade_picker.item_selected.connect(func(_index: int): refresh_upgrade())
 	launch_button = add_action(column, "Karriererennen starten", launch)
 	development_button = add_action(column, "Freies Entwicklungsmenü", func(): development_requested.emit())
 	refresh()
@@ -76,6 +87,11 @@ func refresh() -> void:
 	launch_button.visible = active
 	vehicle_picker.visible = active
 	buy_button.visible = active
+	upgrade_picker.visible = active
+	upgrade_button.visible = active
+	new_button.visible = not active
+	continue_button.visible = not active
+	recover_button.visible = not active
 	if not active:
 		status_label.text = ["Keine Karriere vorhanden.", "Spielstand bereit.", "Sicherung verfügbar. Wiederherstellung kann Fortschritt zurücksetzen.", "Spielstand blockiert. Dateien bleiben erhalten."][state]
 		if not new_button.disabled:
@@ -100,6 +116,7 @@ func refresh() -> void:
 	buy_button.text = "%s kaufen — %d Credits (Testpreis)" % [Catalog.vehicle("V02")["name"], price] if price > 0 else "Kein weiteres Händlerangebot"
 	buy_button.disabled = price <= 0 or access.progress.total_credits() < price
 	launch_button.disabled = driver_picker.item_count == 0 or world_picker.item_count == 0 or vehicle_picker.item_count == 0
+	refresh_upgrade()
 	driver_picker.grab_focus()
 
 func begin_new() -> void:
@@ -125,9 +142,42 @@ func buy_offer() -> void:
 		refresh()
 		status_label.text += " | Fahrzeug gekauft und gespeichert."
 		vehicle_picker.select(vehicle_picker.item_count - 1)
+		refresh_upgrade()
 		vehicle_picker.grab_focus()
 	else:
 		status_label.text += " | Kauf fehlgeschlagen: %d" % access.last_error
+
+func refresh_upgrade() -> void:
+	upgrade_button.disabled = true
+	if not active or vehicle_picker.selected < 0 or upgrade_picker.selected < 0:
+		return
+	var vehicle: String = vehicle_picker.get_item_metadata(vehicle_picker.selected)
+	var category: String = upgrade_picker.get_item_metadata(upgrade_picker.selected)
+	var price := Rules.upgrade_price(access.progress, vehicle, category)
+	if access.progress.upgrade_level(vehicle, category) > 0:
+		upgrade_button.text = "%s: Stufe 1 installiert (+10%%)" % UPGRADE_NAMES[category]
+	elif price > 0:
+		upgrade_button.text = "%s +10%% — %d Credits (Testpreis)" % [UPGRADE_NAMES[category], price]
+		upgrade_button.disabled = access.progress.total_credits() < price
+	else:
+		upgrade_button.text = "Upgrade nicht verfügbar"
+
+func buy_upgrade() -> void:
+	if not active or upgrade_button.disabled:
+		return
+	var vehicle: String = vehicle_picker.get_item_metadata(vehicle_picker.selected)
+	var category: String = upgrade_picker.get_item_metadata(upgrade_picker.selected)
+	var world_index := world_picker.selected
+	var vehicle_index := vehicle_picker.selected
+	if access.buy_upgrade(vehicle, category):
+		refresh()
+		world_picker.select(world_index)
+		vehicle_picker.select(vehicle_index)
+		refresh_upgrade()
+		status_label.text += " | Upgrade gekauft und gespeichert."
+		upgrade_picker.grab_focus()
+	else:
+		status_label.text += " | Upgrade-Kauf fehlgeschlagen: %d" % access.last_error
 
 func launch() -> void:
 	if not active or driver_picker.selected < 0 or world_picker.selected < 0 or vehicle_picker.selected < 0:
@@ -140,7 +190,7 @@ func launch() -> void:
 
 func available_controls() -> Array[Control]:
 	var result: Array[Control] = []
-	for control in [new_button, continue_button, recover_button, driver_picker, world_picker, vehicle_picker, buy_button, launch_button, development_button]:
+	for control in [new_button, continue_button, recover_button, driver_picker, world_picker, vehicle_picker, buy_button, upgrade_picker, upgrade_button, launch_button, development_button]:
 		if control.visible and not control.disabled:
 			result.append(control)
 	return result
@@ -158,6 +208,8 @@ func change_value(direction: int) -> void:
 		move_field(direction)
 		return
 	picker.select(posmod(picker.selected + direction, picker.item_count))
+	if picker == vehicle_picker or picker == upgrade_picker:
+		refresh_upgrade()
 
 func confirm_field() -> void:
 	var focus := get_viewport().gui_get_focus_owner()

@@ -319,3 +319,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.59 — 2026-12-15
 - 0.0.58 CI 49450285493 bestanden.
 - Upgrade-Wirkung im Karriere-Rennprofil: Motor +10% Tempo/Beschleunigung, Traktion +10% Grip, Offensive +10% Schaden, Defensive +10% Schild. Nach Fahrerboni einmalig auf Kopien, nur Spielerfahrzeug; freie Entwicklung und Gegner unverändert. Vorläufige Balance, Profilregression ergänzt, tatsächlicher Fahrtest und sichtbare Werkstatt offen. CI ausstehend.
+
+## 0.0.60 — 2026-12-15
+- 0.0.59 CI 49450700843 bestanden.
+- Sichtbare Werkstatt im Karrieremenü: vier Kategorien, fahrzeugbezogene Angebote, installierte Stufe, Preis/Budget, persistenter Kauf und Fehleranzeige. Maus-/Controller-Auswahl aktualisiert Angebote; Einstiegsbuttons im aktiven Profil ausgeblendet. Tests für UI-Kauf, Fokus und Save. Preise/Effekte vorläufig; visuelle und Hardwareabnahme offen. CI ausstehend.

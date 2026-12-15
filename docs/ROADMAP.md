@@ -148,4 +148,6 @@
 
 - [x] 0.0.58: zentrale Upgrade-Angebote und persistenter Kauf (CI bestanden).
 
-- [x] 0.0.59: Upgrade-Wirkung in Karriere-Rennprofilen (CI offen).
+- [x] 0.0.59: Upgrade-Wirkung in Karriere-Rennprofilen (CI bestanden).
+
+- [x] 0.0.60: sichtbare Werkstatt mit Upgrade-Kauf (CI offen).
