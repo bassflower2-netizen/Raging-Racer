@@ -271,3 +271,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.47 — 2026-12-15
 - 0.0.46 CI 49445239420 bestanden.
 - Optionaler persistenter interner Karriere-Rennkontext speichert nach Ergebnisverbuchung automatisch. Bei Schreibfehler bleibt Ergebnis im Speicher, HUD meldet Fehler, Reset blockiert bis erfolgreichem Retry ohne Doppelbuchung. Tests für automatisches Speichern und Retry. Noch kein öffentliches Karrieremenü, automatisches Laden oder Wiederherstellungsdialog; Windows-Praxistest offen. CI offen.
+
+## 0.0.48 — 2026-12-15
+- 0.0.47 CI 49445670879 bestanden.
+- Ausstiegsschutz bei ausstehendem Karriere-Autosave: Escape/Controller-Back, Menüwechsel und reguläres Fensterschließen prüfen Retry. Keine Doppelbuchung. Szenenregression für blockierten und erlaubten Rückweg. Erzwungener Prozessabbruch bleibt ungeschützt; Windows-Fensterschließen nicht praktisch geprüft. Projektmetadaten an Versionsstand angepasst. CI offen.

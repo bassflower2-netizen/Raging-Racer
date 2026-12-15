@@ -160,9 +160,15 @@ func run_tests() -> void:
 	check(auto_scene.settle_finished_race() and auto_scene.career_save_pending, "failed save retains posted result")
 	auto_scene.reset_player()
 	check(auto_scene.director.phase == Director.Phase.PLAYER_FINISHED and auto_progress.points_for("P01") == 20, "failed save blocks reset")
+	var exits: Array[int] = [0]
+	auto_scene.return_to_selection.connect(func(): exits[0] += 1)
+	auto_scene.request_return_to_selection()
+	check(exits[0] == 0 and not auto_scene.can_leave_race(), "failed save blocks race exit")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(auto_path))
 	check(auto_scene.retry_career_save() and not auto_scene.career_save_pending, "retry saves without reposting")
 	check(Save.load_progress(auto_disk, auto_path) == OK and auto_disk.points_for("P01") == 20, "retry persists exactly once")
+	auto_scene.request_return_to_selection()
+	check(exits[0] == 1, "successful retry permits exit")
 	root.remove_child(auto_scene)
 	auto_scene.free()
 	for suffix in ["", ".bak", ".tmp"]:

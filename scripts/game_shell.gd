@@ -14,6 +14,7 @@ var music_folder_override: String = ""
 var music: Soundtrack
 
 func _ready() -> void:
+	get_tree().auto_accept_quit = false
 	music = Soundtrack.new()
 	music.folder = music_folder_override
 	add_child(music)
@@ -36,6 +37,9 @@ func _input(event: InputEvent) -> void:
 
 func show_menu() -> void:
 	if is_instance_valid(race):
+		if not race.can_leave_race():
+			transition_pending = false
+			return
 		remove_child(race)
 		race.queue_free()
 		race = null
@@ -73,7 +77,17 @@ func start_race(v: String, w: String, d: String) -> void:
 	transition_pending = false
 
 func request_menu() -> void:
-	if transition_pending or not is_instance_valid(race):
+	if transition_pending or not is_instance_valid(race) or not race.can_leave_race():
 		return
 	transition_pending = true
 	call_deferred("show_menu")
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		request_quit()
+
+func request_quit() -> bool:
+	if is_instance_valid(race) and not race.can_leave_race():
+		return false
+	get_tree().quit()
+	return true

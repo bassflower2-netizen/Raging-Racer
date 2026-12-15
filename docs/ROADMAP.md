@@ -120,5 +120,7 @@
 - [x] 0.0.46: lokaler Save-/Load-Baustein mit Backup (CI bestanden).
 - [ ] Automatische Speicherung, Fehleranzeige und expliziter Wiederherstellungsdialog.
 
-- [x] 0.0.47: optionaler interner Autosave nach Finish und Fehler-Retry (CI offen).
+- [x] 0.0.47: optionaler interner Autosave nach Finish und Fehler-Retry (CI bestanden).
 - [ ] Öffentliche Karriereverwaltung mit Start-/Lade-/Wiederherstellungsdialog und Schutz aller Ausstiegspfade.
+
+- [x] 0.0.48: freiwillige Ausstiegspfade gegen ausstehende Saves abgesichert (CI offen).

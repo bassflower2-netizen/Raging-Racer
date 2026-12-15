@@ -55,3 +55,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.46: separater lokaler Save-/Load-Baustein, temporäre validierte Datei und Sicherung; defekte Hauptdatei blockiert Überschreiben. Keine automatische Anbindung oder UI. Windows-Praxistest offen.
 
 0.0.47: optionaler interner Autosave nach Finish, Fehlerstatus im HUD, blockierter Rennreset bis Retry. Öffentlicher Einstieg, Lade-/Recovery-UI und vollständiger Ausstiegsschutz noch offen.
+
+0.0.48: freiwillige Renn-/Menü-/Fensterausstiege prüfen ausstehenden Autosave und Retry. Kein Schutz vor erzwungenem Prozessabbruch; Recovery-UI und öffentliche Karriere weiterhin offen.

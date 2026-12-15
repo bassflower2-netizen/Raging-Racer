@@ -453,15 +453,28 @@ func place_rival_on_grid(i: int) -> void:
 	rival.rotation.y = rival_drives[i].heading
 	rival_brains[i].reset(i, target)
 
+## All voluntary race exits share the same pending-save guard.
+func can_leave_race() -> bool:
+	if not career_save_pending:
+		return true
+	var saved := retry_career_save()
+	if is_instance_valid(hud):
+		update_hud()
+	return saved
+
+func request_return_to_selection() -> void:
+	if can_leave_race():
+		return_to_selection.emit()
+
 func _input(event: InputEvent) -> void:
 	controls.note_event(event)
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_F2:
 			controls.show_details = not controls.show_details
 		elif event.keycode == KEY_ESCAPE and not selected_vehicle_id.is_empty():
-			return_to_selection.emit()
+			request_return_to_selection()
 	elif event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_BACK and not selected_vehicle_id.is_empty():
-		return_to_selection.emit()
+		request_return_to_selection()
 
 func _physics_process(delta: float) -> void:
 	var command := controls.sample()
@@ -643,7 +656,7 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.47\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.48\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | %s: %s | Hits: %d" % [combat.shields[0], combat.weapon_name(0), "EMPTY" if not combat.has_charge(0) else ("READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown), combat.hits]
 	if not selected_world_id.is_empty():
 		var credit_label := "Race credits" if career_progress != null else "Race credits (test)"
