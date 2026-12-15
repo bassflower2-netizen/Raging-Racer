@@ -65,3 +65,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.51: bewusst vorläufiger Zwei-Welten-Testpfad P01 → P02, V01 als Starterfahrzeug, gültige Fahrer frei. 50 Punkte auf P01 schalten P02 frei. Kein endgültiger Kampagnenplan und noch kein persistenter Fahrzeugbesitz. Interner Start validiert Regeln.
 
 0.0.52: F8 öffnet separates Testkarrieremenü mit Neu/Fortsetzen/Recovery und eingeschränkter Weltwahl, Fahrerwahl und persistentem Rennstart. Entwicklungsmenü bleibt Standard während Entwicklung; finale Garage, Fahrerbindung und Hardwareabnahme offen.
+
+0.0.53: View/F8 öffnet Karriere; Controller-Navigation mit D-Pad/Stick, A, Start und View-Rückweg. Hardwareabnahme ausstehend.

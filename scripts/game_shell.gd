@@ -32,6 +32,11 @@ func update_music_status() -> void:
 		menu.music_status.text = music.status_text()
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_BACK and is_instance_valid(menu) and not transition_pending:
+		get_viewport().set_input_as_handled()
+		transition_pending = true
+		call_deferred("show_career_menu")
+		return
 	if not is_instance_valid(music) or not event is InputEventKey or not event.pressed or event.echo:
 		return
 	if event.keycode == KEY_F6:
@@ -61,9 +66,15 @@ func show_career_menu() -> void:
 	career_menu = CareerMenu.new()
 	career_menu.access.path = career_path
 	career_menu.race_requested.connect(request_career_race)
-	career_menu.development_requested.connect(func(): call_deferred("show_menu"))
+	career_menu.development_requested.connect(request_development_menu)
 	add_child(career_menu)
 	transition_pending = false
+
+func request_development_menu() -> void:
+	if transition_pending or not is_instance_valid(career_menu):
+		return
+	transition_pending = true
+	call_deferred("show_menu")
 
 func request_career_race(world: String, driver: String) -> void:
 	if transition_pending or not is_instance_valid(career_menu):

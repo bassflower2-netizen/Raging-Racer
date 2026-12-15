@@ -16,6 +16,7 @@ var launch_button: Button
 var driver_picker: OptionButton
 var world_picker: OptionButton
 var active: bool = false
+var stick_latches: Dictionary = {}
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -62,9 +63,9 @@ func add_action(parent: VBoxContainer, title: String, callback: Callable) -> But
 
 func refresh() -> void:
 	var state := access.inspect()
-	new_button.disabled = state != Access.Status.MISSING
-	continue_button.disabled = state != Access.Status.READY
-	recover_button.disabled = state != Access.Status.RECOVERABLE
+	new_button.disabled = active or state != Access.Status.MISSING
+	continue_button.disabled = active or state != Access.Status.READY
+	recover_button.disabled = active or state != Access.Status.RECOVERABLE
 	driver_picker.visible = active
 	world_picker.visible = active
 	launch_button.visible = active
@@ -85,7 +86,7 @@ func refresh() -> void:
 		world_picker.add_item(Catalog.world(id)["name"])
 		world_picker.set_item_metadata(world_picker.item_count - 1, id)
 	launch_button.disabled = driver_picker.item_count == 0 or world_picker.item_count == 0
-	launch_button.grab_focus()
+	driver_picker.grab_focus()
 
 func begin_new() -> void:
 	finish_entry(access.create_career())
@@ -110,3 +111,65 @@ func launch() -> void:
 	var world: String = world_picker.get_item_metadata(world_picker.selected)
 	if Rules.can_start(access.progress, driver, Rules.START_VEHICLE, world):
 		race_requested.emit(world, driver)
+
+func available_controls() -> Array[Control]:
+	var result: Array[Control] = []
+	for control in [new_button, continue_button, recover_button, driver_picker, world_picker, launch_button, development_button]:
+		if control.visible and not control.disabled:
+			result.append(control)
+	return result
+
+func move_field(direction: int) -> void:
+	var fields := available_controls()
+	if fields.is_empty():
+		return
+	var current := fields.find(get_viewport().gui_get_focus_owner())
+	fields[posmod(current + direction, fields.size())].grab_focus()
+
+func change_value(direction: int) -> void:
+	var picker := get_viewport().gui_get_focus_owner() as OptionButton
+	if picker == null or picker.item_count == 0:
+		move_field(direction)
+		return
+	picker.select(posmod(picker.selected + direction, picker.item_count))
+
+func confirm_field() -> void:
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus is OptionButton:
+		move_field(1)
+	elif focus is Button and not focus.disabled:
+		focus.pressed.emit()
+
+func _input(event: InputEvent) -> void:
+	if not is_instance_valid(new_button):
+		return
+	if event is InputEventJoypadButton:
+		if event.button_index not in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_A, JOY_BUTTON_START, JOY_BUTTON_BACK]:
+			return
+		get_viewport().set_input_as_handled()
+		if not event.pressed:
+			return
+		match event.button_index:
+			JOY_BUTTON_DPAD_LEFT: change_value(-1)
+			JOY_BUTTON_DPAD_RIGHT: change_value(1)
+			JOY_BUTTON_DPAD_UP: move_field(-1)
+			JOY_BUTTON_DPAD_DOWN: move_field(1)
+			JOY_BUTTON_A: confirm_field()
+			JOY_BUTTON_START: launch()
+			JOY_BUTTON_BACK: development_requested.emit()
+	elif event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+		get_viewport().set_input_as_handled()
+		var key := "%d:%d" % [event.device, event.axis]
+		if absf(event.axis_value) <= 0.35:
+			stick_latches.erase(key)
+			return
+		if absf(event.axis_value) < 0.65:
+			return
+		var direction := 1 if event.axis_value > 0 else -1
+		if int(stick_latches.get(key, 0)) == direction:
+			return
+		stick_latches[key] = direction
+		if event.axis == JOY_AXIS_LEFT_X:
+			change_value(direction)
+		else:
+			move_field(direction)

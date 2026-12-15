@@ -291,3 +291,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.52 — 2026-12-15
 - 0.0.51 CI 49447325438 bestanden.
 - Separates sichtbares Testkarrieremenü (F8 aus Entwicklungsmenü), Neu/Fortsetzen/Recovery, Fahrer- und freigeschaltete Weltwahl, V01 fest, Start mit Autosave und Rückkehr zur Karriere. Freie Entwicklung bleibt Standardstart während Entwicklung. Menüregression für Start und beschränkte Auswahl; Hardware-/Controller-Abnahme offen. Keine persistente Fahrerwahl, Garage oder finale Kampagne. CI offen.
+
+## 0.0.53 — 2026-12-15
+- 0.0.52 CI 49447797583 bestanden.
+- Karriere-Menü mit direkter Controller-Navigation, Stick-Hysterese, A-Bestätigung, Start und View-Rückweg. View öffnet Karriere aus Entwicklungsmenü; doppelte Menüwechsel blockiert. Fokus- und Auswahlregression ergänzt. Physischer Controller-Test weiterhin offen. CI ausstehend.

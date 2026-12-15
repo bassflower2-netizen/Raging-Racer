@@ -221,7 +221,15 @@ func run_tests() -> void:
 	check(entry_menu.active and entry_menu.world_picker.item_count == 1, "restricted career menu")
 	var launches: Array[String] = []
 	entry_menu.race_requested.connect(func(world: String, _driver: String): launches.append(world))
-	entry_menu.launch()
+	entry_menu.driver_picker.grab_focus()
+	var original_driver := entry_menu.driver_picker.selected
+	entry_menu.change_value(1)
+	check(entry_menu.driver_picker.selected == posmod(original_driver + 1, entry_menu.driver_picker.item_count), "controller cycles driver")
+	entry_menu.move_field(1)
+	check(root.gui_get_focus_owner() == entry_menu.world_picker, "controller moves to world")
+	entry_menu.move_field(1)
+	check(root.gui_get_focus_owner() == entry_menu.launch_button, "controller reaches launch")
+	entry_menu.confirm_field()
 	check(launches == ["P01"], "career menu emits allowed race")
 	root.remove_child(entry_menu)
 	entry_menu.free()

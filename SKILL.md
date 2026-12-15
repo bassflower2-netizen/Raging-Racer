@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.56
+# GameBlamer Game Developer Skill v0.1.57
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -236,3 +236,5 @@
 - Karriere-Startregeln zentral vor Renninstanziierung prüfen. Vorläufige Starter-/Weltfolge ausdrücklich als Vertical-Slice-Entscheidung kennzeichnen; Weltfreischaltung nicht mit Fahrzeugbesitz vermischen.
 
 - Karriere-UI und freie Entwicklung getrennt halten; sichtbare Optionen aus zentralen Startregeln ableiten und beim Rennstart erneut prüfen. Vorläufige Karriere ausdrücklich kennzeichnen, Hardwarebedienung separat abnehmen.
+
+- Controller-Menüs müssen deaktivierte/unsichtbare Elemente beim Fokuswechsel überspringen, Stick-Hysterese verwenden und wiederholte Szenenwechsel blockieren. Synthetische Fokusregression ersetzt keine Hardwareabnahme.

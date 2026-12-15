@@ -132,4 +132,6 @@
 
 - [x] 0.0.51: vorläufige zentrale Startregeln für zwei Welten (CI bestanden).
 
-- [x] 0.0.52: sichtbares separates Testkarrieremenü mit Rennstart (CI offen).
+- [x] 0.0.52: sichtbares separates Testkarrieremenü mit Rennstart (CI bestanden).
+
+- [x] 0.0.53: Controller-Navigation im Testkarrieremenü (CI offen).
