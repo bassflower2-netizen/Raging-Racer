@@ -112,4 +112,7 @@
 - [x] 0.0.43: interne Karriere-Ergebnisanbindung (CI bestanden nach HUD-Hotfix).
 - [ ] Besitz-/Weltvalidierung, eindeutige Session-ID-Vergabe durch Karriereverwaltung und Save/Load vor öffentlichem Karrieremenü.
 
-- [x] 0.0.44: eindeutige Session-ID-Vergabe innerhalb einer Karriere (CI offen; Persistenz ausstehend).
+- [x] 0.0.44: eindeutige Session-ID-Vergabe innerhalb einer Karriere (CI bestanden; Persistenz ausstehend).
+
+- [x] 0.0.45: validierter versionierter Karriere-Snapshot (CI offen).
+- [ ] Snapshot-Dateispeicherung mit sicherer Wiederherstellung.

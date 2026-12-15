@@ -259,3 +259,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.44 — 2026-12-15
 - 0.0.43 hotfix CI 49443986085 bestanden.
 - Karriereverwaltung vergibt eindeutige Session-Präfixe selbst statt durch Aufrufer; neuer Szenentest für zwei getrennte Renninstanzen mit gemeinsamem Fortschritt. Noch kein Save: Zähler muss künftig persistiert werden. Keine Änderung an Spielwerten oder öffentlicher Menüführung. CI offen.
+
+## 0.0.45 — 2026-12-15
+- 0.0.44 CI 49444382676 bestanden.
+- Versionierter Karriere-Snapshot mit Punkten, Credits, verbuchten Renn-IDs und Session-Zähler; vollständige Validierung vor Zustandsübernahme, keine veränderlichen Referenzen. Regression für Wiederherstellung, Duplikate, ungültige Daten und Zähler. Noch keine Dateispeicherung oder öffentliche Karriere. CI offen.

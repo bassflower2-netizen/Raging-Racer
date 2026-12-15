@@ -49,3 +49,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.43: interne Szenenanbindung an In-Memory-Fortschritt, bestätigter Zielrang und einmalige Verbuchung; Session-ID vom internen Aufrufer. Keine öffentlich erreichbare Karriere, Besitz-/Weltprüfung oder Speicherung. CI offen.
 
 0.0.44: Session-Präfixe werden monoton durch CareerProgress vergeben. Zähler muss im künftigen Save erhalten bleiben. Noch keine Besitz-/Weltvalidierung.
+
+0.0.45: versionierter Variant-Snapshot für Punkte, Credits, verbuchte Rennen und Session-Zähler. Atomare In-Memory-Validierung; Dateispeicherung und Besitz-/Weltvalidierung weiterhin offen.

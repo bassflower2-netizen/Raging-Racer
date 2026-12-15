@@ -99,6 +99,27 @@ func run_tests() -> void:
 	check(live_progress.points_for("P01") == 19, "cross-scene result preserved")
 	root.remove_child(second)
 	second.free()
+	var saved := live_progress.snapshot()
+	var loaded := Progress.new()
+	check(loaded.restore_snapshot(saved), "valid snapshot restores")
+	check(loaded.points_for("P01") == 19 and loaded.total_credits() == 15, "snapshot restores wallet and points")
+	check(not loaded.post_result(completed("career-2:1", "P01", 1)), "snapshot preserves deduplication")
+	check(loaded.allocate_session_id() == "career-3", "session counter survives restore")
+	var bad := saved.duplicate(true)
+	bad["credits"] = -1
+	check(not loaded.restore_snapshot(bad), "negative wallet rejected")
+	bad = saved.duplicate(true)
+	bad["session_serial"] = 0
+	check(not loaded.restore_snapshot(bad), "stale counter rejected")
+	bad = saved.duplicate(true)
+	bad["world_points"]["INVALID"] = 10
+	check(not loaded.restore_snapshot(bad), "unknown world rejected")
+	bad = saved.duplicate(true)
+	bad["schema_version"] = 2
+	check(not loaded.restore_snapshot(bad), "unknown schema rejected")
+	check(loaded.points_for("P01") == 19 and loaded.total_credits() == 15, "failed restore leaves state unchanged")
+	saved["world_points"]["P01"] = 0
+	check(loaded.points_for("P01") == 19, "snapshot has no mutable alias")
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)
