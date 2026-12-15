@@ -1,5 +1,6 @@
 extends Control
 ## Separate career entry and restricted race selection; development menu remains independent.
+const Points = preload("res://scripts/career_points.gd")
 const Access = preload("res://scripts/career_access.gd")
 const Rules = preload("res://scripts/career_rules.gd")
 const Catalog = preload("res://scripts/content_catalog.gd")
@@ -8,6 +9,8 @@ signal race_requested(world: String, driver: String, vehicle: String)
 signal development_requested
 var access := Access.new()
 var status_label: Label
+var notice_label: Label
+var progress_bar: ProgressBar
 var new_button: Button
 var continue_button: Button
 var recover_button: Button
@@ -45,6 +48,14 @@ func _ready() -> void:
 	status_label = Label.new()
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(status_label)
+	progress_bar = ProgressBar.new()
+	progress_bar.max_value = Points.DEFAULT_THRESHOLD
+	progress_bar.show_percentage = false
+	progress_bar.custom_minimum_size.y = 12
+	column.add_child(progress_bar)
+	notice_label = Label.new()
+	notice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(notice_label)
 	new_button = add_action(column, "Neue Karriere", begin_new)
 	continue_button = add_action(column, "Karriere fortsetzen", resume)
 	recover_button = add_action(column, "Sicherung wiederherstellen", recover)
@@ -82,6 +93,8 @@ func add_action(parent: VBoxContainer, title: String, callback: Callable) -> But
 
 func refresh() -> void:
 	var state := access.inspect()
+	notice_label.text = ""
+	progress_bar.visible = active
 	new_button.disabled = active or state != Access.Status.MISSING
 	continue_button.disabled = active or state != Access.Status.READY
 	recover_button.disabled = active or state != Access.Status.RECOVERABLE
@@ -129,14 +142,15 @@ func refresh_world_status() -> void:
 		return
 	var world: String = world_picker.get_item_metadata(world_picker.selected)
 	var points := access.progress.points_for(world)
-	var remaining := maxi(0, 50 - points)
+	var remaining := maxi(0, Points.DEFAULT_THRESHOLD - points)
+	progress_bar.value = mini(points, Points.DEFAULT_THRESHOLD)
 	var qualification := "Qualifiziert" if remaining == 0 else "Noch %d Punkte" % remaining
 	var next_step := ""
 	if world == Rules.START_WORLD:
 		next_step = " | Nächster Planet freigeschaltet" if access.progress.is_qualified(world) else " | Nächster Planet gesperrt"
 	else:
 		next_step = " | Weitere Welten noch nicht im Karriere-Prototyp"
-	status_label.text = "Garage | Credits: %d | %s: %d/50 Punkte | %s%s" % [access.progress.total_credits(), Catalog.world(world)["name"], points, qualification, next_step]
+	status_label.text = "Garage | Credits: %d | %s: %d/%d Punkte | %s%s" % [access.progress.total_credits(), Catalog.world(world)["name"], points, Points.DEFAULT_THRESHOLD, qualification, next_step]
 
 func begin_new() -> void:
 	finish_entry(access.create_career())
@@ -155,12 +169,12 @@ func finish_entry(success: bool) -> void:
 		var choice := access.progress.last_selection()
 		restore_selection(choice["driver"], choice["vehicle"], choice["world"])
 	else:
-		status_label.text += " Fehler: %d" % error
+		notice_label.text = "Fehler: %d" % error
 
 ## A stale or inaccessible save requires explicit reload/recovery.
 func transaction_failed(message: String) -> void:
 	var error := access.last_error
-	status_label.text += " | %s (%d)" % [message, error]
+	notice_label.text = "%s (%d)" % [message, error]
 	if error in [ERR_BUSY, ERR_FILE_NOT_FOUND, ERR_FILE_CORRUPT]:
 		reload_button.visible = true
 		launch_button.disabled = true
@@ -180,7 +194,7 @@ func buy_offer() -> void:
 		return
 	if access.buy_vehicle("V02"):
 		refresh()
-		status_label.text += " | Fahrzeug gekauft und gespeichert."
+		notice_label.text = "Fahrzeug gekauft und gespeichert."
 		vehicle_picker.select(vehicle_picker.item_count - 1)
 		refresh_upgrade()
 		vehicle_picker.grab_focus()
@@ -215,7 +229,7 @@ func buy_upgrade() -> void:
 		vehicle_picker.select(vehicle_index)
 		refresh_upgrade()
 		refresh_world_status()
-		status_label.text += " | Upgrade gekauft und gespeichert."
+		notice_label.text = "Upgrade gekauft und gespeichert."
 		upgrade_picker.grab_focus()
 	else:
 		transaction_failed("Upgrade-Kauf fehlgeschlagen")

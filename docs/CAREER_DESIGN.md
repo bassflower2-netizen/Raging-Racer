@@ -95,3 +95,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.66: Menütransaktionen prüfen aktuelle Hauptdatei gegen normalisierten Fortschritt, auch bei unveränderter Rennwahl. Explizite Recovery statt stiller Neuanlage. Kein Mehrprozess-Locking.
 
 0.0.67: bei Save-Konflikt explizites Neuladen im Menü, Käufe und Rennstart bis zur Klärung gesperrt.
+
+0.0.68: planetenbezogener Fortschrittsbalken mit zentraler Schwelle, separate Kauf-/Konfliktmeldungen bleiben bei Auswahlwechsel sichtbar.

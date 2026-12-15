@@ -165,3 +165,5 @@
 - [x] 0.0.66: Schutz vor veralteten Menütransaktionen und fehlender Hauptdatei (CI offen).
 
 - [x] 0.0.67: Menü-Konfliktbehandlung und explizites Neuladen (CI offen).
+
+- [x] 0.0.68: Fortschrittsbalken und getrennte Transaktionsmeldungen (CI offen).

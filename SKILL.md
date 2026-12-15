@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.71
+# GameBlamer Game Developer Skill v0.1.72
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -266,3 +266,5 @@
 - Vor Menütransaktionen aktuellen validierten Hauptspielstand mit normalisiertem Live-Snapshot vergleichen. Fehlende/defekte/veraltete Zustände blockieren; Recovery explizit. Vergleich ist kein prozessübergreifender Lock.
 
 - Bei Save-Konflikt Menütransaktionen sperren und explizites Neuladen anbieten; bei defekter Datei nur regulären Recovery-Pfad freigeben. Kein stiller Rollback.
+
+- Fortschrittsanzeigen aus zentralen Schwellen ableiten. Transaktions- und Fehlermeldungen getrennt vom dynamischen Auswahlstatus anzeigen, damit Navigation Konflikthinweise nicht löscht.

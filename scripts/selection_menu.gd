@@ -45,7 +45,7 @@ func _ready() -> void:
 	heading.add_theme_font_size_override("font_size", 32)
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.67 | F8 / View: Karriere"
+	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.68 | F8 / View: Karriere"
 	column.add_child(subtitle)
 	var fields := HBoxContainer.new()
 	fields.add_theme_constant_override("separation", 20)

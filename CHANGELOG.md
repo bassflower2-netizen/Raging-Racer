@@ -349,3 +349,6 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 
 ## 0.0.67 — 2026-12-15
 - Explizites Neuladen bei veraltetem, fehlendem oder beschädigtem Spielstand im Karrieremenü. Käufe und Rennstart bis zur Klärung blockiert, Recovery bleibt explizit. Regression ergänzt; CI 0.0.64–0.0.67 noch nicht bestätigt, Hardwaretest offen.
+
+## 0.0.68 — 2026-12-15
+- Fortschrittsbalken mit zentraler Qualifikationsschwelle, getrennte Transaktionsmeldungen bleiben bei Auswahlwechsel sichtbar. Regressionen ergänzt. CI 0.0.64–0.0.68 noch nicht bestätigt; Hardwaretest offen.
