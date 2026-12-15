@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.42
+# GameBlamer Game Developer Skill v0.1.43
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -201,3 +201,7 @@
 ## Abschussattribution und Respawn 0.0.39
 - Nur aktiver->zerstörter Zustand emit vehicle_destroyed; Projektil speichert Besitzer-RID und Index, bei Kontakt überprüfen. Ledger dedupliziert Ziel/Leben und Events, keine Umwelt-/Selbst-/unbestätigte Zerstörungscredits. Vorläufig 20 pro Zerstörung im Entwicklungsledger, kein Karrierezugriff. Reset tauscht Ledger aus und versiegelt vorherigen Versuch. Ende friert ab, Punkte nur Vorschau 10/9/8/0.
 - Gewählte Rennen: Gegner 1s Offline-Zeit, gespeicherte genaue Position, Mesh verborgen, orange Wrackmarkierung und fester Collider reservieren Spawn; keine Bewegung/Torfortschritt, vorhandener 1s-Schutz. Spieler 2,5s bis Nutzerentscheidung, neutraler Direktfixture unverändert. Rundungsgrenze 1e-8 bei Recovery, Test 60*1/60. Kein finaler Zerstörungseffekt oder freies Ghosting. Tests für tatsächliche Sweeps Spieler/KI, Umwelt, Offline, Schutz, neue Leben, genaue Position/Timing, Countdown/Finish/Reset und Modustrennung. Hardwareabnahme weiter offen.
+
+## Strecken-Pickups 0.0.40
+- 0.0.40: vier Wert-Pickups (je 15 Testcredits) und vier Reparatur-Pickups (bis 35 Schildpunkte, individuelle Obergrenze) pro ausgewähltem Entwicklungsrennen. Zufällige eindeutige Slots 5–65 in Fünferschritten auf dem 80-Punkt-Oval, zufällige Spur -2/0/+2, neuer RNG-Wert je Reset, reproduzierbar per Seed. Planarer Bewegungssweep mit 1,6 Spielmeter Radius, Spieler zuerst dann KI in Indexreihenfolge, einmaliger Verbrauch; volle Schilde lassen Reparatur liegen. Keine Aufnahme bei Countdown, Finish, deaktiviertem oder bereits fertig gefahrenem Teilnehmer. Marker ohne Kollisionskörper, Credits nur Testledger. Keine Aufladungen, Munitionsbegrenzung, Item-Nachspawn, gezielte KI-Pickup-Suche, endgültige Strecken-/Assetmodelle oder Karriere-Save. Zahlen vorläufig.
+- Tests: deterministischer Seed, andere Seeds, gültige Slots, echter Spieler-/KI-Bewegungspfad, Doppelkonsum, individuelle Schildgrenze, volle Schilde, Offline/Countdown/Finish, Reset und Modustrennung. Neutraler Fixture ohne Pickups. Keine fremden Assets.

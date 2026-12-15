@@ -233,3 +233,8 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 - 0.0.38: 28 Testgruppen und Windows-Export/Upload bestanden (Run 49434775598).
 - Projektilbesitzer per Index/RID, bestätigte Fahrzeugzerstörung als Event; 20 vorläufige Testcredits je gegnerischem Leben, gemeinsame Spieler-/KI-Logik, Umwelt nicht gutgeschrieben. Neues Ledger je Versuch, kein Karrierezugriff; HUD Credit- und Rangpunkte-Vorschau.
 - Gewählte Rennen: Gegner nach 1s an identischer Position, Fahrzeugmesh verborgen und orange Markierung sichtbar; Kollision reserviert Platz. Spieler 2,5s, Schutz 1s, neutraler Testfixture unverändert. Keine Torfortschrittsgutschrift; Rundungsschutz. Neue Regression, Skill v0.1.42. CI offen, keine Pickups, Ladungen, Karriere-UI, Save oder fertigen Explosionseffekte.
+
+## 0.0.40 — 2026-12-15
+- 0.0.39: alle 29 Gruppen und Windows-Export/Upload bestanden (Run 49435291211).
+- 0.0.40: vier Wert-Pickups (je 15 Testcredits) und vier Reparatur-Pickups (bis 35 Schildpunkte, individuelle Obergrenze) pro ausgewähltem Entwicklungsrennen. Zufällige eindeutige Slots 5–65 in Fünferschritten auf dem 80-Punkt-Oval, zufällige Spur -2/0/+2, neuer RNG-Wert je Reset, reproduzierbar per Seed. Planarer Bewegungssweep mit 1,6 Spielmeter Radius, Spieler zuerst dann KI in Indexreihenfolge, einmaliger Verbrauch; volle Schilde lassen Reparatur liegen. Keine Aufnahme bei Countdown, Finish, deaktiviertem oder bereits fertig gefahrenem Teilnehmer. Marker ohne Kollisionskörper, Credits nur Testledger. Keine Aufladungen, Munitionsbegrenzung, Item-Nachspawn, gezielte KI-Pickup-Suche, endgültige Strecken-/Assetmodelle oder Karriere-Save. Zahlen vorläufig.
+- Neue Regression, Skill v0.1.43. CI ausstehend.

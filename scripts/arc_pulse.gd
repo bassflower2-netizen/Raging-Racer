@@ -112,6 +112,13 @@ func apply_hit(index: int, damage: int = DAMAGE, attacker: int = -1) -> void:
 	if apply_damage(index, damage, attacker, "weapon") > 0:
 		hits += 1
 
+func repair(index: int, amount: int) -> int:
+	if index < 0 or index >= shields.size() or amount <= 0 or is_disabled(index):
+		return 0
+	var restored := mini(amount, maxi(0, shield_cap(index) - shields[index]))
+	shields[index] += restored
+	return restored
+
 func apply_environment_damage(index: int, damage: int) -> int:
 	# Environmental damage is not a weapon hit.
 	return apply_damage(index, damage)

@@ -106,3 +106,6 @@
 
 - 0.0.38: korrigierte Regression 49434775598 erfolgreich, 28 Gruppen und Windows-Export/Upload.
 - 0.0.39: Abschuss-/Respawn-Szenen- und Modellregression ergänzt, statisch geprüft; CI ausstehend. Ausgewählte Gegner 1s, Spieler/neutral 2,5s. Keine echte Hardware-/Audio-/Karriereabnahme, kein finales Wrack-/Explosionsmodell.
+
+- 0.0.39: CI 49435291211 erfolgreich, 29 Testgruppen und Windows-Export/Upload.
+- 0.0.40: neue Pickup-Modell-/Szenenregression, statische Prüfung; CI und physische Hardware-/Audioabnahme offen.

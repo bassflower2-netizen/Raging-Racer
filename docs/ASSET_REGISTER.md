@@ -35,3 +35,5 @@ Keine Audio-, Bild-, Modell- oder ROM-Dateien enthalten. Neue Assets erst nach H
 | Plasmaimpulse V03/V06/V11 | Eigene prozedurale SphereMesh-Größen und Farbmaterial | Keine externe Grafik, kein finales Waffenmodell |
 
 | Soundtrack-Testfixture | Eigenständig erzeugte kurze Stille per ffmpeg anullsrc | Keine Nutzer- oder Fremdmusik |
+
+| Wert-/Reparatur-Pickups 0.0.40 | Eigene prozedurale BoxMesh-Formen in Gold/Grün und weißes Kreuz | Platzhalter, keine externe Grafik |
