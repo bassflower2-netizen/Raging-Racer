@@ -343,3 +343,6 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.65 — 2026-12-15
 - 0.0.64 CI noch nicht abgeschlossen.
 - Karrieremenü zeigt Fortschritt des ausgewählten Planeten, verbleibende Punkte und Freischaltstatus. Controller-/Mauswahl und Wiederherstellung aktualisieren die Anzeige. Weitere Welten ausdrücklich noch nicht im Prototyp. Regression ergänzt; CI und Hardwaretest offen.
+
+## 0.0.66 — 2026-12-15
+- Menütransaktionen prüfen validierten aktuellen Hauptspielstand vor Fahrzeug-/Upgradekauf und Rennstart; veraltete, fehlende oder beschädigte Hauptdatei blockiert statt Überschreiben. Tests für explizite Recovery und konkurrierende Leser. Kein prozessübergreifender Dateilock; CI und Hardwaretest offen.

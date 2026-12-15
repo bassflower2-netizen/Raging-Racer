@@ -54,10 +54,24 @@ func recover_career() -> bool:
 	status = Status.READY
 	return true
 
-## Stage purchase on a copy; publish only after successful persistence.
-func buy_vehicle(vehicle: String) -> bool:
+## Reject a stale or missing primary before any menu transaction.
+## Single-process guard; not a cross-process file lock.
+func verify_current() -> bool:
 	if progress == null:
 		last_error = ERR_UNCONFIGURED
+		return false
+	var disk := Progress.new()
+	last_error = Save.load_progress(disk, path)
+	if last_error != OK:
+		return false
+	if disk.snapshot() != progress.snapshot():
+		last_error = ERR_BUSY
+		return false
+	return true
+
+## Stage purchase on a copy; publish only after successful persistence.
+func buy_vehicle(vehicle: String) -> bool:
+	if not verify_current():
 		return false
 	var candidate := Progress.new()
 	if not candidate.restore_snapshot(progress.snapshot()) or not Rules.buy_vehicle(candidate, vehicle):
@@ -70,8 +84,7 @@ func buy_vehicle(vehicle: String) -> bool:
 	return true
 
 func buy_upgrade(vehicle: String, category: String) -> bool:
-	if progress == null:
-		last_error = ERR_UNCONFIGURED
+	if not verify_current():
 		return false
 	var candidate := Progress.new()
 	if not candidate.restore_snapshot(progress.snapshot()) or not Rules.buy_upgrade(candidate, vehicle, category):
@@ -85,6 +98,8 @@ func buy_upgrade(vehicle: String, category: String) -> bool:
 
 ## Persist the last valid race selection before entering a race.
 func remember_selection(driver: String, vehicle: String, world: String) -> bool:
+	if not verify_current():
+		return false
 	if not Rules.can_start(progress, driver, vehicle, world):
 		last_error = ERR_INVALID_PARAMETER
 		return false

@@ -91,3 +91,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.64: normaler Start öffnet das Testkarrieremenü, freie Entwicklung bleibt über separaten Menüpunkt erreichbar. Finales Titelmenü und Hardwareabnahme offen.
 
 0.0.65: Fortschrittsanzeige folgt gewählter Welt, zeigt Restpunkte und Freischaltung; P02 kennzeichnet fehlende weitere Prototypwelten. Schwelle weiterhin vorläufig 50 Punkte.
+
+0.0.66: Menütransaktionen prüfen aktuelle Hauptdatei gegen normalisierten Fortschritt, auch bei unveränderter Rennwahl. Explizite Recovery statt stiller Neuanlage. Kein Mehrprozess-Locking.

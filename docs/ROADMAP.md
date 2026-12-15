@@ -161,3 +161,5 @@
 - [x] 0.0.64: Karriere als Standardstart, Entwicklung separat erreichbar (CI offen).
 
 - [x] 0.0.65: planetenbezogene Fortschritts- und Freischaltanzeige (CI offen).
+
+- [x] 0.0.66: Schutz vor veralteten Menütransaktionen und fehlender Hauptdatei (CI offen).
