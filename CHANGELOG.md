@@ -311,3 +311,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.57 — 2026-12-15
 - 0.0.56 CI 49449464942 bestanden.
 - Fahrzeuggebundene Upgrade-Daten für Motor, Traktion, Offensive und Defensive; vorläufig eine Stufe je Kategorie, Kauf-Domänenbaustein mit Besitz- und Budgetprüfung. Save-Schema 3, Migration von 1/2 ohne erfundene Upgrades. Regression für Kauf, Migration und ungültige Daten. Noch keine Händlerangebote, UI oder Fahr-/Kampfwerteffekte; Preise und Stufen nicht final. CI offen.
+
+## 0.0.58 — 2026-12-15
+- 0.0.57 CI 49449872774 bestanden.
+- Zentrale vorläufige Werkstattangebote für V01/V02 (Motor 40, Traktion 30, Offensive 50, Defensive 45 Credits). Persistenter Kauf auf Zustandskopie mit Fehler-Rollback, Besitz-/Stufenprüfung und Regression. Noch keine Wirkung im Rennen oder sichtbare Werkstatt; Preise vorläufig. CI offen.

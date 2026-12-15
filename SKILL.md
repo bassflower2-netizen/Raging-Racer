@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.61
+# GameBlamer Game Developer Skill v0.1.62
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -246,3 +246,5 @@
 - Garage zeigt nur eigenen Fahrzeugbestand; Händlerangebot separat mit Preis und Kaufberechtigung. Gewählte Fahrzeug-ID bis zum zentral validierten Rennstart weitergeben. Fokus überspringt nicht verfügbare Angebote.
 
 - Upgrades pro Fahrzeug und Kategorie speichern, nur vorhandene Fahrzeuge und unterstützte Stufen zulassen; Migration ohne erfundene Ausrüstung. Kauf, Händlerfreigabe und tatsächliche Spielwerteffekte getrennt implementieren und prüfen.
+
+- Upgrade-Angebote zentral je Chassis und Kategorie validieren; UI darf keine Preise setzen. Kauf erst nach erfolgreichem Save veröffentlichen. Testpreise und tatsächliche Spielwerteffekte getrennt halten.

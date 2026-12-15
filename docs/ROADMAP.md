@@ -143,5 +143,7 @@
 
 - [x] 0.0.56: sichtbare Garage, Händler und Fahrzeugwahl (CI bestanden).
 
-- [x] 0.0.57: persistente fahrzeuggebundene Upgrade-Daten (CI offen).
+- [x] 0.0.57: persistente fahrzeuggebundene Upgrade-Daten (CI bestanden).
 - [ ] Upgrade-Angebote, Kompatibilität, persistente Kaufabwicklung und Spielwerteffekte.
+
+- [x] 0.0.58: zentrale Upgrade-Angebote und persistenter Kauf (CI offen).

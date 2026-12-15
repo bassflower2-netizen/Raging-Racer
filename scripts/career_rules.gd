@@ -29,3 +29,17 @@ static func dealer_price(progress: Progress, vehicle: String) -> int:
 static func buy_vehicle(progress: Progress, vehicle: String) -> bool:
 	var price := dealer_price(progress, vehicle)
 	return price > 0 and progress.purchase_vehicle(vehicle, price)
+
+# Test offers only for chassis in the current vertical slice.
+const TEST_UPGRADE_PRICES: Dictionary = {"engine": 40, "traction": 30, "offense": 50, "defense": 45}
+
+static func upgrade_price(progress: Progress, vehicle: String, category: String) -> int:
+	if progress == null or not progress.owns_vehicle(vehicle) or vehicle not in ["V01", "V02"]:
+		return 0
+	if progress.upgrade_level(vehicle, category) != 0:
+		return 0
+	return int(TEST_UPGRADE_PRICES.get(category, 0))
+
+static func buy_upgrade(progress: Progress, vehicle: String, category: String) -> bool:
+	var price := upgrade_price(progress, vehicle, category)
+	return price > 0 and progress.purchase_upgrade(vehicle, category, price)

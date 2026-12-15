@@ -68,3 +68,17 @@ func buy_vehicle(vehicle: String) -> bool:
 		return false
 	progress = candidate
 	return true
+
+func buy_upgrade(vehicle: String, category: String) -> bool:
+	if progress == null:
+		last_error = ERR_UNCONFIGURED
+		return false
+	var candidate := Progress.new()
+	if not candidate.restore_snapshot(progress.snapshot()) or not Rules.buy_upgrade(candidate, vehicle, category):
+		last_error = ERR_INVALID_PARAMETER
+		return false
+	last_error = Save.save_progress(candidate, path)
+	if last_error != OK:
+		return false
+	progress = candidate
+	return true

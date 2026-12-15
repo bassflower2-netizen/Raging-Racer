@@ -317,6 +317,28 @@ func run_tests() -> void:
 	invalid_tuning["upgrades"]["V01"]["engine"] = 2
 	check(not tuning_copy.restore_snapshot(invalid_tuning), "unsupported tier rejected")
 	check(tuning_copy.upgrade_level("V01", "engine") == 0 and tuning_copy.total_credits() == 30, "invalid tuning leaves state unchanged")
+	var workshop := Access.new()
+	workshop.path = save_path + ".workshop"
+	check(workshop.create_career(), "workshop career created")
+	var workshop_income := Ledger.new()
+	check(workshop_income.begin("workshop-income", "P01", Ledger.Mode.CAREER, 4), "workshop income")
+	check(workshop_income.record_value_pickup("workshop-value", "value", 0, 100), "workshop pickup")
+	check(workshop_income.finish(1, true) and workshop.progress.post_result(workshop_income), "workshop income settled")
+	check(Rules.upgrade_price(workshop.progress, "V01", "engine") == 40, "central test offer")
+	check(not workshop.buy_upgrade("V02", "engine") and not workshop.buy_upgrade("V01", "invalid"), "invalid workshop offers denied")
+	check(Save.save_progress(workshop.progress, workshop.path) == OK, "workshop income saved")
+	var workshop_broken := FileAccess.open(workshop.path, FileAccess.WRITE)
+	workshop_broken.store_8(42)
+	workshop_broken.close()
+	check(not workshop.buy_upgrade("V01", "engine") and workshop.progress.total_credits() == 100 and workshop.progress.upgrade_level("V01", "engine") == 0, "failed upgrade save leaves state unchanged")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(workshop.path))
+	check(workshop.buy_upgrade("V01", "engine") and workshop.progress.total_credits() == 60, "upgrade purchase committed")
+	check(not workshop.buy_upgrade("V01", "engine"), "duplicate workshop purchase denied")
+	var workshop_disk := Progress.new()
+	check(Save.load_progress(workshop_disk, workshop.path) == OK and workshop_disk.upgrade_level("V01", "engine") == 1 and workshop_disk.total_credits() == 60, "upgrade persisted")
+	for suffix in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(workshop.path + suffix):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(workshop.path + suffix))
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)
