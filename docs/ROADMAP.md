@@ -106,5 +106,8 @@
 
 - [x] 0.0.40: zufällige Wert-/Reparatur-Pickups und gemeinsamer Bewegungspfad (CI bestanden).
 - [x] 0.0.41: offensive Waffenladungen und dritte Pickup-Kategorie (CI bestanden).
-- [x] 0.0.42: gezielte KI-Pickup-Strategie (CI offen).
+- [x] 0.0.42: gezielte KI-Pickup-Strategie (CI bestanden).
 - [ ] Karriere-Kontext und echte Ergebnisverbuchung, anschließend Save/Load.
+
+- [x] 0.0.43: interne Karriere-Ergebnisanbindung (CI offen).
+- [ ] Besitz-/Weltvalidierung, eindeutige Session-ID-Vergabe durch Karriereverwaltung und Save/Load vor öffentlichem Karrieremenü.

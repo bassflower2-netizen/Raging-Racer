@@ -8,6 +8,7 @@ const ArcPulse = preload("res://scripts/arc_pulse.gd")
 const RaceLedger = preload("res://scripts/race_ledger.gd")
 const TrackPickups = preload("res://scripts/track_pickups.gd")
 const PickupStrategy = preload("res://scripts/rival_pickup_strategy.gd")
+const CareerProgress = preload("res://scripts/career_progress.gd")
 const CareerPoints = preload("res://scripts/career_points.gd")
 # Provisional credit amount, not a final economy value.
 const DESTRUCTION_CREDITS: int = 20
@@ -52,6 +53,8 @@ var controls := RaceInput.new()
 var director := RaceDirector.new()
 var combat := ArcPulse.new()
 var ledger := RaceLedger.new()
+var career_progress: CareerProgress
+var career_attempt_prefix: String = ""
 var pickups := TrackPickups.new()
 var pickup_rng := RandomNumberGenerator.new()
 var pickup_markers: Array[Node3D] = []
@@ -82,6 +85,22 @@ func configure_selection(vehicle_id: String, world_id: String, driver_id: String
 	selected_vehicle_id = vehicle_id
 	selected_world_id = world_id
 	return true
+
+## Internal career entry point; no unrestricted career menu is exposed.
+func configure_career(vehicle_id: String, world_id: String, driver_id: String, progress: CareerProgress, session_id: String) -> bool:
+	if progress == null or session_id.strip_edges().is_empty() or driver_id.is_empty() or not configure_selection(vehicle_id, world_id, driver_id):
+		return false
+	career_progress = progress
+	career_attempt_prefix = session_id
+	return true
+
+func settle_finished_race() -> bool:
+	if director.phase != RaceDirector.Phase.PLAYER_FINISHED:
+		return false
+	var rank := director.finish_order.find(0) + 1
+	if rank <= 0 or not ledger.finish(rank, true):
+		return false
+	return career_progress.post_result(ledger) if career_progress != null else false
 
 func _ready() -> void:
 	var world := WorldEnvironment.new()
@@ -356,7 +375,12 @@ func reset_player() -> void:
 	ledger = RaceLedger.new()
 	attempt_number += 1
 	if not selected_world_id.is_empty():
-		ledger.begin("%d:%d" % [get_instance_id(), attempt_number], selected_world_id, RaceLedger.Mode.DEVELOPMENT, 1 + rivals.size())
+		var attempt_id := "%d:%d" % [get_instance_id(), attempt_number]
+		var mode := RaceLedger.Mode.DEVELOPMENT
+		if career_progress != null:
+			attempt_id = "%s:%d" % [career_attempt_prefix, attempt_number]
+			mode = RaceLedger.Mode.CAREER
+		ledger.begin(attempt_id, selected_world_id, mode, 1 + rivals.size())
 	reset_pickups(pickup_rng.randi())
 	hazards.reset()
 	gravity.reset()
@@ -463,9 +487,7 @@ func step_race(delta: float, command: RaceInput.Command) -> void:
 		step_combat(delta, command.fire)
 	else:
 		combat.clear_shots()
-		var rank := director.finish_order.find(0) + 1
-		if rank > 0:
-			ledger.finish(rank, true)
+		settle_finished_race()
 	update_camera(delta)
 	update_hud()
 
@@ -601,10 +623,10 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.42\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.43\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | %s: %s | Hits: %d" % [combat.shields[0], combat.weapon_name(0), "EMPTY" if not combat.has_charge(0) else ("READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown), combat.hits]
 	if not selected_world_id.is_empty():
-		hud.text += "\nRace credits (test): %d | Rivals: %d / %d / %d" % [ledger.credits_for(0), ledger.credits_for(1), ledger.credits_for(2), ledger.credits_for(3)]
+		hud.text += "\nRace credits: %d | Rivals: %d / %d / %d" % [ledger.credits_for(0), ledger.credits_for(1), ledger.credits_for(2), ledger.credits_for(3)]
 	if combat.limited_charges:
 		hud.text += "\nWeapon charges: %d/%d | Recharged: %d" % [combat.charges[0], combat.charge_cap(0), pickups.recharged[0]]
 	if not pickups.items.is_empty():
@@ -658,6 +680,9 @@ func update_hud() -> void:
 	elif director.phase == RaceDirector.Phase.PLAYER_FINISHED:
 		hud.text += "\nFINISH — Position %d/4 — R / Start to race again" % rank
 		if not selected_world_id.is_empty():
-			hud.text += "\nCareer points preview: %d (development only)" % CareerPoints.for_rank(rank)
+			if career_progress != null:
+				hud.text += "\nCareer: %d points earned | World total: %d | Wallet: %d" % [CareerPoints.for_rank(rank), career_progress.points_for(selected_world_id), career_progress.total_credits()]
+			else:
+				hud.text += "\nCareer points preview: %d (development only)" % CareerPoints.for_rank(rank)
 	elif director.elapsed < 1.0:
 		hud.text += "\nGO!"

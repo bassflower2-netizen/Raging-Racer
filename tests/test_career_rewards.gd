@@ -1,4 +1,7 @@
 extends SceneTree
+const Race = preload("res://scripts/main.gd")
+const RaceScene = preload("res://scenes/main.tscn")
+const Director = preload("res://scripts/race_director.gd")
 const Points = preload("res://scripts/career_points.gd")
 const Ledger = preload("res://scripts/race_ledger.gd")
 const Progress = preload("res://scripts/career_progress.gd")
@@ -68,6 +71,25 @@ func run_tests() -> void:
 		var rank: int = [1, 1, 2, 2, 3, 3][i]
 		check(p.post_result(completed("mixed-%d" % i, "P02", rank)), "mixed results")
 	check(p.points_for("P02") == 54 and p.is_qualified("P02") and p.points_for("P03") == 0 and p.total_credits() == 45, "mixed qualification independent of wallet")
+	var live_progress := Progress.new()
+	var scene: Race = RaceScene.instantiate() as Race
+	check(scene.configure_career("V01", "P01", "D01", live_progress, "career-test"), "career context")
+	root.add_child(scene)
+	check(not scene.settle_finished_race(), "countdown cannot settle")
+	check(scene.ledger.record_value_pickup("old", "old-item", 0, 100), "pending attempt")
+	scene.reset_player()
+	check(live_progress.total_credits() == 0, "reset discards pending rewards")
+	check(scene.ledger.record_value_pickup("new", "new-item", 0, 15), "new attempt")
+	# Inject confirmed director finish state, not a full driven race.
+	scene.director.finish_order.assign([1, 0])
+	scene.director.phase = Director.Phase.PLAYER_FINISHED
+	check(scene.settle_finished_race(), "scene result settles")
+	check(not scene.settle_finished_race(), "scene result cannot settle twice")
+	check(live_progress.points_for("P01") == 9 and live_progress.total_credits() == 15, "scene credits and points separate")
+	scene.reset_player()
+	check(live_progress.points_for("P01") == 9, "reset preserves posted result")
+	root.remove_child(scene)
+	scene.free()
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)

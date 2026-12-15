@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.45
+# GameBlamer Game Developer Skill v0.1.46
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -213,3 +213,6 @@
 ## KI-Pickup-Strategie
 - 0.0.42: KI-Pickup-Prioritäten im Vorwärtskorridor 1–18 Spielmeter entlang der Strecke. Reparatur bei Schild <=70%, Ladung <=50%, Werte nur bei kleinem seitlichem Umweg; Score mit Distanz-/Spurkosten. Spur innerhalb +/-2, keine Kehrtwende, offroad/Recovery/Offline/Finish ausgeschlossen, Verkehr und Überhol-Haltezeit haben Vorrang. Bestehende Fahrphysik und regulärer Sammelpfad unverändert; keine Teleportation, keine garantierte Aufnahme bei Konkurrenz. HUD KI-Sammelzähler. Schwellen vorläufig; keine finale KI-Balance, Karriere-Save oder neue Waffen.
 - Modelltests für Prioritäten, hintere/ferne Items, falsche Richtung, Recovery/Verkehr; physischer Szenentest für gezielte Reparaturaufnahme. Neutraler Fixture unverändert.
+
+## Karriere-Ergebnisanbindung
+- Bestätigte Zielreihenfolge aus RaceDirector statt Live-Rang zur Verbuchung verwenden. Ledger genau einmal schließen; offene Versuche bei Reset verwerfen, verbuchte Ergebnisse erhalten. Interner Karriere-Kontext ist kein freigegebenes Startmenü: Besitz, Weltfreischaltung und eindeutige Session-ID-Vergabe vor öffentlicher Anbindung prüfen. Injizierter Finish-Zustand ersetzt kein gefahrenes Rennen.

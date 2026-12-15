@@ -248,3 +248,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 - 0.0.41: 31 Testgruppen und Windows-Export/Upload bestanden (Run 49436597570).
 - 0.0.42: KI-Pickup-Prioritäten im Vorwärtskorridor 1–18 Spielmeter entlang der Strecke. Reparatur bei Schild <=70%, Ladung <=50%, Werte nur bei kleinem seitlichem Umweg; Score mit Distanz-/Spurkosten. Spur innerhalb +/-2, keine Kehrtwende, offroad/Recovery/Offline/Finish ausgeschlossen, Verkehr und Überhol-Haltezeit haben Vorrang. Bestehende Fahrphysik und regulärer Sammelpfad unverändert; keine Teleportation, keine garantierte Aufnahme bei Konkurrenz. HUD KI-Sammelzähler. Schwellen vorläufig; keine finale KI-Balance, Karriere-Save oder neue Waffen.
 - Skill v0.1.45, neue Regression, CI offen.
+
+## 0.0.43 — 2026-12-15
+- 0.0.42: CI 49437180857 erfolgreich.
+- Interner Karriere-Rennkontext mit expliziter Session-ID und gemeinsamem In-Memory-Fortschritt; bestätigte Zielreihenfolge schließt Ledger und verbucht Credits/Punkte einmalig. Reset verwirft offene Versuche, behält verbuchte Ergebnisse. Entwicklungsmenü bleibt isoliert; keine öffentliche Karriereauswahl, Besitzprüfung, Save oder Weltfreischaltung. Szenenregression mit injiziertem Zielzustand, kein gefahrenes Komplettrennen. CI offen.
