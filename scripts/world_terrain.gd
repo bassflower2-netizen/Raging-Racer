@@ -7,13 +7,22 @@ const PROFILES: Dictionary = {
 	"P01": {"label": "DEEP SAND", "color": "ba9053", "default": [0.58, 0.60, 0.85, 0.65, 0.80],
 		"special": {"V01": [0.96, 0.95, 0.95, 0.92, 0.96], "V03": [0.80, 0.80, 0.90, 0.82, 0.90], "V06": [0.90, 0.90, 0.95, 0.90, 0.95]}},
 	"P02": {"label": "ICE", "color": "a6deee", "default": [1.0, 0.55, 0.35, 0.18, 0.65],
-		"special": {"V02": [1.0, 0.90, 0.85, 0.78, 0.90], "V06": [1.0, 0.85, 0.80, 0.75, 0.90], "V11": [1.0, 0.70, 0.60, 0.50, 0.80]}}
+		"special": {"V02": [1.0, 0.90, 0.85, 0.78, 0.90], "V06": [1.0, 0.85, 0.80, 0.75, 0.90], "V11": [1.0, 0.70, 0.60, 0.50, 0.80]}},
+	"P03": {"label": "DEEP MUD", "color": "59462f", "default": [0.42, 0.45, 0.75, 0.48, 0.70],
+		"special": {"V03": [0.96, 0.95, 0.95, 0.92, 0.96], "V06": [0.92, 0.90, 0.95, 0.90, 0.95], "V07": [0.72, 0.75, 0.85, 0.75, 0.88], "V04": [0.70, 0.73, 0.85, 0.76, 0.87]}},
+	"P09": {"label": "VINES", "color": "597f37", "default": [0.62, 0.65, 0.90, 0.75, 0.78],
+		"special": {"V09": [0.93, 0.95, 0.98, 0.95, 0.96], "V03": [0.76, 0.80, 0.93, 0.85, 0.88], "V08": [0.78, 0.82, 0.93, 0.85, 0.85]}}
 }
+const REGROW_SECONDS: float = 5.0
+const CUT_MIN_SPEED: float = 2.0
+
 var world_id: String = ""
 var centers: Array[Vector3] = []
 var vehicle_ids: Array[String] = []
 var inside: Array[bool] = []
 var entries: Array[int] = []
+var cuts: Array[int] = []
+var regrow: Array[float] = []
 
 func configure(world: String, track: Array[Vector3], vehicles: Array[String]) -> void:
 	world_id = world
@@ -36,15 +45,40 @@ func tint() -> Color:
 func reset() -> void:
 	inside.clear()
 	entries.clear()
+	cuts.clear()
+	regrow.clear()
 	for i in range(vehicle_ids.size()):
 		inside.append(false)
 		entries.append(0)
+		cuts.append(0)
+	for i in range(centers.size()):
+		regrow.append(0.0)
+
+func zone_for(position: Vector3) -> int:
+	for i in range(centers.size()):
+		var center := centers[i]
+		if Vector2(position.x - center.x, position.z - center.z).length_squared() <= RADIUS * RADIUS:
+			return i
+	return -1
 
 func contains(position: Vector3) -> bool:
-	for center in centers:
-		if Vector2(position.x - center.x, position.z - center.z).length_squared() <= RADIUS * RADIUS:
-			return true
-	return false
+	return zone_for(position) >= 0
+
+func blocked(zone: int) -> bool:
+	return zone >= 0 and zone < regrow.size() and regrow[zone] <= 0.0
+
+func advance(delta: float) -> void:
+	if world_id != "P09" or delta <= 0.0:
+		return
+	for i in range(regrow.size()):
+		regrow[i] = maxf(0.0, regrow[i] - delta)
+
+func cleared_count() -> int:
+	var count := 0
+	for remaining in regrow:
+		if remaining > 0.0:
+			count += 1
+	return count
 
 func factors(vehicle_id: String) -> Array:
 	if not active():
@@ -57,12 +91,21 @@ func factors(vehicle_id: String) -> Array:
 func step(id: int, motor: Drive, position: Vector3, delta: float, throttle: float, brake: float, steer: float, handbrake: bool, on_road: bool) -> Vector2:
 	if not active() or id < 0 or id >= vehicle_ids.size() or delta <= 0.0:
 		return motor.step(delta, throttle, brake, steer, handbrake, on_road)
-	var exposed := contains(position)
+	var zone := zone_for(position)
+	var exposed := zone >= 0
 	if exposed and not inside[id]:
 		entries[id] += 1
 	inside[id] = exposed
 	if not exposed:
 		return motor.step(delta, throttle, brake, steer, handbrake, on_road)
+	# Shared living vegetation: a moving V09 clears the entire local patch.
+	# Everyone benefits until deterministic race-time regrowth.
+	if world_id == "P09":
+		if blocked(zone) and vehicle_ids[id] == "V09" and motor.velocity.length() >= CUT_MIN_SPEED:
+			regrow[zone] = REGROW_SECONDS
+			cuts[id] += 1
+		if not blocked(zone):
+			return motor.step(delta, throttle, brake, steer, handbrake, on_road)
 	var f := factors(vehicle_ids[id])
 	var accel := motor.acceleration
 	var braking := motor.braking
@@ -76,7 +119,7 @@ func step(id: int, motor: Drive, position: Vector3, delta: float, throttle: floa
 	motor.dirt_grip = dirt_grip * float(f[3])
 	motor.steering_scale = steering * float(f[4])
 	motor.step(delta, throttle * float(f[0]), brake, steer, handbrake, on_road, float(f[3]))
-	# Sand drag approaches the local target without snapping the velocity.
+	# Soft ground and vegetation drag approach the local target without snapping velocity.
 	# Ice deliberately retains momentum, without artificial drag.
 	var speed := motor.velocity.length()
 	if float(f[0]) < 1.0 and speed > target:

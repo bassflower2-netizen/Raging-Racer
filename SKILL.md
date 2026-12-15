@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.31
+# GameBlamer Game Developer Skill v0.1.32
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -156,3 +156,7 @@
 ## Lokale Eis- und Tiefsandprofile
 - Wiederverwendbare WorldTerrain-Zonen getrennt von unveränderten Basisprofilen. Eis erhält vor allem reduzierte Bremswirkung und Seitendämpfung (auch Drift-Grip), kein künstlicher Sandwiderstand. Tiefsand erhält reduziertes Tempoziel und begrenzte Drag-Verzögerung; kein Geschwindigkeitssnap. Temporäre Faktoren auf komponierte Werte einmal anwenden und sofort zurücksetzen. Spezialisten anhand Chassis-ID, nicht Fahrer-ID.
 - Lokale Effekte pro Welt exklusiv, bestehender Wasserpfad bleibt unverändert. Default-Motorparameter erhalten exakt bisheriges Verhalten. Modelltests für Tempo, Bremse, Seitenschlupf, Handbremse, Ein-/Austritt, Reset und Szenentests für beide Welten/KI. Keine tatsächliche Dünengeometrie, Reifenverformung, Schneestürme oder endgültige Balance behaupten.
+
+## Schlamm und gemeinsam veränderbare Rankenfelder
+- P03/P09 ergänzen bestehende WorldTerrain-Profile ohne Änderung alter Faktoren. Chassisresistenz und situative Faktoren getrennt von Fahrerboni. Auf Mycelia nur V09 bei Mindesttempo zum Räumen befähigen; keine Fahrerbindung. Pro Zone gemeinsamer Zustand, fünf Sekunden Rennzeit, kein Stapeln oder erneuter Schnitt im geräumten Zustand. Alle Teilnehmer profitieren; Regrowth vor Motorschritt, Reihenfolge Spieler dann Rivalen dokumentieren. Marker synchronisieren, Reset stellt Ranken wieder her. Keine massiven Hindernisse, Sporenblindheit, Einsinken oder tatsächliche Pflanzengeometrie behaupten.
+- Modell- und Szenentests für Spezialist, Standard, Einzelfeld, Stillstand, geteilte Öffnung, Nachwachsen, erneutes Räumen, Reset und Baseline. Bestehende 21 Testgruppen erhalten, neue Regression nicht als bestanden ausgeben, bevor CI bestätigt.

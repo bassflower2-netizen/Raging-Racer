@@ -309,6 +309,12 @@ func configure_terrain() -> void:
 		marker.position = center + Vector3.UP * 0.10
 		terrain_markers.append(marker)
 
+func update_terrain_markers() -> void:
+	if selected_world_id != "P09":
+		return
+	for i in range(terrain_markers.size()):
+		terrain_markers[i].visible = terrain.blocked(i)
+
 func step_motor(id: int, motor: ArcadeDrive, position: Vector3, delta: float, command: RaceInput.Command, on_road: bool) -> Vector2:
 	# World-local surface effects are exclusive; water retains its proven path.
 	if terrain.active():
@@ -329,6 +335,7 @@ func reset_player() -> void:
 	gravity.reset()
 	water.reset()
 	terrain.reset()
+	update_terrain_markers()
 	sync_combat_status()
 
 func place_rival_on_grid(i: int) -> void:
@@ -370,6 +377,7 @@ func step_race(delta: float, command: RaceInput.Command) -> void:
 		update_hud()
 		return
 	delta = racing_delta
+	terrain.advance(delta)
 	if combat.is_disabled(0):
 		drive.velocity = Vector2.ZERO
 	else:
@@ -391,6 +399,7 @@ func step_race(delta: float, command: RaceInput.Command) -> void:
 		director.record_motion(0, previous, player.position)
 	for i in range(rivals.size()):
 		step_rival(i, delta)
+	update_terrain_markers()
 	director.end_tick()
 	if director.phase == RaceDirector.Phase.RUNNING:
 		step_combat(delta, command.fire)
@@ -509,13 +518,21 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.30\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.31\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
 	if ai_combat_enabled:
 		hud.text += "\nShots: you %d | rivals %d / %d / %d" % [combat.fired_by[0], combat.fired_by[1], combat.fired_by[2], combat.fired_by[3]]
 	if terrain.active():
 		var f := terrain.factors(selected_vehicle_id)
-		hud.text += "\n%s: %s | Grip: %.0f%% | Brake: %.0f%% | Entries: %d" % [terrain.label(), "EXPOSED" if terrain.inside[0] else "CLEAR", float(f[3]) * 100.0, float(f[2]) * 100.0, terrain.entries[0]]
+		var state := "EXPOSED" if terrain.inside[0] else "CLEAR"
+		if selected_world_id == "P09":
+			var zone := terrain.zone_for(player.position)
+			if zone >= 0 and not terrain.blocked(zone):
+				state = "CLEARED PATH"
+				f = [1.0, 1.0, 1.0, 1.0, 1.0]
+		hud.text += "\n%s: %s | Grip: %.0f%% | Brake: %.0f%% | Entries: %d" % [terrain.label(), state, float(f[3]) * 100.0, float(f[2]) * 100.0, terrain.entries[0]]
+		if selected_world_id == "P09":
+			hud.text += "\nVine cuts: %d | Cleared patches: %d/%d" % [terrain.cuts[0], terrain.cleared_count(), terrain.centers.size()]
 	if hover.enabled_for(0):
 		hud.text += "\nANTIGRAV | Height: %.2fm / %.2fm" % [maxf(0.0, player.position.y - HoverDrive.GROUND_Y), hover.target_height(0)]
 	if water.active():

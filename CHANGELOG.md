@@ -177,3 +177,8 @@
 - 0.0.29: alle 20 Testgruppen, Windows-Export und Upload bestanden (Run 49427448374).
 - P01/P02: zwei sichtbare Tiefsand-/Eispassagen je Welt mit chassisabhängigen temporären Motorfaktoren; Cryo-Fang Eistraktion und Dune-Viper Sandtraktion. Eis senkt Bremswirkung und Grip einschließlich Drift; Sand senkt Tempoziel mit begrenzter Verzögerung. Spieler/KI gemeinsamer Motorpfad, Basiswerte unverändert, HUD und Reset.
 - Neue Modell-/Szenenregression, Skill v0.1.31. CI ausstehend. Vorläufige eigene Spielwerte; keine tatsächlichen Dünen, Blizzard-/Sichtmechanik oder neuen Strecken.
+
+## 0.0.31 — 2026-12-15
+- 0.0.30: alle 21 Testgruppen, Windows-Export und Upload bestanden (Run 49428008762).
+- P03/P09: wiederverwendbare Tiefschlamm- und Rankenpassagen, chassisabhängige situative Faktoren. V09 räumt bewegungsabhängig ein Feld für alle Teilnehmer für fünf Rennsekunden; sichtbare Marker verschwinden/kehren zurück. Keine Änderungen der bisherigen Basis-/Fahrer-/Zonenwerte.
+- Neue Modell-/Szenenregression, Skill v0.1.32. CI ausstehend. Vorläufige Spielwerte, keine massive Pflanzengeometrie, Sporen-/Sichtmechanik, Einsinken oder neue Strecken.

@@ -49,3 +49,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.29: Gale-Phantom rises automatically after countdown, on all worlds and with any driver. Baryon has a lower hover height. HUD indicates ANTIGRAV; shallow water uses HOVER WATER mode. Existing track boundaries remain. No free flight, gap crossing, final models or control changes. New CI pending.
 
 0.0.30: two marked ice patches on Glacies and deep-sand patches on DESERT-01. Cryo-Fang retains more braking and grip on ice, Dune-Viper more speed on sand. All driver values and controls unchanged. Same geometry, no actual dunes or blizzards. New CI pending.
+
+0.0.31: Bog-Prime has deep mud patches; Mycelia has regenerating vine patches. A moving Spore-Stalker clears a patch for all racers for five race seconds. Marker disappears while clear. No new controls, actual sinking, solid vegetation or new tracks. New CI pending.

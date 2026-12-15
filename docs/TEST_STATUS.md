@@ -1,4 +1,4 @@
-# Prüfstand 0.0.30
+# Prüfstand 0.0.31
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -73,3 +73,6 @@
 
 - 0.0.29: CI 49427448374 erfolgreich, 20 Testgruppen und Windows-Export/Upload bestanden.
 - 0.0.30: lokale Geländeparameter, gemeinsame Motoranbindung und Default-Driftfaktor statisch geprüft; Laufzeitregression/Export ausstehend. Keine visuelle Abnahme, praktische Balance, tatsächliche Dünen oder Schnee-/Sichtsimulation.
+
+- 0.0.30: CI 49428008762 erfolgreich, 21 Testgruppen und Windows-Export/Upload bestanden.
+- 0.0.31: P03/P09, Regrowth, geteilte Öffnung, Marker- und Reset-Anbindung statisch geprüft; neue Laufzeitregression/Export ausstehend. Keine visuelle Abnahme, praktische Balance, Einsinken oder massive Vegetationsobjekte.

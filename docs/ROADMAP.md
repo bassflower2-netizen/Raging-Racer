@@ -68,5 +68,8 @@
 - [x] 0.0.29: chassisgebundener Antigrav-Höhenregler V06, begrenzte vertikale Bewegung (CI bestanden).
 - [ ] Weitere dynamische Welteffekte: Eis, Sand, Schlamm, Dschungel, Canyon und Stadt. Vollständige Spezialtraversierung und individuelle Waffen separat.
 
-- [x] 0.0.30: lokale Eis-/Tiefsandpassagen mit chassisabhängiger Traktion und Bremsung (CI ausstehend).
+- [x] 0.0.30: lokale Eis-/Tiefsandpassagen mit chassisabhängiger Traktion und Bremsung (CI bestanden).
 - [ ] Schlamm, Dschungel, Canyon und Stadt sowie individuelle Bewaffnung und komplette Kampfrunden.
+
+- [x] 0.0.31: Tiefschlamm Bog-Prime und nachwachsende Rankenfelder Mycelia, gemeinsame Öffnung durch V09 (CI ausstehend).
+- [ ] Rubicon und Aethelgard als letzte dynamische Weltprofile; danach individuelle Waffen, vollständige Kampfrunden und Streckendesign.

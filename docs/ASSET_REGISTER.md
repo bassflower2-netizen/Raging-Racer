@@ -25,3 +25,5 @@ Keine Audio-, Bild-, Modell- oder ROM-Dateien enthalten. Neue Assets erst nach H
 | Flachwassermarkierungen 0.0.28 | Eigene prozedurale CylinderMesh-Geometrie und Material | Platzhalter, keine externe Textur oder Flüssigkeitssimulation |
 
 | Eis-/Tiefsandmarkierungen 0.0.30 | Eigene prozedurale CylinderMesh-Geometrie und Material | Platzhalter, keine externe Textur |
+
+| Schlamm-/Rankenzonen 0.0.31 | Eigene prozedurale CylinderMesh-Markierungen, Farbe und Sichtbarkeit | Platzhalter, keine externe Vegetationsmodelle oder Texturen |
