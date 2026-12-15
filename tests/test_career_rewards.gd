@@ -65,7 +65,7 @@ func run_tests() -> void:
 	for mode in [Ledger.Mode.DEVELOPMENT, Ledger.Mode.NETWORK_MATCH]:
 		check(not p.post_result(completed("other-%d" % mode, "P03", 1, mode)), "other mode isolated")
 	for i in range(6):
-		var rank := [1, 1, 2, 2, 3, 3][i]
+		var rank: int = [1, 1, 2, 2, 3, 3][i]
 		check(p.post_result(completed("mixed-%d" % i, "P02", rank)), "mixed results")
 	check(p.points_for("P02") == 54 and p.is_qualified("P02") and p.points_for("P03") == 0 and p.total_credits() == 45, "mixed qualification independent of wallet")
 	if failures == 0:

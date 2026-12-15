@@ -195,3 +195,5 @@
 
 ## Karrieregrundlage 0.0.38
 - CareerPoints: verbindlich 10/9/8/0, vorläufige Schwelle 50. RaceLedger genau eine Attempt-ID, bestätigte gegnerische Zerstörung je Ziel/Leben oder Wert-Pickup-ID einmalig; Credits je Racer, keine Rang-Credits. CareerProgress akzeptiert nur abgeschlossene Karriere-Ledger und verbucht Race-ID einmalig; je Welt separates Punktekonto, Credits getrennt, kein negatives Budget. Abbruchregel vorläufig keine Auszahlung. Isoliert, keine tatsächliche Renn-/UI-/Save-Anbindung, keine behauptete fertige Karriere. Neue Regression.
+
+- GDScript: bei Zugriff auf untypisierte Array-/Dictionary-Literale keine :=-Typinferenz verwenden. Zieltyp explizit deklarieren bzw. konvertieren. Parserfehler vor Feature-Erweiterung korrigieren.

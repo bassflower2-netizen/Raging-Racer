@@ -101,3 +101,5 @@
 
 - 0.0.37: CI 49433024387, 27 Gruppen und Export bestanden.
 - 0.0.38: isolierte Punkte-/Ledger-/Fortschrittsregression ergänzt, CI offen. Physische Menü-/Audioabnahme weiterhin offen; keine tatsächliche Karriere-Rennabnahme.
+
+- 0.0.38: CI 49433559113 scheiterte vor Ausführung der Regression an untypisiertem Array-Zugriff in test_career_rewards.gd. Expliziter int-Typ korrigiert; erneute vollständige Regression ausstehend.

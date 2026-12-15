@@ -225,3 +225,6 @@ CI 49431812965 scheiterte ausschließlich in der neuen Soundtrack-Suite: ungült
 - 0.0.37: 27 Testgruppen und Export bestanden (Run 49433024387).
 - Nutzer korrigiert Platzierungspunkte verbindlich auf 10/9/8/0; 50 Punkte vorläufige Qualifikation (5/6/7 Rennen bei gleicher Platzierung).
 - Isolierte CareerPoints, RaceLedger und CareerProgress mit getrennten Weltpunkten/Credits, Event-/Leben-/Pickup-/Race-ID-Deduplizierung, Modustrennung und vorläufiger Abbruchregel. Neue Regression. Skill v0.1.41. Keine Renn-/Save-/Shop-Anbindung und noch keine Pickups oder 1s-Respawn. CI offen.
+
+### 0.0.38 — Testkorrektur
+Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: Typinferenz bei Zugriff auf untypisiertes Array-Literal. Expliziter int-Typ; keine Änderung an Punkte-, Credit- oder Rennlogik. Erneute CI ausstehend.
