@@ -252,3 +252,6 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.43 — 2026-12-15
 - 0.0.42: CI 49437180857 erfolgreich.
 - Interner Karriere-Rennkontext mit expliziter Session-ID und gemeinsamem In-Memory-Fortschritt; bestätigte Zielreihenfolge schließt Ledger und verbucht Credits/Punkte einmalig. Reset verwirft offene Versuche, behält verbuchte Ergebnisse. Entwicklungsmenü bleibt isoliert; keine öffentliche Karriereauswahl, Besitzprüfung, Save oder Weltfreischaltung. Szenenregression mit injiziertem Zielzustand, kein gefahrenes Komplettrennen. CI offen.
+
+### 0.0.43 — HUD regression hotfix
+- CI 49442964867 failed on development-only credit label. Restore explicit test label in development mode, retain career label for internal career context. No economy change; new CI pending.

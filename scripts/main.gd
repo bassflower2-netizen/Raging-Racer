@@ -626,7 +626,8 @@ func update_hud() -> void:
 	hud.text = "RAGING RACER | Greybox 0.0.43\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | %s: %s | Hits: %d" % [combat.shields[0], combat.weapon_name(0), "EMPTY" if not combat.has_charge(0) else ("READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown), combat.hits]
 	if not selected_world_id.is_empty():
-		hud.text += "\nRace credits: %d | Rivals: %d / %d / %d" % [ledger.credits_for(0), ledger.credits_for(1), ledger.credits_for(2), ledger.credits_for(3)]
+		var credit_label := "Race credits" if career_progress != null else "Race credits (test)"
+		hud.text += "\n%s: %d | Rivals: %d / %d / %d" % [credit_label, ledger.credits_for(0), ledger.credits_for(1), ledger.credits_for(2), ledger.credits_for(3)]
 	if combat.limited_charges:
 		hud.text += "\nWeapon charges: %d/%d | Recharged: %d" % [combat.charges[0], combat.charge_cap(0), pickups.recharged[0]]
 	if not pickups.items.is_empty():
