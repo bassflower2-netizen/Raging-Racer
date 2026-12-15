@@ -4,6 +4,7 @@ const RaceScene = preload("res://scenes/main.tscn")
 const Director = preload("res://scripts/race_director.gd")
 const Points = preload("res://scripts/career_points.gd")
 const Ledger = preload("res://scripts/race_ledger.gd")
+const UpgradeProfiles = preload("res://scripts/upgrade_profiles.gd")
 const CareerMenu = preload("res://scripts/career_menu.gd")
 const Rules = preload("res://scripts/career_rules.gd")
 const Access = preload("res://scripts/career_access.gd")
@@ -339,6 +340,17 @@ func run_tests() -> void:
 	for suffix in ["", ".bak", ".tmp"]:
 		if FileAccess.file_exists(workshop.path + suffix):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(workshop.path + suffix))
+	var base_drive := {"speed": 100.0, "dirt": 60.0, "accel": 10.0, "grip": 2.0, "dirt_grip": 1.0}
+	var modified := UpgradeProfiles.driving(base_drive, tuning, "V01")
+	check(is_equal_approx(modified["speed"], 110.0) and is_equal_approx(modified["accel"], 11.0) and is_equal_approx(modified["grip"], 2.2), "engine and traction effects")
+	check(base_drive["speed"] == 100.0 and UpgradeProfiles.driving(base_drive, tuning, "V02") == base_drive, "no cross vehicle or base mutation")
+	check(UpgradeProfiles.driving(base_drive, null, "V01") == base_drive, "development driving unchanged")
+	check(UpgradeProfiles.driving(base_drive, tuning, "V01") == modified, "repeated calculation does not stack")
+	check(tuning.purchase_upgrade("V01", "offense", 10) and tuning.purchase_upgrade("V01", "defense", 10), "combat test upgrades")
+	var base_combat := {"damage": 20, "shield": 100, "cooldown": 0.5}
+	var modified_combat := UpgradeProfiles.combat(base_combat, tuning, "V01")
+	check(modified_combat["damage"] == 22 and modified_combat["shield"] == 110 and modified_combat["cooldown"] == 0.5, "combat upgrade effects")
+	check(UpgradeProfiles.combat(base_combat, null, "V01") == base_combat and base_combat["damage"] == 20, "development combat unchanged")
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)

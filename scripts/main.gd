@@ -8,6 +8,7 @@ const ArcPulse = preload("res://scripts/arc_pulse.gd")
 const RaceLedger = preload("res://scripts/race_ledger.gd")
 const TrackPickups = preload("res://scripts/track_pickups.gd")
 const PickupStrategy = preload("res://scripts/rival_pickup_strategy.gd")
+const UpgradeProfiles = preload("res://scripts/upgrade_profiles.gd")
 const CareerSave = preload("res://scripts/career_save.gd")
 const CareerRules = preload("res://scripts/career_rules.gd")
 const CareerProgress = preload("res://scripts/career_progress.gd")
@@ -245,9 +246,9 @@ func car(color: Color) -> CharacterBody3D:
 func apply_handling_profiles() -> void:
 	var p := DriveProfiles.resolve(selected_vehicle_id, selected_world_id)
 	experimental_handling = not p.is_empty()
-	drive.configure(DriverProfiles.driving(p, selected_driver_id))
+	drive.configure(UpgradeProfiles.driving(DriverProfiles.driving(p, selected_driver_id), career_progress, selected_vehicle_id))
 	rival_driver_ids = DriverProfiles.rival_ids(selected_driver_id, rival_drives.size())
-	var combat_profiles: Array[Dictionary] = [DriverProfiles.combat(selected_driver_id, selected_vehicle_id)]
+	var combat_profiles: Array[Dictionary] = [UpgradeProfiles.combat(DriverProfiles.combat(selected_driver_id, selected_vehicle_id), career_progress, selected_vehicle_id)]
 	rival_vehicle_ids.clear()
 	if experimental_handling:
 		rival_vehicle_ids.assign(DriveProfiles.rivals_for(selected_world_id))
@@ -657,7 +658,7 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.58\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.59\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | %s: %s | Hits: %d" % [combat.shields[0], combat.weapon_name(0), "EMPTY" if not combat.has_charge(0) else ("READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown), combat.hits]
 	if not selected_world_id.is_empty():
 		var credit_label := "Race credits" if career_progress != null else "Race credits (test)"

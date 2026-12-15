@@ -315,3 +315,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.58 — 2026-12-15
 - 0.0.57 CI 49449872774 bestanden.
 - Zentrale vorläufige Werkstattangebote für V01/V02 (Motor 40, Traktion 30, Offensive 50, Defensive 45 Credits). Persistenter Kauf auf Zustandskopie mit Fehler-Rollback, Besitz-/Stufenprüfung und Regression. Noch keine Wirkung im Rennen oder sichtbare Werkstatt; Preise vorläufig. CI offen.
+
+## 0.0.59 — 2026-12-15
+- 0.0.58 CI 49450285493 bestanden.
+- Upgrade-Wirkung im Karriere-Rennprofil: Motor +10% Tempo/Beschleunigung, Traktion +10% Grip, Offensive +10% Schaden, Defensive +10% Schild. Nach Fahrerboni einmalig auf Kopien, nur Spielerfahrzeug; freie Entwicklung und Gegner unverändert. Vorläufige Balance, Profilregression ergänzt, tatsächlicher Fahrtest und sichtbare Werkstatt offen. CI ausstehend.

@@ -146,4 +146,6 @@
 - [x] 0.0.57: persistente fahrzeuggebundene Upgrade-Daten (CI bestanden).
 - [ ] Upgrade-Angebote, Kompatibilität, persistente Kaufabwicklung und Spielwerteffekte.
 
-- [x] 0.0.58: zentrale Upgrade-Angebote und persistenter Kauf (CI offen).
+- [x] 0.0.58: zentrale Upgrade-Angebote und persistenter Kauf (CI bestanden).
+
+- [x] 0.0.59: Upgrade-Wirkung in Karriere-Rennprofilen (CI offen).

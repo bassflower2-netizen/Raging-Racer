@@ -77,3 +77,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.57: Schema 3 mit fahrzeuggebundenen Upgrade-Stufen für Motor, Traktion, Offensive und Defensive, vorläufig Stufe 1. Keine endgültigen Preise oder Effekte; Händler- und Rennanbindung ausstehend.
 
 0.0.58: Testwerkstatt für V01/V02 mit vier zentralen Angeboten (40/30/50/45 Credits), persistenter Kauf über CareerAccess. Keine finale Balance, UI oder Rennwirkung.
+
+0.0.59: vorläufig +10% je Upgrade-Kategorie auf Tempo/Beschleunigung, Grip, Schaden oder Schild, nach Fahrerboni einmalig und nur auf das eigene Karrierekauto. Keine Änderung der kanonischen Fahrerwerte. Fahrtest und Werkstatt-UI offen.
