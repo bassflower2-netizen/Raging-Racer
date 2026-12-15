@@ -29,7 +29,7 @@ func run_tests() -> void:
 	scene.ai_combat_enabled = false
 	scene.reset_pickups(12345)
 	var first := signature(scene.pickups)
-	check(first.size() == 8 and scene.pickup_markers.size() == 8, "eight visible pickup markers")
+	check(first.size() == 12 and scene.pickup_markers.size() == 12, "twelve visible pickup markers")
 	var slots: Array[int] = []
 	for item in scene.pickups.items:
 		check(item.slot >= 5 and item.slot <= 65 and not slots.has(item.slot), "unique safe slot outside grid")
@@ -86,7 +86,7 @@ func run_tests() -> void:
 	check(not Progress.new().post_result(scene.ledger), "test credits not career")
 	var previous_ledger := scene.ledger
 	scene.reset_player()
-	check(scene.pickups.remaining_count() == 8 and scene.pickup_markers.size() == 8 and scene.pickups.collected == [0, 0, 0, 0], "reset restores pickup set and counters")
+	check(scene.pickups.remaining_count() == 12 and scene.pickup_markers.size() == 12 and scene.pickups.collected == [0, 0, 0, 0], "reset restores pickup set and counters")
 	check(scene.ledger != previous_ledger and scene.ledger.credits_for(0) == 0, "reset clears credits")
 	scene.queue_free()
 	await process_frame

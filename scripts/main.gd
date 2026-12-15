@@ -125,6 +125,7 @@ func _ready() -> void:
 		rival_brains.append(RivalBrain.new())
 	apply_handling_profiles()
 	combat.rapid_opponent_respawn = not selected_world_id.is_empty()
+	combat.limited_charges = not selected_world_id.is_empty()
 	combat.vehicle_destroyed.connect(on_vehicle_destroyed)
 	pickup_rng.randomize()
 	configure_hazards()
@@ -376,10 +377,14 @@ func reset_pickups(seed_value: int) -> void:
 		if item.kind == TrackPickups.Kind.VALUE:
 			var diamond := box(marker, Vector3(0.65, 0.65, 0.65), Vector3.ZERO, Color("f5c34b"))
 			diamond.rotation_degrees = Vector3(35, 45, 0)
-		else:
+		elif item.kind == TrackPickups.Kind.REPAIR:
 			box(marker, Vector3(0.9, 0.55, 0.9), Vector3.ZERO, Color("259c65"))
 			box(marker, Vector3(0.7, 0.055, 0.20), Vector3.UP * 0.3, Color.WHITE)
 			box(marker, Vector3(0.20, 0.055, 0.7), Vector3.UP * 0.3, Color.WHITE)
+		else:
+			box(marker, Vector3(0.55, 0.85, 0.55), Vector3.ZERO, Color("316ed0"))
+			box(marker, Vector3(0.30, 0.16, 0.30), Vector3.UP * 0.5, Color("a6e7ff"))
+			box(marker, Vector3(0.12, 0.48, 0.58), Vector3.ZERO, Color("a6e7ff"))
 		pickup_markers.append(marker)
 
 func collect_pickups(id: int, previous: Vector3, current: Vector3) -> void:
@@ -591,10 +596,12 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.40\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
-	hud.text += "\nShield: %d | %s: %s | Hits: %d" % [combat.shields[0], combat.weapon_name(0), "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
+	hud.text = "RAGING RACER | Greybox 0.0.41\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text += "\nShield: %d | %s: %s | Hits: %d" % [combat.shields[0], combat.weapon_name(0), "EMPTY" if not combat.has_charge(0) else ("READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown), combat.hits]
 	if not selected_world_id.is_empty():
 		hud.text += "\nRace credits (test): %d | Rivals: %d / %d / %d" % [ledger.credits_for(0), ledger.credits_for(1), ledger.credits_for(2), ledger.credits_for(3)]
+	if combat.limited_charges:
+		hud.text += "\nWeapon charges: %d/%d | Recharged: %d" % [combat.charges[0], combat.charge_cap(0), pickups.recharged[0]]
 	if not pickups.items.is_empty():
 		hud.text += "\nPickups: %d left | Collected: %d | Shield repaired: %d" % [pickups.remaining_count(), pickups.collected[0], pickups.repaired[0]]
 	if ai_combat_enabled:

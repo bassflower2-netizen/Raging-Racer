@@ -8,7 +8,7 @@ const ENGAGEMENT_RANGE: float = 20.0
 static func target_for(space: PhysicsDirectSpaceState3D, bodies: Array[CharacterBody3D], combat: Pulse, shooter: int, forward: Vector3, recovering: bool) -> int:
 	if shooter < 0 or shooter >= bodies.size() or recovering:
 		return -1
-	if combat.is_disabled(shooter) or combat.cooldown_for(shooter) > 0.0:
+	if combat.is_disabled(shooter) or not combat.has_charge(shooter) or combat.cooldown_for(shooter) > 0.0:
 		return -1
 	var source := bodies[shooter]
 	var flat := Vector3(forward.x, 0.0, forward.z)

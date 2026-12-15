@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.43
+# GameBlamer Game Developer Skill v0.1.44
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -205,3 +205,7 @@
 ## Strecken-Pickups 0.0.40
 - 0.0.40: vier Wert-Pickups (je 15 Testcredits) und vier Reparatur-Pickups (bis 35 Schildpunkte, individuelle Obergrenze) pro ausgewähltem Entwicklungsrennen. Zufällige eindeutige Slots 5–65 in Fünferschritten auf dem 80-Punkt-Oval, zufällige Spur -2/0/+2, neuer RNG-Wert je Reset, reproduzierbar per Seed. Planarer Bewegungssweep mit 1,6 Spielmeter Radius, Spieler zuerst dann KI in Indexreihenfolge, einmaliger Verbrauch; volle Schilde lassen Reparatur liegen. Keine Aufnahme bei Countdown, Finish, deaktiviertem oder bereits fertig gefahrenem Teilnehmer. Marker ohne Kollisionskörper, Credits nur Testledger. Keine Aufladungen, Munitionsbegrenzung, Item-Nachspawn, gezielte KI-Pickup-Suche, endgültige Strecken-/Assetmodelle oder Karriere-Save. Zahlen vorläufig.
 - Tests: deterministischer Seed, andere Seeds, gültige Slots, echter Spieler-/KI-Bewegungspfad, Doppelkonsum, individuelle Schildgrenze, volle Schilde, Offline/Countdown/Finish, Reset und Modustrennung. Neutraler Fixture ohne Pickups. Keine fremden Assets.
+
+## Waffenladungen 0.0.41
+- 0.0.41: begrenzte offensive Waffenladungen in ausgewählten Entwicklungsrennen, je erfolgreichem Impuls eine Ladung. Vorläufige Kapazitäten V02 24, V03 8, V05 16, V06 32, V11 14, übrige sieben Arc-Pulse-Platzhalter 12. Fahrerwerte unverändert; Kapazität kein Fahrerbonus. Vier zusätzliche blaue Auflade-Pickups pro Rennen (12 Gesamt), halbe individuelle Kapazität aufgerundet bis Maximum, volle Vorräte lassen Item liegen. Spieler und KI gleicher Verbrauch, kein Aufladen beim Respawn, voller Vorrat beim Rennreset. Keine Ladung bei Fehlversuch, KI ohne Ladung schießt nicht. Neutraler Direktfixture unbegrenzt. HUD zeigt Vorrat/EMPTY und tatsächlich aufgeladene Menge. Keine Heckmunition, gezielte KI-Pickup-Suche, finalen Modelle oder Karriere-Save. Zahlen und Respawn-Ladungsregel vorläufig.
+- Tests: alle 12 Fahrer unabhängig, 5 spezifische Kapazitäten und Platzhalter, tatsächliches Feuern, Fehlversuch, leer, Wiederaufladung, Deckel, Offline/Countdown/Finish/Reset, KI-Bewegung und neutraler Fixture. Keine stillen Änderungen von Fahr- oder Schadenswerten.

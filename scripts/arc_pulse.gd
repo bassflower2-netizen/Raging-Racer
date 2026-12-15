@@ -9,6 +9,9 @@ const DISABLE_SECONDS: float = 2.5
 const OPPONENT_RESPAWN_SECONDS: float = 1.0
 # Legacy neutral fixtures retain their original timing; selected races opt in.
 var rapid_opponent_respawn: bool = false
+var limited_charges: bool = false
+const DEFAULT_CHARGE_CAP: int = 12
+var charges: Array[int] = []
 signal vehicle_destroyed(attacker: int, target: int, life_id: int, cause: String)
 const PROTECTION_SECONDS: float = 1.0
 const HIT_MASK: int = 3
@@ -66,6 +69,22 @@ func shot_speed(index: int) -> float:
 func shot_range(index: int) -> float:
 	return float(parameters(index).get("range", RANGE))
 
+func charge_cap(index: int) -> int:
+	if not limited_charges:
+		return -1
+	return maxi(1, int(parameters(index).get("charge_cap", DEFAULT_CHARGE_CAP)))
+
+func has_charge(index: int) -> bool:
+	return index >= 0 and index < charges.size() and (not limited_charges or charges[index] > 0)
+
+func recharge(index: int) -> int:
+	if not limited_charges or index < 0 or index >= charges.size() or is_disabled(index):
+		return 0
+	var cap := charge_cap(index)
+	var restored := mini(ceili(float(cap) * 0.5), maxi(0, cap - charges[index]))
+	charges[index] += restored
+	return restored
+
 func cooldown_for(index: int) -> float:
 	if index < 0 or index >= cooldowns.size():
 		return 0.0
@@ -79,7 +98,9 @@ func reset(count: int) -> void:
 	shutdowns.clear()
 	cooldowns.clear()
 	fired_by.clear()
+	charges.clear()
 	for i in range(count):
+		charges.append(charge_cap(i))
 		fired_by.append(0)
 		shields.append(shield_cap(i))
 		cooldowns.append(0.0)
@@ -162,7 +183,7 @@ static func trace(space: PhysicsDirectSpaceState3D, origin: Vector3, endpoint: V
 	return space.intersect_ray(query)
 
 func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3, racer_index: int = 0) -> bool:
-	if racer_index < 0 or racer_index >= shields.size() or cooldown_for(racer_index) > 0.0 or is_disabled(racer_index) or not is_instance_valid(source):
+	if racer_index < 0 or racer_index >= shields.size() or not has_charge(racer_index) or cooldown_for(racer_index) > 0.0 or is_disabled(racer_index) or not is_instance_valid(source):
 		return false
 	var flat := Vector3(forward.x, 0.0, forward.z)
 	if flat.length_squared() < 0.000001:
@@ -204,6 +225,8 @@ func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3, racer_i
 		visual.look_at(shot.position + shot.direction, Vector3.UP)
 	shot.visual = visual
 	shots.append(shot)
+	if limited_charges:
+		charges[racer_index] -= 1
 	cooldowns[racer_index] = fire_interval(racer_index)
 	fired += 1
 	fired_by[racer_index] += 1
