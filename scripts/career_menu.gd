@@ -54,6 +54,7 @@ func _ready() -> void:
 		driver_picker.set_item_metadata(driver_picker.item_count - 1, driver["id"])
 	world_picker = OptionButton.new()
 	column.add_child(world_picker)
+	world_picker.item_selected.connect(func(_index: int): refresh_world_status())
 	vehicle_picker = OptionButton.new()
 	column.add_child(vehicle_picker)
 	buy_button = add_action(column, "Fahrzeug kaufen", buy_offer)
@@ -103,7 +104,7 @@ func refresh() -> void:
 		else:
 			development_button.grab_focus()
 		return
-	status_label.text = "Testkarriere | Garage | Credits: %d | P01: %d/50 Punkte" % [access.progress.total_credits(), access.progress.points_for("P01")]
+	status_label.text = "Testkarriere | Garage"
 	world_picker.clear()
 	for id in Rules.unlocked_worlds(access.progress):
 		world_picker.add_item(Catalog.world(id)["name"])
@@ -117,7 +118,22 @@ func refresh() -> void:
 	buy_button.disabled = price <= 0 or access.progress.total_credits() < price
 	launch_button.disabled = driver_picker.item_count == 0 or world_picker.item_count == 0 or vehicle_picker.item_count == 0
 	refresh_upgrade()
+	refresh_world_status()
 	driver_picker.grab_focus()
+
+func refresh_world_status() -> void:
+	if not active or world_picker.selected < 0:
+		return
+	var world: String = world_picker.get_item_metadata(world_picker.selected)
+	var points := access.progress.points_for(world)
+	var remaining := maxi(0, 50 - points)
+	var qualification := "Qualifiziert" if remaining == 0 else "Noch %d Punkte" % remaining
+	var next_step := ""
+	if world == Rules.START_WORLD:
+		next_step = " | Nächster Planet freigeschaltet" if access.progress.is_qualified(world) else " | Nächster Planet gesperrt"
+	else:
+		next_step = " | Weitere Welten noch nicht im Karriere-Prototyp"
+	status_label.text = "Garage | Credits: %d | %s: %d/50 Punkte | %s%s" % [access.progress.total_credits(), Catalog.world(world)["name"], points, qualification, next_step]
 
 func begin_new() -> void:
 	finish_entry(access.create_career())
@@ -177,6 +193,7 @@ func buy_upgrade() -> void:
 		world_picker.select(world_index)
 		vehicle_picker.select(vehicle_index)
 		refresh_upgrade()
+		refresh_world_status()
 		status_label.text += " | Upgrade gekauft und gespeichert."
 		upgrade_picker.grab_focus()
 	else:
@@ -213,6 +230,8 @@ func change_value(direction: int) -> void:
 	picker.select(posmod(picker.selected + direction, picker.item_count))
 	if picker == vehicle_picker or picker == upgrade_picker:
 		refresh_upgrade()
+	if picker == world_picker:
+		refresh_world_status()
 
 func confirm_field() -> void:
 	var focus := get_viewport().gui_get_focus_owner()
@@ -263,6 +282,7 @@ func restore_selection(driver: String, vehicle: String, world: String) -> void:
 	select_id(vehicle_picker, vehicle)
 	select_id(world_picker, world)
 	refresh_upgrade()
+	refresh_world_status()
 
 func select_id(picker: OptionButton, id: String) -> void:
 	for i in range(picker.item_count):

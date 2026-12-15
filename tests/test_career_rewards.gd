@@ -289,6 +289,12 @@ func run_tests() -> void:
 	root.add_child(garage_menu)
 	garage_menu.resume()
 	check(garage_menu.vehicle_picker.item_count == 2 and garage_menu.buy_button.disabled, "garage lists only owned vehicles")
+	check(garage_menu.status_label.text.contains("Qualifiziert") and garage_menu.status_label.text.contains("freigeschaltet"), "qualified world displays unlocked next world")
+	garage_menu.world_picker.grab_focus()
+	garage_menu.change_value(1)
+	check(garage_menu.status_label.text.contains("0/50") and garage_menu.status_label.text.contains("Weitere Welten"), "world selection displays its own progress")
+	garage_menu.world_picker.select(0)
+	garage_menu.refresh_world_status()
 	garage_menu.vehicle_picker.select(1)
 	var selected_cars: Array[String] = []
 	garage_menu.race_requested.connect(func(_world: String, _driver: String, vehicle: String): selected_cars.append(vehicle))

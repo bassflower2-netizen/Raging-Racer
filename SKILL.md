@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.68
+# GameBlamer Game Developer Skill v0.1.69
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -260,3 +260,5 @@
 - Letzte bestätigte Rennwahl vor Start persistent speichern, mit zentraler Zugangsprüfung und transaktionaler Zustandskopie. Schema-Migration erhält Fortschritt, Auswahl darf keine Freischaltung umgehen. Neustart mit neuer Shell testen.
 
 - Normaler Spielstart führt in die Karriere; freie Auswahl bleibt expliziter Entwicklungsmodus. Testfixtures müssen den gewünschten Modus bewusst wählen.
+
+- Karrierefortschritt immer für den tatsächlich ausgewählten Planeten anzeigen; Status bei Maus, Controller, Save-Wiederherstellung und Kauf aktualisieren. Nicht implementierte Folgewelten als solche kennzeichnen.

@@ -159,3 +159,5 @@
 - [x] 0.0.63: persistente letzte Rennwahl und Schema-Migration (CI bestanden).
 
 - [x] 0.0.64: Karriere als Standardstart, Entwicklung separat erreichbar (CI offen).
+
+- [x] 0.0.65: planetenbezogene Fortschritts- und Freischaltanzeige (CI offen).

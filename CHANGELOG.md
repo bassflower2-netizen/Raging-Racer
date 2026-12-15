@@ -339,3 +339,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.64 — 2026-12-15
 - 0.0.63 CI 49452373516 bestanden.
 - Normaler Spielstart öffnet die Karriere statt der freien Auswahl. Entwicklungsmodus bleibt separat erreichbar; bestehender Eingabetest nutzt expliziten Entwicklungsstart. Karriere-Startregression aktualisiert. Prototyp, kein fertiges Titelmenü; CI und Hardwaretest offen.
+
+## 0.0.65 — 2026-12-15
+- 0.0.64 CI noch nicht abgeschlossen.
+- Karrieremenü zeigt Fortschritt des ausgewählten Planeten, verbleibende Punkte und Freischaltstatus. Controller-/Mauswahl und Wiederherstellung aktualisieren die Anzeige. Weitere Welten ausdrücklich noch nicht im Prototyp. Regression ergänzt; CI und Hardwaretest offen.
