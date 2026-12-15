@@ -162,3 +162,8 @@
 - 0.0.26: alle 17 Testgruppen, Windows-Export und Upload bestanden (Run 49425757667).
 - Baryon/Selene-V: zwei markierte Sprungzonen je Welt, echte begrenzte Körperhöhen, 3g/0,4g, Gravity-Titan geringere Absprunggeschwindigkeit und Zero-G Striker zusätzliche Abwärtsbeschleunigung. Gemeinsamer Zustand für Spieler/KI; horizontale Sweep-Kollisionen und geordnete Tore erhalten. KI-Stuck-Messung planar.
 - Neue Modell-/Szenenregression inkl. Barriere bei Maximalhöhe, Skill v0.1.28. CI ausstehend. Werte außer Baryon-Gravitation vorläufig, keine freie Flugphysik, echten Rampen oder neue Strecken. Alle Fahrer- und Fahrprofilwerte unverändert.
+
+## 0.0.28 — 2026-12-15
+- 0.0.27: alle 18 Testgruppen, Windows-Export und Upload bestanden (Run 49426223360).
+- Pelagia: zwei sichtbare Flachwasserzonen, automatischer Wasserstrahlmodus für Hydro-Dart, situative Tempo-/Beschleunigungs-/Brems-/Grip-/Lenkfaktoren für alle Chassis. Baseline bleibt erhalten, begrenzter Tempoübergang, gemeinsamer Spieler-/KI-Motorpfad, HUD und Reset. Fahrerwerte und 144 Basisprofile unverändert.
+- Neue Modell-/Szenenregression, Skill v0.1.29. CI ausstehend. Kein Tiefwasser, Auftrieb, Flüssigkeitssimulation, Radmechanik oder neue Streckengeometrie. Eigene vorläufige Spielwerte.

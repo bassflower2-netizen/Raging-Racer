@@ -43,3 +43,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.26: Aeolus has two marked wind zones with deterministic lateral gusts. Gale-Phantom is more stable, other chassis react differently. Same sweep and collision rules, no actual hover flight. New CI pending. Title artwork and music not yet included.
 
 0.0.27: purple jump-zone markers on Baryon and Selene-V trigger bounded jumps at driving speed. Different gravity and specialist stabilization; HUD shows height and jump/landing counts. Same horizontal collision sweeps and race gates. No free flight, actual ramp meshes, or changed controls. New CI pending.
+
+0.0.28: two blue shallow-water sections on Pelagia. Hydro-Dart automatically uses a water-jet handling mode; other vehicles wade through with additional resistance. Same controls, collisions and race gates. No buoyancy, deep water or wheel retraction models. HUD shows mode and entries. New CI pending.

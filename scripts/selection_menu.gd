@@ -35,7 +35,7 @@ func _ready() -> void:
 	heading.add_theme_font_size_override("font_size", 32)
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.27"
+	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.28"
 	column.add_child(subtitle)
 	var fields := HBoxContainer.new()
 	fields.add_theme_constant_override("separation", 20)
@@ -61,7 +61,7 @@ func _ready() -> void:
 	details.add_theme_font_size_override("normal_font_size", 19)
 	column.add_child(details)
 	var warning := Label.new()
-	warning.text = "144 Fahrprofile: alle zwölf Chassis auf zwölf Weltprofilen. Planare Fahrwerte plus Hitze-/Korrosionszonen auf Vulcanis und Corrosia sowie Windböen auf Aeolus. Begrenzte Sprungzonen auf Baryon und Selene-V. Keine Wasserfahrt, freies Schweben oder Hindernismechanik. Fahrerboni und KI-Kampf aktiv. Immer dieselbe Teststrecke und Platzhaltermodelle."
+	warning.text = "144 Fahrprofile: alle zwölf Chassis auf zwölf Weltprofilen. Planare Fahrwerte plus Hitze-/Korrosionszonen auf Vulcanis und Corrosia sowie Windböen auf Aeolus. Begrenzte Sprungzonen auf Baryon und Selene-V. Flachwasserpassagen auf Pelagia mit Wasserstrahlmodus für Hydro-Dart. Keine Tiefwasserfahrt, freies Schweben oder Hindernismechanik. Fahrerboni und KI-Kampf aktiv. Immer dieselbe Teststrecke und Platzhaltermodelle."
 	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	warning.modulate = Color("ffce79")
 	column.add_child(warning)

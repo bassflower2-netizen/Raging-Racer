@@ -21,3 +21,5 @@ Keine Audio-, Bild-, Modell- oder ROM-Dateien enthalten. Neue Assets erst nach H
 | Windzonenmarkierungen 0.0.26 | Eigene prozedurale BoxMesh-Geometrie | Platzhalter, visuelle Abnahme offen |
 
 | Sprungzonenmarkierungen 0.0.27 | Eigene prozedurale BoxMesh-Geometrie | Platzhalter, visuelle Abnahme offen |
+
+| Flachwassermarkierungen 0.0.28 | Eigene prozedurale CylinderMesh-Geometrie und Material | Platzhalter, keine externe Textur oder Flüssigkeitssimulation |

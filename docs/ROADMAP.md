@@ -59,5 +59,8 @@
 - [x] 0.0.26: lokale Windzonen Aeolus und Fahrzeugstabilität (Regression bestanden).
 - [ ] Höhen-/Schwerkraftphysik und weitere Weltmechaniken; Titelbildschirm und Musik nach Rechteprüfung und Medienlieferung integrieren.
 
-- [x] 0.0.27: begrenzte Sprung- und Schwerkraftmechanik Baryon/Selene-V (CI ausstehend).
+- [x] 0.0.27: begrenzte Sprung- und Schwerkraftmechanik Baryon/Selene-V (CI bestanden).
 - [ ] Echte Spezialtraversierung, Rampen, vertikale Kollisionssweeps und weitere Umweltmechaniken separat entwickeln.
+
+- [x] 0.0.28: Flachwasserpassagen Pelagia und Hydro-Dart-Wasserstrahlmodus (CI ausstehend).
+- [ ] Tiefwasser/Auftrieb, echte Antigravitation, übrige dynamische Welteffekte, individuelle Bewaffnung und komplette Kampfrunden.

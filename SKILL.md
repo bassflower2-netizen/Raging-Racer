@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.28
+# GameBlamer Game Developer Skill v0.1.29
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -144,3 +144,7 @@
 ## Begrenzte Höhenphysik
 - Neue Vertikaldynamik zunächst getrennt vom planaren Motor, auf P08/P11 begrenzen. Baryon 3g kanonisch, Selene-V Faktor vorläufig. Sprung bei Zoneneintritt und Mindesttempo, erst nach Austritt neu auslösen. Analytischer Höhenschritt, Boden und Maximalhöhe begrenzen. Chassis-Stabilisierung getrennt von Fahrerboni.
 - Höhenbereich unter der Überlappungsgrenze von Hull/Leitplanke halten. Horizontale Kollisionssweeps und geordnete Tore erhalten, KI-Stuck-Messung nur planar. Keine freie Luftbewegung, Rampenmesh, echte Federung oder vertikale Kollisionssweeps behaupten. Countdown/Finish/Offline frieren Zustand, Reset erdet alle. Tests für Flugzeit, Höhe, Spezialisten, Sperren, Barrieren, Szenenintegration und Reset.
+
+## Flachwasser und Antriebswechsel
+- Lokale Wasserzonen auf P05; alle Chassis können flache Abschnitte passieren. Hydro-Dart erhält expliziten Wasserstrahlmodus, nicht alle Fahrzeuge fiktiv schwimmfähig machen. Vorläufige situative Faktoren auf bereits komponierte Basiswerte anwenden; nach Motorschritt sofort wiederherstellen, kein Stapeln oder Reset-Leak. Tempoübergänge mit begrenzter Verzögerung statt sofortigem Snap; bestehende Sweep-Kollisionen und Tore erhalten.
+- Eintritt, Austritt, erneuten Eintritt, KI, Countdown/Finish/Offline, Reset, unveränderte Basis und nicht betroffene Welten testen. Keine echte Flüssigkeit, Auftrieb, einziehbare Radmodelle, Tiefwassertraversierung oder fertige Antigravitation behaupten. KI nutzt denselben Motorpfad, noch keine spezielle Wasserroutenplanung.
