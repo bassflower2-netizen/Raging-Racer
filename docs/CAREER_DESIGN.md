@@ -87,3 +87,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.62: nach Rennrückkehr direkt in die geladene Garage; letzte gültige Auswahl innerhalb der Sitzung erhalten, kein erneuter Fortsetzen-Klick. Dauerhafte Auswahl über Neustart und Hardwareabnahme offen.
 
 0.0.63: Schema 4 speichert bestätigte Rennwahl vor Start; bei Fortsetzen nach Neustart aus gültigen Auswahllisten restaurieren. Ältere Saves erhalten Starterauswahl und behalten Besitz, Upgrades und Fortschritt. Keine dauerhafte Bindung an einen Fahrer.
+
+0.0.64: normaler Start öffnet das Testkarrieremenü, freie Entwicklung bleibt über separaten Menüpunkt erreichbar. Finales Titelmenü und Hardwareabnahme offen.

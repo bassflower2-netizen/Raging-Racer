@@ -8,6 +8,7 @@ const Race = preload("res://scripts/main.gd")
 const RaceScene = preload("res://scenes/main.tscn")
 const Soundtrack = preload("res://scripts/soundtrack.gd")
 var career_menu: CareerMenu
+var start_in_development: bool = false
 var career_path: String = Save.DEFAULT_PATH
 var career_race: bool = false
 var career_driver_id: String = "D01"
@@ -28,7 +29,10 @@ func _ready() -> void:
 	music.folder = music_folder_override
 	add_child(music)
 	music.track_changed.connect(update_music_status)
-	show_menu()
+	if start_in_development:
+		show_menu()
+	else:
+		show_career_menu()
 
 func update_music_status() -> void:
 	if is_instance_valid(menu) and is_instance_valid(music):

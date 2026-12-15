@@ -156,4 +156,6 @@
 
 - [x] 0.0.62: direkte Rückkehr zur Garage und Sitzungs-Auswahl (CI bestanden).
 
-- [x] 0.0.63: persistente letzte Rennwahl und Schema-Migration (CI offen).
+- [x] 0.0.63: persistente letzte Rennwahl und Schema-Migration (CI bestanden).
+
+- [x] 0.0.64: Karriere als Standardstart, Entwicklung separat erreichbar (CI offen).

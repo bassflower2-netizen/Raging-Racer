@@ -398,7 +398,7 @@ func run_tests() -> void:
 	var shell := Shell.new()
 	shell.career_path = save_path + ".shell"
 	root.add_child(shell)
-	shell.show_career_menu()
+	check(is_instance_valid(shell.career_menu) and not is_instance_valid(shell.menu), "normal launch opens career")
 	shell.career_menu.begin_new()
 	shell.start_career_race("P01", "D03", "V01")
 	check(shell.career_race and is_instance_valid(shell.race), "shell career launched")
@@ -415,7 +415,7 @@ func run_tests() -> void:
 	var restarted := Shell.new()
 	restarted.career_path = save_path + ".shell"
 	root.add_child(restarted)
-	restarted.show_career_menu()
+	check(is_instance_valid(restarted.career_menu), "restart opens career")
 	restarted.career_menu.resume()
 	check(restarted.career_menu.driver_picker.get_item_metadata(restarted.career_menu.driver_picker.selected) == "D03", "new shell restores saved driver")
 	check(not restarted.career_menu.access.remember_selection("D03", "V01", "P03"), "locked selection cannot persist")

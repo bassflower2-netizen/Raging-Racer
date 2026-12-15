@@ -56,6 +56,7 @@ func key_press(code: Key) -> void:
 
 func run_tests() -> void:
 	var shell: Shell = ShellScene.instantiate() as Shell
+	shell.start_in_development = true
 	root.add_child(shell)
 	await process_frame
 	await process_frame
