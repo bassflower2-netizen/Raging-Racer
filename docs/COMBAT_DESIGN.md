@@ -54,3 +54,6 @@ V02 Cryo Twin Pulse und V05 Hydro Bow Pulse sind eigene fiktive Arcade-Impulspro
 
 ## Plasma-Prototypen 0.0.34
 Rein fiktive eigene Spielparameter: V03 Mire Heavy Plasma, V06 Gale Rotary Plasma, V11 Vacuum Twin Plasma. Basisintervall 0,95/0,22/0,55 Spielsekunden; Schaden 26/7/17 Schildpunkte; Spieltempo 32/65/56 und Reichweite 23/22/32 Spielmeter. Optische Kugelradien 0,36/0,15/0,26, ohne Kollisionsradiusänderung. Keine Flächen-/Überhitzungs-/Vakuum-Simulation, keine rotierenden oder doppelten Waffenmodelle. Fahrerbonus wie bisher, gemeinsame KI und Lifecycle. Laser V02/V05 und neutraler Arc-Pulse-Pfad unverändert; sieben weitere Chassis Platzhalter. Praktische Balance und CI offen.
+
+## Karriere-Ausrüstung
+Offensiv-, Defensiv- und Heckausrüstung werden später progressive Händler-/Upgrade-Angebote innerhalb der Karriere. Chassis-Kompatibilität, individuelle Signaturausrüstung und unveränderte Fahrerboni beachten. Freischaltung, Erwerb und Einbau trennen. Preise, Stufen und konkrete Effektwerte offen; keine neue Laufzeitmechanik. Siehe docs/CAREER_DESIGN.md.

@@ -66,3 +66,6 @@ Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwö
 0.0.35: alle 26 Testgruppen und Windows-Export/Upload bestanden (Run 49430334083). 0.0.36: sichtbare direkte Maus-Pfeile neben allen drei Auswahlfeldern, letzter Feldfokus als Rückfall, F2-Menüdiagnose mit lokal erkannten Geräten, letzten Tasten-/Achsenereignissen, IDs und Startstatus; Startanforderung im lokalen Log. Zusätzliche Viewport-Tests für Pfeile, Diagnose, Fokusverlust und erneuten Start nach ungültiger Konfiguration. Keine Gameplay-Änderung; CI und physische Hardwareabnahme offen.
 
 0.0.36: alle 26 Testgruppen und Windows-Export/Upload bestanden (Run 49431055285). 0.0.37: erweiterbare lokale MP3-Bibliothek Music neben EXE, automatische alphabetische Playlist, F6/F7, gleicher Player über Menü/Rennen. Sechs Nutzertracks separat als privates Paket, keine öffentlichen Audiodateien. CI/Hardwareabnahme offen, keine neue Waffen-/Fahrphysik.
+
+## Hauptspiel: Karriere
+Verbindliche Nutzerentscheidung 15.12.2026: fortlaufende Karriere mit Rennpunkten, Planetenqualifikation, neuen Fahrzeugen, Waffen und Motor-/Reifen-/Defensivupgrades. Freie Auswahl bleibt Entwicklungsmodus und spätere Grundlage für Netzwerk-Matches. Siehe [Karrieredesign](docs/CAREER_DESIGN.md). Aktuell noch nicht implementiert; 0.0.37-Laufzeit unverändert.

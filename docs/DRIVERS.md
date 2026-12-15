@@ -166,3 +166,6 @@ Alle sechs Prozentwerte werden nach der vorgeschlagenen multiplikativen Formel a
 0.0.23: unveränderte Fahrerfaktoren auf 72 explizite Fahrpaare angewandt (864 spezifische Tripel, 864 neutrale Basis). CI ausstehend.
 
 0.0.24: unveränderte Fahrerfaktoren auf alle 144 expliziten planaren Fahrpaare angewandt (1728 spezifische Tripel, keine neutrale Basis bei gültiger Auswahl). Keine neuen Fahrerwerte oder Sondertraversierung. CI ausstehend.
+
+## Karriere
+Unabhängige Fahrerboni bleiben auch bei Fahrzeugkauf und Upgrades gültig. Freie Fahrer-/Fahrzeug-/Welt-Kombinationen sind technische Testkombinationen; Karrierezugang richtet sich nach freigeschalteten Welten und Fahrzeugbesitz. Fahrerwahl/-wechselregeln der Karriere noch offen. Siehe docs/CAREER_DESIGN.md. Keine Änderung der 72 Prozentwerte.

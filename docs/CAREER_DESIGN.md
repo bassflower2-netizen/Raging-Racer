@@ -1,0 +1,42 @@
+# Raging Racer — Karrieremodus und Fortschritt
+Stand 2026-12-15. Verbindliche Nutzeranforderungen und vorläufige eigene Designvorschläge sind getrennt. Noch nicht implementiert.
+
+## Verbindliche Nutzeranforderungen
+- Hauptspiel ist eine fortlaufende Einzelspielerkarriere. Keine freie Wahl aller zwölf Fahrzeuge und Planeten zu Karrierebeginn.
+- Rennen liefern Punkte; ausreichend gesammelte Punkte ermöglichen den weiteren Aufstieg von Planet zu Planet.
+- Mit fortschreitender Karriere werden neue Fahrzeuge, Waffen und Aufrüstoptionen verfügbar. Offensive, Defensive, Motor und Reifen sind ausdrückliche Upgrade-Kategorien.
+- Bestehendes freies Auswahlmenü bleibt während der Entwicklung vollständig verfügbar. Später dieselbe freie Auswahl als Grundlage für Netzwerk-Multiplayer-Matches, getrennt vom Karrieremodus.
+- Alle zwölf Fahrzeug- und Weltidentitäten sowie alle 72 Fahrerwerte aus dem Nutzerkanon bleiben unverändert. Signaturfahrzeug/Heimatwelt sind keine Fahrerbindung.
+- Rock 'n' Roll Racing ist lediglich Genre-/Fortschrittsinspiration; keine Übernahme seiner konkreten Wertetabellen, Rennreihenfolge, Namen, Strecken, UI, Assets oder Code. Eigene Regeln und Progression entwickeln.
+
+## Vorgeschlagene eigenständige Ausgestaltung (noch nicht freigegebene Balance)
+- Titelmenü: Karriere fortsetzen, neue Karriere, Multiplayer, Optionen, Mitwirkende, Beenden. Freies Entwicklungsmenü als separater Testmodus, im späteren Release nicht als Umgehung der Karriere.
+- Eine Karriere beginnt mit Fahrerwahl und kleinem, auf dem Startplaneten fahrbarem Startangebot. Fahrerwechselregeln, Starterzahl, Anfangsplanet, Planetensequenz und Schwellen nicht aus numerischen IDs ableiten; später bewusst festlegen.
+- Rennpunkte als nicht ausgebbare Qualifikation, Credits als getrenntes Kaufbudget. Punkte nach gültigem Rennresultat; keine Belohnung beim Abbruch oder Neustart. Preisgeld ebenfalls erst nach Abschluss. Vorläufig Schwerpunkt Platzierung, mögliche Kampf-/Fairplay-Boni erst nach Balancing; keine Anreize, endlos Gegner zu farmen.
+- Planetare Freischaltung über konfigurierbare Qualifikationsregeln und explizite Vorgänger; freigeschaltet bleibt freigeschaltet. Rückkehr zu früheren Welten für zusätzliche Rennen als Vorschlag, mit noch zu prüfender Ökonomie. Kein Freischalten durch Besuch im Test-/Netzwerkmodus.
+- Planetare Händlerangebote sind von Besitz getrennt: neues Fahrzeug verfügbar bedeutet nicht automatisch gekauft. Bevorzugte Heimatfahrzeuge können dort erscheinen, jedoch keine verbindliche 1:1-Freischaltfolge. Mindestens ein bezahlbarer oder bereits vorhandener geeigneter Weg zur nächsten Welt; keine Sackgasse durch Ausgaben.
+- Garage verwaltet eigene Fahrzeuge und individuelle Ausrüstung je Fahrzeug. Starterausrüstung, Kauf, Einbau, Wechsel und Upgrade-Kompatibilität sind verschiedene Zustände. Preise, Stufen, Verkauf und Rückerstattung sind offen.
+- Upgrade-Kategorien: Motor/Antrieb (Beschleunigung/Tempo), Reifen bzw. Ketten/Kufen/Strahltriebwerk/Antigrav-Äquivalent (Traktion), Fahrwerk (Stabilität), offensive Ausrüstung (Schaden/Kadenz/Spielwirkung), defensive Ausrüstung (Schild/Panzerung/Schutz), Heckausrüstung (fahrzeugspezifische Effekte). Kompatibilitätsregeln nach Chassis; keine universellen Gummireifen für Gleiter. Signaturmechaniken erhalten. Tuningwerte nicht frei erfinden als finale Nutzerwerte.
+- Ein optionaler Motor-/Waffenupgrade darf nie vorhandene Fahrerboni doppelt anwenden. Basis-Chassis, Ausrüstung, Fahrer, Weltprofil und situative Effekte als getrennte Schichten, endgültige Reihenfolge und Grenzen vor Implementation spezifizieren und testen. Keine stillen Änderungen an den 144 bestehenden Fahrpaaren.
+- Gegnerstärke und Anforderungen sollen mit dem Karrierefortschritt steigen, ohne Pflichtkäufe zu erzwingen. Anzahl Rennen je Welt, Schwierigkeit, Belohnungen, Abschluss und Meisterschaftsstruktur sind offene Designparameter.
+
+## Vorgeschlagene technische Architektur
+- Modus: CAREER, DEVELOPMENT, NETWORK_MATCH; separate Startvalidierung und Belohnungsberechtigung. Netzwerkmodus ist Zielumfang, keine vorhandene Netzwerkfunktion behaupten. Später Lobby-/Host-Regeln bestimmen erlaubte Auswahl und Upgrade-Regeln; Karrierebesitz darf nicht ungeprüft kompetitive Vorteile erzwingen. Keine Netzwerk- oder Testbelohnungen in lokaler Karriere.
+- Datengetriebenes ProgressionCatalog: stabile Welt-, Fahrzeug- und Upgrade-IDs, Vorgänger/Qualifikationsbedingungen, Händlerangebote, Preise, Kompatibilitäten. Vorläufige Daten explizit markieren; kein hartcodierter Schwellenwert in UI oder Rennmotor.
+- CareerState: schema_version, Fahrer-ID, aktive Welt, freigeschaltete Welten, Punkte je Welt und Gesamtpunkte, Credits, Fahrzeugbesitz, Ausrüstungs-/Upgradestufen je Fahrzeug, gewähltes Fahrzeug und abgeschlossene Ergebnis-IDs. Keine reale Währung oder Onlinekäufe vorgesehen.
+- RaceContext ist bei Start fixiert: Modus, eindeutige Renn-ID, Fahrer, Chassis, Planet, Strecke, Ausrüstung. Startprüfungen in einer gemeinsamen Domänenlogik und nicht nur ausgegrauten Buttons; Karriere erlaubt nur freigeschaltete Welten, besessene geeignete Fahrzeuge und kompatible Ausrüstung.
+- RaceResult liefert Rang und gültigen Abschluss aus RaceDirector; nur berechtigtes, noch nicht verbuchtes Karriere-Ergebnis darf atomar Punkte/Credits verbuchen und Freischaltungen prüfen. Wiederholte UI-Aufrufe, Reset und Abbruch liefern keine doppelte Belohnung. Rennen auf früheren Welten nach späterer Wirtschaftsregel.
+- Lokaler versionierter Save unter user://, mit validierten IDs, nichtnegativen Beständen, temporärer Datei und Sicherung vor Ersetzen. Fehlender/defekter Spielstand löscht nicht unbemerkt Fortschritt. Migration und Fehleranzeige testen. Kein Cloud-Save oder manipulationssicherer Online-Service zugesagt.
+- Entwicklungsmenü bleibt unabhängig von Save, Wirtschaft und Karriere. Bestehende Controller-/Maus-/Tastaturregression beibehalten, dieselben zwölf Katalogeinträge bleiben zum Testen erreichbar.
+- Keine öffentlichen Nutzer-Audio-/Bilddateien oder neue fremde Assets; Titel- und Soundtrack-Rechte weiterhin separat.
+
+## Umsetzungsetappen und Akzeptanz
+1. Bestehende Menü-/Audio-CI und echte Hardwareabnahme; Fehler vor neuen Laufzeitfeatures beheben.
+2. Datenmodell und isolierte Tests: Startangebot, Punkte/Credits, Schwellen unter/an/über Grenze, keine negativen Konten, Besitz/Kompatibilität, freie Entwicklung getrennt.
+3. RaceResult-Anbindung mit eindeutiger Ergebnisverbuchung, Abbruch/Reset/Mehrfachauslösung prüfen.
+4. Save/Load, Fehlerfälle, Schema-Migration, Wiederaufnahme.
+5. Karriere-Garage, Händler, Upgrade-Installation und planetare Auswahl, realer Controller-/Mauspfad. Erst dann Titelmenü mit Karriere als Standardmodus.
+6. Inhalte und Balancing: vollständige Ausstattung, eigene Strecken, Wirtschaft/Schwierigkeit, mindestens ein kompletter Aufstieg im realen Spiel.
+7. Netzwerkmodus getrennt implementieren und testen; Lobby-Auswahl ist nicht der Karrierestart.
+
+Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Punkteverteilung, Qualifikationsschwellen, Preise und Upgradestufen, Strecken/Rennen je Planet, Schwierigkeitskurve, Fahrerwechsel, endgültige Multiplayer-Regeln. Dies sind keine freigegebenen Zahlen/Regeln. Keine Laufzeitänderung in diesem Design-Commit.

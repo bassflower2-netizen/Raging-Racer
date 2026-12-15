@@ -11,3 +11,5 @@
 - Verbindlichen Nutzerkatalog docs/VEHICLES_AND_WORLDS.md vor Fahrzeug-, Strecken-, Waffen-, KI- und Grafikänderungen lesen. Keine Identitäts- oder Ausstattungsänderung ohne Nutzerentscheidung; Prototypen ausdrücklich vom Zielumfang trennen.
 
 - Vor Änderungen an Auswahl, Motor, Kampf, KI, Balancing und Fahrerassets zusätzlich docs/DRIVERS.md und data/drivers.json lesen. Fahrerwerte sind unabhängig vom Fahrzeug; die sechs Nutzerwerte nicht ohne Freigabe ändern.
+
+- Bei Karriere-, Ergebnis-, Menü-, Save-, Wirtschafts-, Upgrade- und Netzwerkänderungen docs/CAREER_DESIGN.md lesen. Freies Entwicklungsmenü und späteres Netzwerk-Match strikt von Karrierefreischaltungen/Belohnungen trennen. Keine konkreten Progressionswerte als Nutzerentscheidung ausgeben, solange sie offen sind.

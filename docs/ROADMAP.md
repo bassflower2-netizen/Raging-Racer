@@ -88,3 +88,11 @@
 
 - [x] 0.0.37: erweiterbare lokale Musikbibliothek, erste sechs GameBlamer-Songs separat bereitgestellt (CI ausstehend).
 - [ ] Titelbildschirm, getrennte Musikgruppen, Shuffle und Lautstärkemenü; öffentliche Medienrechte und tatsächliche Audioabnahme.
+
+## Karriere und Netzwerk (verbindlicher Zielumfang, 15.12.2026)
+- [x] Nutzeranforderungen und vorgeschlagene technische Architektur in docs/CAREER_DESIGN.md festhalten.
+- [ ] Nach Menü-/Audio-Regressions- und Hardwareprüfung: Karriere-Datenmodell, Qualifikation, Besitz, Upgrade-Kompatibilität, Modustrennung.
+- [ ] Einmalige Rennresultate, Punkte und Credits, Save/Load und Migration.
+- [ ] Garage, Fahrzeug-/Teilehändler, Aufrüstung, Planetenqualifikation und Titelmenü; freie Testauswahl erhalten.
+- [ ] Vollständige planetare Karriere mit eigenen Strecken, Ausrüstung und Balance; keine feste Zahlen-/Reihenfolgezusage.
+- [ ] Netzwerk-Multiplayer mit eigener Lobby-/Auswahl-/Balancinglogik, ohne Karrierebelohnungen.

@@ -71,3 +71,6 @@ Kanonische unabhängige Definitionen in data/drivers.json, docs/DRIVERS.md; stab
 0.0.36: sichtbare vorher/nachher-Buttons pro OptionButton, gemeinsame cycle_picker-Funktion, FOCUS_NONE für Hilfsbuttons, Fokus-Rückfall auf last_field. F2 zeigt lokale Geräte und letzte Rohereignisse, Auswahl-IDs und Startstatus; Startanforderung per print. Vorhandener Viewport-Test um echte Maus-Pfeilklicks, Fokusverlust und Retry nach ungültigem Shell-Request erweitert. Keine Änderungen der Spielmechanik.
 
 0.0.37: Soundtrack-Node unter GameShell, DirAccess scan externer Music-Ordner, AudioStreamMP3.load_from_file nur je aktuellem Track. Alphabetische Schleife, fehlende/leer Dateien überspringen, höchstens ein Durchlauf bei Fehlern. AudioStreamPlayer.finished -> play_next; F6/F7 unabhängig vom Rennen, Menüstatus. Keine öffentliche Audiofile, keine Änderung der Fahrphysik. Neue Regression mit generierter Stille.
+
+## Geplante Modus- und Progressionsarchitektur
+Siehe docs/CAREER_DESIGN.md. CAREER/DEVELOPMENT/NETWORK_MATCH getrennt, Karrierezustand und ProgressionCatalog mit stabilen IDs, konfigurierbare Freischaltungen, Besitz und Upgrades, einmalige RaceResult-Verbuchen, versionierter lokaler Save. Noch kein Code. Bestehende Rennphysik, freie Entwicklung und Fahrerwerte bleiben unverändert.

@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.38
+# GameBlamer Game Developer Skill v0.1.39
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -182,3 +182,8 @@
 
 ## Erweiterbarer Soundtrack
 - Nutzertracks unverändert als lokale Dateien mit GameBlamer-Credits, Herkunft und Prüfsumme dokumentieren. Keine öffentliche Medienweitergabe bis Rechteklärung. Music-Ordner ignorieren, Runtime-Dateien neben EXE statt feste Trackanzahl oder Importzwang. Fehlender Ordner sicher still, nur aktueller Track geladen, Playlist am Ende wiederholen. Shell besitzt einen Player, kein Neustart bei Menü-/Rennwechsel. F6 nächster Titel, F7 unabhängige Musikstummschaltung, provisorische Lautstärke. Tests mit selbst erzeugter Stille, keine Nutzertracks in CI. Physische Menü- und Audioabnahme offen, keine Waffenfortsetzung.
+
+## Karriere als Hauptspiel (verbindlich)
+- docs/CAREER_DESIGN.md ist bindende Grundlage für Karriere und Modustrennung. Keine Vollauswahl bei Karrierebeginn; Rennpunkte öffnen nach und nach Welten und Ausrüstungsangebote. Neue Fahrzeuge und offensive/defensive, Motor-/Reifenupgrades berücksichtigen. Freie Auswahl ausschließlich im Entwicklungsmodus und späteren Netzwerk-Match.
+- Qualifikation und Kaufbudget trennen (Designvorschlag), Besitz von Freischaltung unterscheiden, stabile IDs und konfigurierbare Progression. Keine implizite Planetenreihenfolge aus IDs. Ergebnis einmal verbuchen, nie für Reset/Abbruch/Test-/Netzwerkrennen; Karrierevalidierung nicht allein UI. Versionierte Saves, Fehlerfälle, kompatible Upgrades, unveränderte Fahrerwerte und Chassisidentitäten. Vorläufige Werte kennzeichnen, keine fremden Originalspielwerte übernehmen.
+- Umsetzung erst nach Basisregression und Klärung gemeldeter Startprobleme; Datenmodell vor UI, RaceResult und Save vor Wirtschaft/Shop. Kein Netzwerk als implementiert ausgeben. Design-Commit ohne Laufzeitänderung.

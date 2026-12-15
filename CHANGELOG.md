@@ -210,3 +210,6 @@
 ## 0.0.37 — 2026-12-15
 - 0.0.36: alle 26 Testgruppen, Export und Upload erfolgreich (Run 49431055285).
 - Erweiterbare lokale MP3-Playlist mit GameBlamer-Soundtrack als privatem Paket, ein persistenter Player, F6/F7, Menüstatus und neue Regression. Sechs Originaldateien mit Prüfsummen erfasst; keine Audiofiles im öffentlichen Repo. Keine Änderung von Fahrerwerten, Waffen oder Fahrphysik. Skill v0.1.38, CI und Hardware-/Hörabnahme offen.
+
+## Designentscheidung nach 0.0.37 — 2026-12-15
+- Karriere als Hauptspiel verbindlich, Planetenaufstieg über Rennpunkte und progressive Fahrzeug-/Waffen-/Upgrade-Angebote. Freie Auswahl bleibt Entwicklung und spätere Netzwerk-Matches. docs/CAREER_DESIGN.md mit offenen Designwerten, Architektur und Abnahmekriterien. Skill v0.1.39. Nur Dokumentation; keine Runtime-/Versionsänderung, keine Behauptung vorhandener Karriere oder Netzwerkfunktion.

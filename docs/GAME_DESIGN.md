@@ -9,7 +9,7 @@ Eine futuristische Motorsportliga auf zwölf extremen Welten gemäß verbindlich
 Rennen vorbereiten → Fahrzeuge konfigurieren → fahren und taktisch kämpfen → Resultat → Belohnungen und neue Konfigurationen. Fokus auf Geschwindigkeit, kurze Entscheidungen und Überholmanöver. Vorgeschlagene Differenzierung: kontrollierbare Risikoenergie (Rage), die bei riskanten Manövern steigt und für offensive oder defensive Fähigkeiten genutzt werden kann. Die konkreten Regeln und Balancewerte werden unabhängig erprobt.
 
 ## Erster Vertical Slice
-Eine eigene Industrie-Teststrecke, ein steuerbares Fahrzeug, drei Gegner, drei Runden, klarer Start/Ende/Neustart. Danach Kollisionsmodell, KI, Kampfmechanik, HUD und Audio. Erst dann hochwertige Fahrzeuge und Umgebung. Keine feste Zusage für Multiplayer oder Streckeneditor.
+Eine eigene Industrie-Teststrecke, ein steuerbares Fahrzeug, drei Gegner, drei Runden, klarer Start/Ende/Neustart. Danach Kollisionsmodell, KI, Kampfmechanik, HUD und Audio. Erst dann hochwertige Fahrzeuge und Umgebung. Netzwerk-Multiplayer ist späterer Zielumfang gemäß Nutzerentscheidung; noch nicht implementiert. Streckeneditor bleibt offen.
 
 ## Eigenständigkeitsprüfung
 Alle Strecken, Fahrzeuge, Namen, UI, Musik, Effekte und Regeln in ihrer konkreten Ausgestaltung neu entwickeln. Keine fremden Assets oder Originaldaten als Implementierungsgrundlage. Neue Designs sind Vorschläge bis zum Nutzertest; kein Titel oder Design ist rechtlich freigegeben.
@@ -22,3 +22,6 @@ Die zwölf Fahrzeuge und zwölf Welten in docs/VEHICLES_AND_WORLDS.md ersetzen d
 
 ## Fahrerkanon (verbindlich)
 Die zwölf Fahrer nach docs/DRIVERS.md bilden neben Fahrzeug und Planet eine eigenständige dritte Dimension der Rennstrategie. Alle sechs dauerhaften Bonus-/Maluswerte pro Fahrer gelten unabhängig vom Fahrzeug. Signaturfahrzeuge und Heimatwelten sind Hintergrund, keine Bindung. Fahrerwerte können fahrzeug-/umweltbedingte Nachteile ausgleichen oder verstärken. 1.728 theoretische Kombinationen; konkrete Komposition und Balancing getrennt entwickeln.
+
+## Verbindlicher Karrieremodus (Nutzerentscheidung 2026-12-15)
+Die Einzelspielerkarriere ist das Hauptspiel: Punkte durch Rennen, schrittweise Qualifikation für neue Planeten, neue Fahrzeuge und offensive/defensive Ausrüstung sowie Motor-/Reifenupgrades. Keine freie Vollauswahl am Karrierebeginn. Aktuelles freies Menü bleibt Entwicklungswerkzeug und spätere Grundlage für Netzwerk-Matches. Details, eigene Designvorschläge und offene Entscheidungen: docs/CAREER_DESIGN.md. Kein bestehender Fahrzeug- oder Fahrerwert wird geändert.

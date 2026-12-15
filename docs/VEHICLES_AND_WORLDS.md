@@ -131,3 +131,6 @@ Genau zwölf geplante Fahrzeuge und zwölf Welten, jeweils mit einer bevorzugten
 
 ## Ergänzung Fahrer
 Der Fahrzeug-/Weltenkanon bleibt unverändert. Die zwölf Fahrer aus docs/DRIVERS.md sind unabhängig von der Wahl des Fahrzeugs und der Welt. Signaturfahrzeug ist keine Einschränkung. Dauerhafte Fahrerwerte ergänzen, nicht ersetzen, die Fahrzeugspezialisierung. 144 Fahrzeug-Welt-Paare × 12 Fahrer = 1.728 theoretische Tripel.
+
+## Karrierefreischaltungen
+Die vollständige freie Auswahl gilt für Entwicklung und spätere Netzwerk-Matches, nicht für den Karrierestart. Fahrzeugverfügbarkeit und Planetenzugang folgen dem Fortschritt gemäß docs/CAREER_DESIGN.md. Kanonische IDs sind keine festgelegte Freischaltreihenfolge. Alle Identitäten und Ausstattungsbeschreibungen bleiben unverändert.
