@@ -1,0 +1,17 @@
+extends RefCounted
+## Provisional two-world vertical slice; no final campaign order or prices.
+const Catalog = preload("res://scripts/content_catalog.gd")
+const Drivers = preload("res://scripts/driver_catalog.gd")
+const Progress = preload("res://scripts/career_progress.gd")
+const START_WORLD: String = "P01"
+const START_VEHICLE: String = "V01"
+const NEXT_WORLD: String = "P02"
+
+static func unlocked_worlds(progress: Progress) -> Array[String]:
+	var result: Array[String] = [START_WORLD]
+	if progress != null and progress.is_qualified(START_WORLD):
+		result.append(NEXT_WORLD)
+	return result
+
+static func can_start(progress: Progress, driver: String, vehicle: String, world: String) -> bool:
+	return progress != null and not Drivers.driver(driver).is_empty() and vehicle == START_VEHICLE and world in unlocked_worlds(progress) and not Catalog.assess(vehicle, world).is_empty()

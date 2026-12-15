@@ -127,5 +127,7 @@
 
 - [x] 0.0.49: explizite Backup-Wiederherstellung mit Schadensarchiv (CI bestanden).
 
-- [x] 0.0.50: isolierter Karriere-Einstiegscontroller (CI offen).
+- [x] 0.0.50: isolierter Karriere-Einstiegscontroller (CI bestanden).
 - [ ] Besitz-/Weltregeln und sichtbares Karrieremenü anbinden.
+
+- [x] 0.0.51: vorläufige zentrale Startregeln für zwei Welten (CI offen).

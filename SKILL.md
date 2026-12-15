@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.54
+# GameBlamer Game Developer Skill v0.1.55
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -232,3 +232,5 @@
 - Backup-Recovery nur explizit auslösen, validierte Sicherung unverändert lassen, defekte Hauptdatei archivieren, gültige Hauptdatei nicht durch ältere Sicherung überschreiben. Wiederaufnahme normaler Saves testen.
 
 - Karriere-Einstieg als separate Zustandslogik behandeln: fehlend, gültig, wiederherstellbar, blockiert. Neue Karriere nur bei eindeutig freiem Slot; verwaiste temporäre Dateien nicht still ignorieren. UI darf keine Startprüfung umgehen.
+
+- Karriere-Startregeln zentral vor Renninstanziierung prüfen. Vorläufige Starter-/Weltfolge ausdrücklich als Vertical-Slice-Entscheidung kennzeichnen; Weltfreischaltung nicht mit Fahrzeugbesitz vermischen.

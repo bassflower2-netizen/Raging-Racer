@@ -61,3 +61,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.49: explizite Recovery-Funktion stellt Hauptdatei aus validiertem Backup wieder her, archiviert beschädigte Datei und schützt gültige Hauptdateien. UI-Anbindung weiterhin offen.
 
 0.0.50: CareerAccess klassifiziert Save-Zustände und bietet explizites Neu/Fortsetzen/Recovery ohne Rennstart. Leerer Fortschritt ist noch kein vollständiges Fahrer-/Garage-Profil; UI und Besitzregeln offen.
+
+0.0.51: bewusst vorläufiger Zwei-Welten-Testpfad P01 → P02, V01 als Starterfahrzeug, gültige Fahrer frei. 50 Punkte auf P01 schalten P02 frei. Kein endgültiger Kampagnenplan und noch kein persistenter Fahrzeugbesitz. Interner Start validiert Regeln.

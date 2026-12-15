@@ -283,3 +283,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.50 — 2026-12-15
 - 0.0.49 CI 49446494231 bestanden.
 - Separater Karriere-Einstiegscontroller für Neu/Fortsetzen/Wiederherstellen mit Dateizustandsprüfung. Vorhandene oder verwaiste Save-Dateien verhindern stilles Überschreiben. Regression für alle Einstiegszustände. Noch kein sichtbares Menü, Fahrer-/Fahrzeugbesitz oder Weltfreischaltung. CI offen.
+
+## 0.0.51 — 2026-12-15
+- 0.0.50 CI 49446916477 bestanden.
+- Vorläufige Karriere-Startregeln für einen Zwei-Welten-Vertical-Slice: V01 als einziges Starterfahrzeug, P01 als Start, P02 nach 50 Punkten; Fahrer frei aus gültigem Katalog. Interner Rennstart prüft Regeln; Freischaltung gewährt kein Fahrzeug. Kein endgültiger Kampagnenplan, keine Garage oder UI. CI offen.
