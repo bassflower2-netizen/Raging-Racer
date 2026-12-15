@@ -51,3 +51,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.44: Session-Präfixe werden monoton durch CareerProgress vergeben. Zähler muss im künftigen Save erhalten bleiben. Noch keine Besitz-/Weltvalidierung.
 
 0.0.45: versionierter Variant-Snapshot für Punkte, Credits, verbuchte Rennen und Session-Zähler. Atomare In-Memory-Validierung; Dateispeicherung und Besitz-/Weltvalidierung weiterhin offen.
+
+0.0.46: separater lokaler Save-/Load-Baustein, temporäre validierte Datei und Sicherung; defekte Hauptdatei blockiert Überschreiben. Keine automatische Anbindung oder UI. Windows-Praxistest offen.

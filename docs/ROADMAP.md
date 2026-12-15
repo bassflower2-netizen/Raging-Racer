@@ -114,5 +114,8 @@
 
 - [x] 0.0.44: eindeutige Session-ID-Vergabe innerhalb einer Karriere (CI bestanden; Persistenz ausstehend).
 
-- [x] 0.0.45: validierter versionierter Karriere-Snapshot (CI offen).
+- [x] 0.0.45: validierter versionierter Karriere-Snapshot (CI bestanden).
 - [ ] Snapshot-Dateispeicherung mit sicherer Wiederherstellung.
+
+- [x] 0.0.46: lokaler Save-/Load-Baustein mit Backup (CI offen).
+- [ ] Automatische Speicherung, Fehleranzeige und expliziter Wiederherstellungsdialog.

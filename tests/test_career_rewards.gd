@@ -4,6 +4,7 @@ const RaceScene = preload("res://scenes/main.tscn")
 const Director = preload("res://scripts/race_director.gd")
 const Points = preload("res://scripts/career_points.gd")
 const Ledger = preload("res://scripts/race_ledger.gd")
+const Save = preload("res://scripts/career_save.gd")
 const Progress = preload("res://scripts/career_progress.gd")
 var failures: int = 0
 
@@ -120,6 +121,25 @@ func run_tests() -> void:
 	check(loaded.points_for("P01") == 19 and loaded.total_credits() == 15, "failed restore leaves state unchanged")
 	saved["world_points"]["P01"] = 0
 	check(loaded.points_for("P01") == 19, "snapshot has no mutable alias")
+	var save_path := "user://career-regression-%d.save" % Time.get_ticks_usec()
+	var disk := Progress.new()
+	check(Save.load_progress(disk, save_path) == ERR_FILE_NOT_FOUND, "missing save reported")
+	check(Save.save_progress(live_progress, save_path) == OK, "first save")
+	check(Save.load_progress(disk, save_path) == OK and disk.points_for("P01") == 19, "disk roundtrip")
+	check(disk.spend(5), "wallet changed")
+	check(Save.save_progress(disk, save_path) == OK, "second save")
+	var previous := Progress.new()
+	check(Save.load_backup(previous, save_path) == OK and previous.total_credits() == 15, "backup retains previous wallet")
+	check(Save.load_progress(previous, save_path) == OK and previous.total_credits() == 10, "primary updated")
+	var broken := FileAccess.open(save_path, FileAccess.WRITE)
+	broken.store_8(42)
+	broken.close()
+	check(Save.load_progress(previous, save_path) == ERR_FILE_CORRUPT and previous.total_credits() == 10, "corruption leaves state intact")
+	check(Save.save_progress(disk, save_path) == ERR_FILE_CORRUPT, "corrupt primary not silently overwritten")
+	check(Save.load_backup(previous, save_path) == OK and previous.total_credits() == 15, "explicit backup recovery")
+	for suffix in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(save_path + suffix):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path + suffix))
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)

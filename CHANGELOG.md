@@ -263,3 +263,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.45 — 2026-12-15
 - 0.0.44 CI 49444382676 bestanden.
 - Versionierter Karriere-Snapshot mit Punkten, Credits, verbuchten Renn-IDs und Session-Zähler; vollständige Validierung vor Zustandsübernahme, keine veränderlichen Referenzen. Regression für Wiederherstellung, Duplikate, ungültige Daten und Zähler. Noch keine Dateispeicherung oder öffentliche Karriere. CI offen.
+
+## 0.0.46 — 2026-12-15
+- 0.0.45 CI 49444809823 bestanden.
+- Lokale Karriere-Dateispeicherung mit validiertem Variant-Format ohne Objektdekodierung, temporärer Datei, vorheriger Sicherung, explizitem Backup-Laden und Fehlerstatus. Defekte Hauptdatei wird nicht still überschrieben. Regression für Dateirundlauf, Sicherung und Korruption. Noch keine automatische Speicherung, UI oder Besitz-/Weltfreischaltung; Windows-Dateiersetzung praktisch nicht geprüft. CI offen.
