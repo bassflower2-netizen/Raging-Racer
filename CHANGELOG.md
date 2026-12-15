@@ -157,3 +157,8 @@
 - 0.0.25: alle 16 Testgruppen, Windows-Export und Upload bestanden (Run 49425274435).
 - Aeolus: zwei lokale Windzonen, deterministische 4-s-Böen, fahrzeugspezifische Querbeschleunigung, sichtbare Markierungen und HUD. Kein Vorwärtsschub, keine Höhenphysik; bestehende Kollision und Shutdown bleiben. Neue Regression, Skill v0.1.27.
 - Nutzer-Titelbild 2048×1152 und laufende Musikproduktion dokumentiert, Bild-/Audiodateien nicht veröffentlicht. CI ausstehend. Alle kanonischen Werte und bisherigen Fahrprofile unverändert.
+
+## 0.0.27 — 2026-12-15
+- 0.0.26: alle 17 Testgruppen, Windows-Export und Upload bestanden (Run 49425757667).
+- Baryon/Selene-V: zwei markierte Sprungzonen je Welt, echte begrenzte Körperhöhen, 3g/0,4g, Gravity-Titan geringere Absprunggeschwindigkeit und Zero-G Striker zusätzliche Abwärtsbeschleunigung. Gemeinsamer Zustand für Spieler/KI; horizontale Sweep-Kollisionen und geordnete Tore erhalten. KI-Stuck-Messung planar.
+- Neue Modell-/Szenenregression inkl. Barriere bei Maximalhöhe, Skill v0.1.28. CI ausstehend. Werte außer Baryon-Gravitation vorläufig, keine freie Flugphysik, echten Rampen oder neue Strecken. Alle Fahrer- und Fahrprofilwerte unverändert.

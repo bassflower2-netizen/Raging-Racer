@@ -41,3 +41,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.25: Vulcanis has orange heat zones, Corrosia green corrosion zones. Staying inside drains shields according to vehicle resistance; HUD shows exposure and environmental damage. Player and AI follow the same rules. No actual lava or acid fluid simulation, new geometry or control changes. New CI pending.
 
 0.0.26: Aeolus has two marked wind zones with deterministic lateral gusts. Gale-Phantom is more stable, other chassis react differently. Same sweep and collision rules, no actual hover flight. New CI pending. Title artwork and music not yet included.
+
+0.0.27: purple jump-zone markers on Baryon and Selene-V trigger bounded jumps at driving speed. Different gravity and specialist stabilization; HUD shows height and jump/landing counts. Same horizontal collision sweeps and race gates. No free flight, actual ramp meshes, or changed controls. New CI pending.

@@ -70,6 +70,8 @@ jobs:
           grep -F 'PASS: world hazard tests' "$RUNNER_TEMP/godot.log"
           run_checked --script res://tests/test_world_wind.gd
           grep -F 'PASS: world wind tests' "$RUNNER_TEMP/godot.log"
+          run_checked --script res://tests/test_world_gravity.gd
+          grep -F 'PASS: world gravity tests' "$RUNNER_TEMP/godot.log"
           run_checked --quit-after 120
           run_checked res://scenes/main.tscn --quit-after 120
       - name: Install matching Windows export template

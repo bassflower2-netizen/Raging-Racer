@@ -19,3 +19,5 @@ Keine Audio-, Bild-, Modell- oder ROM-Dateien enthalten. Neue Assets erst nach H
 | Raging-Racer-Titelbild, RaginRacertitel.webp | Nutzerupload 15.12.2026, 2048×1152; Referenz und Prüfsumme in docs/TITLE_AND_AUDIO.md | Nicht öffentlich hochgeladen, Weitergaberechte offen |
 | Geplante Musik | Nutzer arbeitet an Stücken; noch keine Dateien erhalten | Nicht integriert; Herkunft und Rechte bei Lieferung prüfen |
 | Windzonenmarkierungen 0.0.26 | Eigene prozedurale BoxMesh-Geometrie | Platzhalter, visuelle Abnahme offen |
+
+| Sprungzonenmarkierungen 0.0.27 | Eigene prozedurale BoxMesh-Geometrie | Platzhalter, visuelle Abnahme offen |

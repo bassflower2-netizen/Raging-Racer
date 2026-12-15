@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.27
+# GameBlamer Game Developer Skill v0.1.28
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -140,3 +140,7 @@
 ## Dynamischer Seitenwind und Medienreferenzen
 - Lokalen Wind als begrenzte planare Querbeschleunigung nach Motorintegration, vor bestehendem Kollisionssweep anwenden. Keine Vorwärtsbeschleunigung, kein Teleport, keine Stapelung überlappender Zonen, gleiche Funktion für Spieler/KI. Deterministische Rennzeit, keine Wirkung im Countdown, nach Finish oder bei Shutdown. Fahrzeugstabilität getrennt von kanonischen Fahrerwerten. Test von Zone, Böenphase, Richtung, Resistenz, Tempoobergrenze, Szene und Reset.
 - Vom Nutzer geliefertes Titelbild unverändert als Referenz dokumentieren, keine öffentliche Datei ohne geklärte Weitergaberechte. Musik des Nutzers erst bei Lieferung und dokumentierten Rechten integrieren. Siehe docs/TITLE_AND_AUDIO.md. Keine Bild-/Audiointegration als abgeschlossen ausgeben, wenn nur Register aktualisiert wurde.
+
+## Begrenzte Höhenphysik
+- Neue Vertikaldynamik zunächst getrennt vom planaren Motor, auf P08/P11 begrenzen. Baryon 3g kanonisch, Selene-V Faktor vorläufig. Sprung bei Zoneneintritt und Mindesttempo, erst nach Austritt neu auslösen. Analytischer Höhenschritt, Boden und Maximalhöhe begrenzen. Chassis-Stabilisierung getrennt von Fahrerboni.
+- Höhenbereich unter der Überlappungsgrenze von Hull/Leitplanke halten. Horizontale Kollisionssweeps und geordnete Tore erhalten, KI-Stuck-Messung nur planar. Keine freie Luftbewegung, Rampenmesh, echte Federung oder vertikale Kollisionssweeps behaupten. Countdown/Finish/Offline frieren Zustand, Reset erdet alle. Tests für Flugzeit, Höhe, Spezialisten, Sperren, Barrieren, Szenenintegration und Reset.

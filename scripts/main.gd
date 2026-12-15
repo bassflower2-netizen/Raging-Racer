@@ -7,6 +7,7 @@ const RivalBrain = preload("res://scripts/rival_brain.gd")
 const ArcPulse = preload("res://scripts/arc_pulse.gd")
 const WorldHazards = preload("res://scripts/world_hazards.gd")
 const WorldWind = preload("res://scripts/world_wind.gd")
+const WorldGravity = preload("res://scripts/world_gravity.gd")
 const RivalCombat = preload("res://scripts/rival_combat.gd")
 const Catalog = preload("res://scripts/content_catalog.gd")
 const DriveProfiles = preload("res://scripts/drive_profiles.gd")
@@ -43,6 +44,8 @@ var director := RaceDirector.new()
 var combat := ArcPulse.new()
 var hazards := WorldHazards.new()
 var wind := WorldWind.new()
+var gravity := WorldGravity.new()
+var jump_markers: Array[MeshInstance3D] = []
 var wind_markers: Array[MeshInstance3D] = []
 var hazard_markers: Array[MeshInstance3D] = []
 var reset_was_down: bool = false
@@ -104,6 +107,7 @@ func _ready() -> void:
 	apply_handling_profiles()
 	configure_hazards()
 	configure_wind()
+	configure_gravity()
 	reset_player()
 	camera = Camera3D.new()
 	add_child(camera)
@@ -226,6 +230,22 @@ func apply_wind(motor: ArcadeDrive, position: Vector3, vehicle_id: String, delta
 	motor.velocity = wind.adjust(motor.velocity, position, director.elapsed, vehicle_id, motor.forward(), delta, motor.road_speed)
 	return motor.velocity * delta
 
+func configure_gravity() -> void:
+	var ids: Array[String] = [selected_vehicle_id]
+	ids.append_array(rival_vehicle_ids)
+	gravity.configure(selected_world_id, track, ids)
+	for center in gravity.centers:
+		var marker := box(self, Vector3(3.0, 0.035, 3.0), center + Vector3.UP * 0.10, Color("be9aff"))
+		jump_markers.append(marker)
+
+func apply_height(id: int, body: CharacterBody3D, motor: ArcadeDrive, delta: float) -> void:
+	if not gravity.active():
+		return
+	# Keep the horizontal collision sweep at the current height. Both hulls
+	# and barriers still overlap across the entire bounded height range.
+	var height := gravity.step(id, body.position, motor.velocity.length(), delta)
+	body.position.y = WorldGravity.GROUND_Y + height
+
 func reset_player() -> void:
 	player.position = track[0] + Vector3.UP * 0.12
 	var tangent := track[1] - track[0]
@@ -237,6 +257,7 @@ func reset_player() -> void:
 		place_rival_on_grid(i)
 	combat.reset(1 + rivals.size())
 	hazards.reset()
+	gravity.reset()
 	sync_combat_status()
 
 func place_rival_on_grid(i: int) -> void:
@@ -291,6 +312,7 @@ func step_race(delta: float, command: RaceInput.Command) -> void:
 		var hit := player.move_and_collide(Vector3(displacement.x, 0, displacement.y))
 		if hit != null:
 			resolve_contact(player, drive, hit)
+		apply_height(0, player, drive, delta)
 		if player.position.length() > 70.0:
 			reset_player()
 			update_hud()
@@ -364,7 +386,11 @@ func step_rival(i: int, delta: float) -> void:
 	var hit := rival.move_and_collide(Vector3(displacement.x, 0, displacement.y))
 	if hit != null:
 		resolve_contact(rival, motor, hit)
-	brain.observe_motion(previous, rival.position, delta)
+	apply_height(i + 1, rival, motor, delta)
+	# Recovery speed remains planar: vertical motion must not mask a blocked racer.
+	var planar_previous := Vector3(previous.x, 0.0, previous.z)
+	var planar_current := Vector3(rival.position.x, 0.0, rival.position.z)
+	brain.observe_motion(planar_previous, planar_current, delta)
 	director.record_motion(i + 1, previous, rival.position)
 
 ## Godot supplies the normal pointing out of the contacted body.
@@ -412,10 +438,12 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.26\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.27\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
 	if ai_combat_enabled:
 		hud.text += "\nShots: you %d | rivals %d / %d / %d" % [combat.fired_by[0], combat.fired_by[1], combat.fired_by[2], combat.fired_by[3]]
+	if gravity.active():
+		hud.text += "\nGravity: %.1fg | Height: %.2fm | Jumps: %d / Landings: %d" % [gravity.factor(), gravity.heights[0], gravity.jumps[0], gravity.landings[0]]
 	if wind.active():
 		var exposure := wind.exposure(player.position)
 		hud.text += "\nWIND +X: %s | Gust: %.1f | Response: %.0f%%" % ["EXPOSED" if exposure > 0.0 else "CLEAR", wind.gust_strength(director.elapsed) * exposure, wind.susceptibility(selected_vehicle_id) * 100.0]

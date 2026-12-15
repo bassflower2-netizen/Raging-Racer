@@ -1,7 +1,7 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.26 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.27 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
@@ -44,3 +44,5 @@ Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwö
 0.0.24: 15 Testgruppen, Windows-Export und Upload bestanden (Run 49424749824). 0.0.25: sichtbare Hitze-/Korrosionszonen auf Vulcanis/Corrosia, zeitabhängiger Schildverlust, fahrzeugspezifische Resistenz, separate Schadenszähler und gemeinsame Shutdown-/Schutzregeln für Spieler/KI. Siehe docs/WORLD_HAZARDS.md. Keine neue Geometrie, Lava-/Säureflüssigkeit oder Spezialtraversierung. CI ausstehend.
 
 0.0.25: alle 16 Testgruppen, Windows-Export und Upload bestanden (Run 49425274435). 0.0.26: lokale deterministische Seitenwindzonen auf Aeolus, fahrzeugspezifische Windstabilität, HUD und sichtbare Markierungen. Dieselbe Regel für Spieler/KI, vorläufige planare Physik ohne Schweben. Titelbild als Nutzerreferenz und Musikarbeit dokumentiert (docs/TITLE_AND_AUDIO.md); keine öffentlichen Mediendateien. CI ausstehend.
+
+0.0.26: alle 17 Testgruppen, Windows-Export und Upload bestanden (Run 49425757667). 0.0.27: begrenzte Höhenbewegung in Sprungzonen auf Baryon und Selene-V, 3g bzw. vorläufig 0,4g, fahrzeugspezifische Bodenrückführung. Gemeinsame Regel für Spieler/KI, bestehende planare Kollisionen und Tore bleiben. Keine freie Flugphysik oder echten Rampen. CI ausstehend.

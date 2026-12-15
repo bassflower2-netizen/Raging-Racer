@@ -56,5 +56,8 @@
 - [x] 0.0.25: lokale Hitze-/Korrosionszonen und Fahrzeugresistenz, gemeinsame Schadenslogik (Regression bestanden).
 - [ ] Umweltzonen praktisch abnehmen, KI-Ausweichverhalten und weitere Weltmechaniken; vollständige Kampfrennen.
 
-- [x] 0.0.26: lokale Windzonen Aeolus und Fahrzeugstabilität (CI ausstehend).
+- [x] 0.0.26: lokale Windzonen Aeolus und Fahrzeugstabilität (Regression bestanden).
 - [ ] Höhen-/Schwerkraftphysik und weitere Weltmechaniken; Titelbildschirm und Musik nach Rechteprüfung und Medienlieferung integrieren.
+
+- [x] 0.0.27: begrenzte Sprung- und Schwerkraftmechanik Baryon/Selene-V (CI ausstehend).
+- [ ] Echte Spezialtraversierung, Rampen, vertikale Kollisionssweeps und weitere Umweltmechaniken separat entwickeln.
