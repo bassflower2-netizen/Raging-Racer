@@ -261,8 +261,11 @@ func apply_height(id: int, body: CharacterBody3D, motor: ArcadeDrive, delta: flo
 		return
 	# Keep the horizontal collision sweep at the current height. Both hulls
 	# and barriers still overlap across the entire bounded height range.
+	var before_landing: int = gravity.landings[id]
 	var height := gravity.step(id, body.position, motor.velocity.length(), delta)
 	body.position.y = WorldGravity.GROUND_Y + height
+	if gravity.landings[id] > before_landing:
+		motor.velocity *= gravity.landing_retention(gravity.vehicle_ids[id])
 
 func configure_water() -> void:
 	var ids: Array[String] = [selected_vehicle_id]
@@ -301,7 +304,7 @@ func configure_terrain() -> void:
 		mesh.height = 0.035
 		var material := StandardMaterial3D.new()
 		material.albedo_color = terrain.tint()
-		material.roughness = 0.20 if selected_world_id == "P02" else 0.95
+		material.roughness = 0.20 if selected_world_id in ["P02", "P12"] else 0.95
 		mesh.material = material
 		marker.mesh = mesh
 		marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -518,12 +521,12 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.31\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.32\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
 	if ai_combat_enabled:
 		hud.text += "\nShots: you %d | rivals %d / %d / %d" % [combat.fired_by[0], combat.fired_by[1], combat.fired_by[2], combat.fired_by[3]]
 	if terrain.active():
-		var f := terrain.factors(selected_vehicle_id)
+		var f := terrain.factors(selected_vehicle_id, drive.velocity.length())
 		var state := "EXPOSED" if terrain.inside[0] else "CLEAR"
 		if selected_world_id == "P09":
 			var zone := terrain.zone_for(player.position)

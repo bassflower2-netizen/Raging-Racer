@@ -1,7 +1,7 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.31 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.32 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
@@ -54,3 +54,5 @@ Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwö
 0.0.29: alle 20 Testgruppen, Windows-Export und Upload bestanden (Run 49427448374). 0.0.30: lokale Eis- und Tiefsandzonen auf Glacies/DESERT-01 mit unterschiedlichen Fahrwiderständen, Brems- und Gripfaktoren. Cryo-Fang und Dune-Viper behalten mehr Kontrolle. Gemeinsamer Motorpfad für Spieler/KI, keine Änderung der 144 Basisprofile oder Fahrerwerte. CI ausstehend; keine echten Dünen, Schneefall oder Wettereffekte.
 
 0.0.30: alle 21 Testgruppen, Windows-Export und Upload bestanden (Run 49428008762). 0.0.31: Tiefschlammzonen auf Bog-Prime und nachwachsende Rankenfelder auf Mycelia. V03 behält mehr Traktion; bewegter V09 räumt ein Feld für alle Fahrer fünf Rennsekunden lang. Gemeinsame Motorlogik, Marker, Reset und Tests. Keine tatsächliche Einsinkphysik oder massive Dschungelobjekte. CI ausstehend.
+
+0.0.31: alle 22 Testgruppen, Windows-Export und Upload bestanden (Run 49428487256). 0.0.32: Rubicon mit losen Schotterpassagen und begrenzten Sprungzonen samt einmaligem Landetempo-Verlust. Aethelgard mit geschwindigkeitsabhängiger Aquaplaning-Annäherung. Alle zwölf Welten haben nun mindestens eine lokale dynamische Mechanik auf derselben Greybox. Keine neuen Strecken, echten Rampen, Reifen-/Flüssigkeitssimulation oder Fahrzeugmodelle. CI ausstehend.

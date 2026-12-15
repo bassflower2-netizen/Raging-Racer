@@ -182,3 +182,8 @@
 - 0.0.30: alle 21 Testgruppen, Windows-Export und Upload bestanden (Run 49428008762).
 - P03/P09: wiederverwendbare Tiefschlamm- und Rankenpassagen, chassisabhängige situative Faktoren. V09 räumt bewegungsabhängig ein Feld für alle Teilnehmer für fünf Rennsekunden; sichtbare Marker verschwinden/kehren zurück. Keine Änderungen der bisherigen Basis-/Fahrer-/Zonenwerte.
 - Neue Modell-/Szenenregression, Skill v0.1.32. CI ausstehend. Vorläufige Spielwerte, keine massive Pflanzengeometrie, Sporen-/Sichtmechanik, Einsinken oder neue Strecken.
+
+## 0.0.32 — 2026-12-15
+- 0.0.31: alle 22 Testgruppen, Windows-Export und Upload bestanden (Run 49428487256).
+- P10: Schotterzonen, begrenzte Bodenwellen-Sprünge und einmalige Landedämpfung, V10 spezialisiert. P12: kontinuierlich tempoabhängige lokale Grip-/Brems-/Lenkfaktoren, V12 behält mehr Kontrolle. Alle bisherigen Basis-, Fahrer- und Zonenwerte unverändert. Alle zwölf Welten verfügen nun über mindestens eine dynamische lokale Mechanik.
+- Neue Modell-/Szenenregression, Skill v0.1.33. CI ausstehend. Vorläufige eigene Spielwerte, kein echtes Geröllobjekt, Rampenmesh, Regen-/Flüssigkeitssimulation oder neue Streckengeometrie.

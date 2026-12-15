@@ -11,8 +11,14 @@ const PROFILES: Dictionary = {
 	"P03": {"label": "DEEP MUD", "color": "59462f", "default": [0.42, 0.45, 0.75, 0.48, 0.70],
 		"special": {"V03": [0.96, 0.95, 0.95, 0.92, 0.96], "V06": [0.92, 0.90, 0.95, 0.90, 0.95], "V07": [0.72, 0.75, 0.85, 0.75, 0.88], "V04": [0.70, 0.73, 0.85, 0.76, 0.87]}},
 	"P09": {"label": "VINES", "color": "597f37", "default": [0.62, 0.65, 0.90, 0.75, 0.78],
-		"special": {"V09": [0.93, 0.95, 0.98, 0.95, 0.96], "V03": [0.76, 0.80, 0.93, 0.85, 0.88], "V08": [0.78, 0.82, 0.93, 0.85, 0.85]}}
+		"special": {"V09": [0.93, 0.95, 0.98, 0.95, 0.96], "V03": [0.76, 0.80, 0.93, 0.85, 0.88], "V08": [0.78, 0.82, 0.93, 0.85, 0.85]}},
+	"P10": {"label": "LOOSE GRAVEL", "color": "a17b60", "default": [0.72, 0.75, 0.78, 0.55, 0.78],
+		"special": {"V10": [0.97, 0.96, 0.95, 0.93, 0.96], "V01": [0.88, 0.87, 0.90, 0.82, 0.90], "V06": [0.92, 0.90, 0.95, 0.90, 0.95], "V09": [0.90, 0.90, 0.90, 0.85, 0.92]}},
+	"P12": {"label": "AQUAPLANING", "color": "427691", "default": [1.0, 0.65, 0.45, 0.32, 0.60],
+		"special": {"V12": [1.0, 0.95, 0.90, 0.88, 0.95], "V05": [1.0, 0.90, 0.85, 0.80, 0.90], "V06": [1.0, 0.90, 0.90, 0.90, 0.95]}}
 }
+const WET_START_SPEED: float = 8.0
+const WET_FULL_SPEED: float = 18.0
 const REGROW_SECONDS: float = 5.0
 const CUT_MIN_SPEED: float = 2.0
 
@@ -80,13 +86,18 @@ func cleared_count() -> int:
 			count += 1
 	return count
 
-func factors(vehicle_id: String) -> Array:
+func factors(vehicle_id: String, speed: float = WET_FULL_SPEED) -> Array:
 	if not active():
 		return [1.0, 1.0, 1.0, 1.0, 1.0]
 	var p: Dictionary = PROFILES[world_id]
 	var special: Dictionary = p["special"]
-	var f: Array = special.get(vehicle_id, p["default"])
-	return f.duplicate()
+	var base: Array = special.get(vehicle_id, p["default"])
+	var f := base.duplicate()
+	if world_id == "P12":
+		var severity := clampf((speed - WET_START_SPEED) / (WET_FULL_SPEED - WET_START_SPEED), 0.0, 1.0)
+		for i in range(f.size()):
+			f[i] = lerpf(1.0, float(f[i]), severity)
+	return f
 
 func step(id: int, motor: Drive, position: Vector3, delta: float, throttle: float, brake: float, steer: float, handbrake: bool, on_road: bool) -> Vector2:
 	if not active() or id < 0 or id >= vehicle_ids.size() or delta <= 0.0:
@@ -106,7 +117,7 @@ func step(id: int, motor: Drive, position: Vector3, delta: float, throttle: floa
 			cuts[id] += 1
 		if not blocked(zone):
 			return motor.step(delta, throttle, brake, steer, handbrake, on_road)
-	var f := factors(vehicle_ids[id])
+	var f := factors(vehicle_ids[id], motor.velocity.length())
 	var accel := motor.acceleration
 	var braking := motor.braking
 	var road_grip := motor.road_grip

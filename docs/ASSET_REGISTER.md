@@ -27,3 +27,5 @@ Keine Audio-, Bild-, Modell- oder ROM-Dateien enthalten. Neue Assets erst nach H
 | Eis-/Tiefsandmarkierungen 0.0.30 | Eigene prozedurale CylinderMesh-Geometrie und Material | Platzhalter, keine externe Textur |
 
 | Schlamm-/Rankenzonen 0.0.31 | Eigene prozedurale CylinderMesh-Markierungen, Farbe und Sichtbarkeit | Platzhalter, keine externe Vegetationsmodelle oder Texturen |
+
+| Rubicon-/Aethelgard-Zonen 0.0.32 | Vorhandene eigene prozedurale CylinderMesh-/BoxMesh-Markierungen mit eigenen Farbwerten | Platzhalter, keine externe Textur oder Rampenmodelle |

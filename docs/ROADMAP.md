@@ -71,5 +71,6 @@
 - [x] 0.0.30: lokale Eis-/Tiefsandpassagen mit chassisabhängiger Traktion und Bremsung (CI bestanden).
 - [ ] Schlamm, Dschungel, Canyon und Stadt sowie individuelle Bewaffnung und komplette Kampfrunden.
 
-- [x] 0.0.31: Tiefschlamm Bog-Prime und nachwachsende Rankenfelder Mycelia, gemeinsame Öffnung durch V09 (CI ausstehend).
-- [ ] Rubicon und Aethelgard als letzte dynamische Weltprofile; danach individuelle Waffen, vollständige Kampfrunden und Streckendesign.
+- [x] 0.0.31: Tiefschlamm Bog-Prime und nachwachsende Rankenfelder Mycelia, gemeinsame Öffnung durch V09 (Regression bestanden).
+- [x] 0.0.32: Rubicon und Aethelgard, erste lokale dynamische Mechanik auf allen zwölf Welten (CI ausstehend).
+- [ ] Fahrzeugspezifische Offensive, Defensive und Heckausrüstung schrittweise nach Nutzerkanon entwickeln; vollständige Kampfrunden, Streckendesign und praktische Balance.

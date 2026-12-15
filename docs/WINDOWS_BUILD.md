@@ -51,3 +51,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.30: two marked ice patches on Glacies and deep-sand patches on DESERT-01. Cryo-Fang retains more braking and grip on ice, Dune-Viper more speed on sand. All driver values and controls unchanged. Same geometry, no actual dunes or blizzards. New CI pending.
 
 0.0.31: Bog-Prime has deep mud patches; Mycelia has regenerating vine patches. A moving Spore-Stalker clears a patch for all racers for five race seconds. Marker disappears while clear. No new controls, actual sinking, solid vegetation or new tracks. New CI pending.
+
+0.0.32: Rubicon has loose gravel and purple bounded jump zones; Canyon-Wraith loses less speed on landing. Aethelgard has marked wet asphalt with increasing grip loss at higher speeds, Neon-Bastion retains more control. Same controls and greybox. No final tracks, actual ramps, rain or tyre fluid simulation. New CI pending.

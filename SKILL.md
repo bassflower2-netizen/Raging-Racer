@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.32
+# GameBlamer Game Developer Skill v0.1.33
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -160,3 +160,7 @@
 ## Schlamm und gemeinsam veränderbare Rankenfelder
 - P03/P09 ergänzen bestehende WorldTerrain-Profile ohne Änderung alter Faktoren. Chassisresistenz und situative Faktoren getrennt von Fahrerboni. Auf Mycelia nur V09 bei Mindesttempo zum Räumen befähigen; keine Fahrerbindung. Pro Zone gemeinsamer Zustand, fünf Sekunden Rennzeit, kein Stapeln oder erneuter Schnitt im geräumten Zustand. Alle Teilnehmer profitieren; Regrowth vor Motorschritt, Reihenfolge Spieler dann Rivalen dokumentieren. Marker synchronisieren, Reset stellt Ranken wieder her. Keine massiven Hindernisse, Sporenblindheit, Einsinken oder tatsächliche Pflanzengeometrie behaupten.
 - Modell- und Szenentests für Spezialist, Standard, Einzelfeld, Stillstand, geteilte Öffnung, Nachwachsen, erneutes Räumen, Reset und Baseline. Bestehende 21 Testgruppen erhalten, neue Regression nicht als bestanden ausgeben, bevor CI bestätigt.
+
+## Geröll, Bodenwellen und nasser Asphalt
+- P10/P12 in WorldTerrain ergänzen, alte Faktoren unverändert. Aquaplaning als stetige tempobasierte Interpolation von neutral bei <=8m/s zu vollem lokalen Malus ab 18m/s; kein zusätzlicher harter Tempodeckel. HUD zeigt Faktoren bei aktuellem Tempo. Spezialisten anhand Chassis-ID, unveränderte Fahrerbasis.
+- P10 begrenzte Sprünge über bestehendes WorldGravity-Modell mit vorläufig 1g, einmalige Landedämpfung nur bei Zählerwechsel, V10 geringerer Verlust. V06 bleibt exklusiv im Schwebemodus. Andere Schwerkraftwelten unverändert. Modell-/Szenenregression für Schwellen, Schotter, einmalige Landung, KI, Countdown, Offline, Finish und Reset. Vollständige lokale Umweltmatrix nicht mit fertigen Rennstrecken, physikalischer Reifen-/Flüssigkeitssimulation oder Balanceabnahme verwechseln.

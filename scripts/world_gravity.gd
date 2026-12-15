@@ -1,7 +1,7 @@
 extends RefCounted
 ## Bounded arcade jump state, not free flight or a full 3D suspension simulation.
 const BASE_GRAVITY: float = 9.81
-const FACTORS: Dictionary = {"P08": 3.0, "P11": 0.4}
+const FACTORS: Dictionary = {"P08": 3.0, "P10": 1.0, "P11": 0.4}
 const GROUND_Y: float = 0.12
 const MAX_HEIGHT: float = 0.65
 const LAUNCH_SPEED: float = 2.2
@@ -36,8 +36,15 @@ func acceleration_for(vehicle_id: String) -> float:
 	return BASE_GRAVITY * factor() + (2.0 if world_id == "P11" and vehicle_id == "V11" else 0.0)
 
 func launch_for(vehicle_id: String) -> float:
-	# Heavy-duty suspension reduces launch speed on Baryon.
+	# Baryon suspension and Rubicon bumps are separate world rules.
+	if world_id == "P10":
+		return 2.8 if vehicle_id == "V10" else 3.2
 	return LAUNCH_SPEED * (0.75 if world_id == "P08" and vehicle_id == "V08" else 1.0)
+
+func landing_retention(vehicle_id: String) -> float:
+	if world_id != "P10":
+		return 1.0
+	return 0.96 if vehicle_id == "V10" else 0.78
 
 func reset() -> void:
 	heights.clear()
