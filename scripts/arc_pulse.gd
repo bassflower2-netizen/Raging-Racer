@@ -94,13 +94,22 @@ func is_protected(index: int) -> bool:
 	return index >= 0 and index < protection_time.size() and protection_time[index] > 0.0
 
 func apply_hit(index: int, damage: int = DAMAGE) -> void:
-	if index < 0 or index >= shields.size() or is_disabled(index) or is_protected(index):
-		return
-	shields[index] = maxi(0, shields[index] - maxi(0, damage))
-	hits += 1
+	if apply_damage(index, damage) > 0:
+		hits += 1
+
+func apply_environment_damage(index: int, damage: int) -> int:
+	# Environmental damage is not a weapon hit.
+	return apply_damage(index, damage)
+
+func apply_damage(index: int, damage: int) -> int:
+	if index < 0 or index >= shields.size() or damage <= 0 or is_disabled(index) or is_protected(index):
+		return 0
+	var previous := shields[index]
+	shields[index] = maxi(0, previous - damage)
 	if shields[index] == 0:
 		disabled_time[index] = DISABLE_SECONDS
 		shutdowns[index] += 1
+	return previous - shields[index]
 
 ## Advance race-time only. Excess time beyond restart consumes protection.
 ## Vehicles stay in their last physical position; no checkpoint is granted.

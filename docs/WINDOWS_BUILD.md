@@ -37,3 +37,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.22 passed CI and exported. 0.0.23 adds Acid-Runner, Gravity-Titan and Spore-Stalker and their three world profiles. 72 planar combinations, individual driver bonuses and AI chassis. No actual acid damage, vertical gravity physics or vegetation obstacles. Same greybox, provisional tuning. New CI pending.
 
 0.0.24: all 12 vehicles on all 12 world handling profiles, with independent driver bonuses. Wet terrain, wind terrain and low gravity labels denote planar test parameters only. No actual water travel, hover, vertical gravity or additional tracks. Direct neutral fixture retained; new CI pending.
+
+0.0.25: Vulcanis has orange heat zones, Corrosia green corrosion zones. Staying inside drains shields according to vehicle resistance; HUD shows exposure and environmental damage. Player and AI follow the same rules. No actual lava or acid fluid simulation, new geometry or control changes. New CI pending.

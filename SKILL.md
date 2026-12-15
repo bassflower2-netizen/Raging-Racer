@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.25
+# GameBlamer Game Developer Skill v0.1.26
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -132,3 +132,7 @@
 ## Vollständige planare Profilmatrix
 - 0.0.24: 12 Chassis × 12 Weltprofile = 144 Paare, 1728 Fahrertripel. Keine gültige Auswahl verwendet noch neutrale Ersatzwerte; direkten Neutralstart und unbekannte IDs weiterhin testen. Alle 72 bisherigen Paare unverändert. Neue Welten erhalten explizite KI-Chassis. Alte Tests für fehlende Profile nur dort aktualisieren, wo die Lücke nachweislich geschlossen wurde; direkte Neutralfixture, Validierung und bisherige Fahr-/Kampfregression erhalten.
 - Pelagia/Aeolus/Selene-V zunächst ausdrücklich planare Profile; keine Wasser-, Flug-, Windkraft-, Höhen- oder Schwerkraftsimulation behaupten. Nasser Stadtasphalt nur Motorparameter. Vollständige Zahlenmatrix bedeutet keine vollständig spielbaren Planeten oder finale Balance. Alle 144 Tempodeckel, alle 1728 Formeln, neue Szenen, KI-Zuordnung und Reset prüfen. Originale Fahrer- und Fahrzeugidentitäten nicht verändern.
+
+## Dynamische Umweltgefahren
+- Umweltparameter getrennt von Motor- und Waffenwerten; klar sichtbare lokale Zonen, identische Regeln für Spieler/KI. Fahrzeugresistenzen aus Kanon als vorläufige Spielwerte, Fahrerboni nicht doppelt anwenden. Gemeinsamer Schadens-/Shutdown-Pfad, separate Umweltzähler, Schutz und Reset respektieren.
+- Exposition nur während laufendem Rennen, Bruchteile bei zusammenhängendem Aufenthalt sammeln, beim Verlassen/Schutz/Offline löschen. Keine Stapelung überlappender Zonen. Endpunktabfrage bei regulärem Physiktick als Prototypgrenze dokumentieren. Tests für Zeit, Resistenz, Außenzone, Schutz, Shutdown, HUD, Reset und Szenenintegration. Kein Anspruch auf echte Flüssigkeit, Hitzephysik oder KI-Ausweichmanöver.

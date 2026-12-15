@@ -13,3 +13,5 @@ Keine Audio-, Bild-, Modell- oder ROM-Dateien enthalten. Neue Assets erst nach H
 | Nutzer-Konzepttafel für zwölf Fahrzeuge/Welten | Vom Nutzer im Projektchat bereitgestellt; Textbeschreibung in docs/VEHICLES_AND_WORLDS.md | Visuelle Referenz außerhalb des öffentlichen Repositorys; Bilddatei nicht hochgeladen, Weitergaberechte vor Nutzung als öffentliches Spielasset prüfen |
 
 | Zwei Nutzer-Konzepttafeln Fahrer 1–6 und 7–12 | Vom Nutzer im Projektchat bereitgestellt; Zuordnung und sichtbare Merkmale in docs/DRIVERS.md | Nicht öffentlich hochgeladen; Rechte vor Verwendung prüfen, Textabweichung D09 vermerkt, fremde Logos nicht übernehmen |
+
+| Umweltzonen 0.0.25 | Eigenständig prozedural erzeugte farbige CylinderMesh-Markierungen | Keine externen Assets; Platzhalter, visuelle Abnahme offen |

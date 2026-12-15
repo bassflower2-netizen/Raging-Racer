@@ -50,5 +50,8 @@
 - [x] 0.0.22: typisierte Szeneninitialisierung korrigiert; vollständige Regression bestanden.
 
 - [x] 0.0.23: neun Chassis auf acht Oberflächen (72 Paare), Corrosia/Baryon/Mycelia als planare Testwerte; Regression bestanden.
-- [x] 0.0.24: vollständige 144-Paar-Matrix planarer Profile und 1728 Fahrertripel, CI ausstehend.
+- [x] 0.0.24: vollständige 144-Paar-Matrix planarer Profile und 1728 Fahrertripel, CI bestanden.
 - [ ] Echte Weltmechaniken und Spezialtraversierung, vollständiges Kampf-Rennen sowie praktische Balance separat entwickeln.
+
+- [x] 0.0.25: lokale Hitze-/Korrosionszonen und Fahrzeugresistenz, gemeinsame Schadenslogik (CI ausstehend).
+- [ ] Umweltzonen praktisch abnehmen, KI-Ausweichverhalten und weitere Weltmechaniken; vollständige Kampfrennen.

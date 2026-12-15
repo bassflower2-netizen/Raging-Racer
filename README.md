@@ -1,7 +1,7 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.24 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.25 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
@@ -40,3 +40,5 @@ Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwö
 0.0.22: alle 15 Testgruppen, Windows-Export und Upload bestanden (Run 49423974907). 0.0.23: Acid-Runner, Gravity-Titan und Spore-Stalker sowie Corrosia/Baryon/Mycelia ergänzt. 9 Chassis × 8 Oberflächen = 72 Paare, 864 spezifische Fahrertripel und 864 neutrale Basis. Alte 30 Paare unverändert. Nur planare Fahrwerte, keine echte Gravitation, Säureschäden oder Bewuchsinteraktion. CI ausstehend.
 
 0.0.23: alle 15 Testgruppen, Windows-Export und Upload bestanden (Run 49424362294). 0.0.24: Hydro-Dart, Gale-Phantom, Zero-G Striker und Pelagia/Aeolus/Selene-V/Aethelgard ergänzen die vollständige 12×12-Fahrprofilmatrix. 144 planare Paare, alle 1728 Fahrertripel individuell zusammengesetzt, vorherige 72 Paare unverändert. Kein echter Amphibien-/Schwebe-/Höhenantrieb. Keine neuen Modelle, Geometrie, Gefahrmechaniken oder Waffen. CI ausstehend.
+
+0.0.24: 15 Testgruppen, Windows-Export und Upload bestanden (Run 49424749824). 0.0.25: sichtbare Hitze-/Korrosionszonen auf Vulcanis/Corrosia, zeitabhängiger Schildverlust, fahrzeugspezifische Resistenz, separate Schadenszähler und gemeinsame Shutdown-/Schutzregeln für Spieler/KI. Siehe docs/WORLD_HAZARDS.md. Keine neue Geometrie, Lava-/Säureflüssigkeit oder Spezialtraversierung. CI ausstehend.

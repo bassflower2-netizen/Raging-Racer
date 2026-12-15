@@ -5,6 +5,7 @@ const ArcadeDrive = preload("res://scripts/arcade_drive.gd")
 const RaceInput = preload("res://scripts/race_input.gd")
 const RivalBrain = preload("res://scripts/rival_brain.gd")
 const ArcPulse = preload("res://scripts/arc_pulse.gd")
+const WorldHazards = preload("res://scripts/world_hazards.gd")
 const RivalCombat = preload("res://scripts/rival_combat.gd")
 const Catalog = preload("res://scripts/content_catalog.gd")
 const DriveProfiles = preload("res://scripts/drive_profiles.gd")
@@ -39,6 +40,8 @@ var drive := ArcadeDrive.new()
 var controls := RaceInput.new()
 var director := RaceDirector.new()
 var combat := ArcPulse.new()
+var hazards := WorldHazards.new()
+var hazard_markers: Array[MeshInstance3D] = []
 var reset_was_down: bool = false
 var impact_count: int = 0
 
@@ -96,6 +99,7 @@ func _ready() -> void:
 		rival_drives.append(ArcadeDrive.new())
 		rival_brains.append(RivalBrain.new())
 	apply_handling_profiles()
+	configure_hazards()
 	reset_player()
 	camera = Camera3D.new()
 	add_child(camera)
@@ -180,6 +184,28 @@ func apply_handling_profiles() -> void:
 		combat_profiles.append(DriverProfiles.combat(rival_driver_ids[i]))
 	combat.configure_racers(combat_profiles)
 
+func configure_hazards() -> void:
+	var ids: Array[String] = [selected_vehicle_id]
+	ids.append_array(rival_vehicle_ids)
+	hazards.configure(selected_world_id, track, ids)
+	for center in hazards.centers:
+		var marker := MeshInstance3D.new()
+		var mesh := CylinderMesh.new()
+		mesh.top_radius = WorldHazards.RADIUS
+		mesh.bottom_radius = WorldHazards.RADIUS
+		mesh.height = 0.035
+		var material := StandardMaterial3D.new()
+		material.albedo_color = hazards.tint()
+		material.emission_enabled = true
+		material.emission = hazards.tint()
+		material.emission_energy_multiplier = 0.45
+		mesh.material = material
+		marker.mesh = mesh
+		marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(marker)
+		marker.position = center + Vector3.UP * 0.10
+		hazard_markers.append(marker)
+
 func reset_player() -> void:
 	player.position = track[0] + Vector3.UP * 0.12
 	var tangent := track[1] - track[0]
@@ -190,6 +216,7 @@ func reset_player() -> void:
 	for i in range(rivals.size()):
 		place_rival_on_grid(i)
 	combat.reset(1 + rivals.size())
+	hazards.reset()
 	sync_combat_status()
 
 func place_rival_on_grid(i: int) -> void:
@@ -265,6 +292,11 @@ func step_combat(delta: float, fire: bool) -> void:
 	bodies.append_array(rivals)
 	var space := get_world_3d().direct_space_state
 	combat.advance(delta, space, bodies)
+	if hazards.active():
+		var positions: Array[Vector3] = []
+		for body in bodies:
+			positions.append(body.position)
+		hazards.step(delta, positions, combat)
 	sync_combat_status()
 	if fire and not combat.is_disabled(0):
 		var forward := drive.forward()
@@ -357,10 +389,12 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.24\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.25\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
 	if ai_combat_enabled:
 		hud.text += "\nShots: you %d | rivals %d / %d / %d" % [combat.fired_by[0], combat.fired_by[1], combat.fired_by[2], combat.fired_by[3]]
+	if hazards.active():
+		hud.text += "\n%s zones: %s | Environment damage: %d | Rate: %.1f/s" % [hazards.label(), "EXPOSED" if hazards.inside[0] else "CLEAR", hazards.damage_taken[0], hazards.rate_for(selected_vehicle_id)]
 	hud.text += "\nRival shields: %d / %d / %d" % [combat.shields[1], combat.shields[2], combat.shields[3]]
 	if combat.is_disabled(0):
 		hud.text += "\nSYSTEM OFFLINE — restart in %.1fs" % combat.disabled_time[0]

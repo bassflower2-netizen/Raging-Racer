@@ -147,3 +147,8 @@
 - 0.0.23: alle 15 Testgruppen, Windows-Export und Upload bestanden (Run 49424362294).
 - V05 Hydro-Dart, V06 Gale-Phantom, V11 Zero-G Striker sowie P05/P06/P11/P12 ergänzt. Alle 144 kanonischen Paare haben planare Fahrwerte; 1728 Fahrertripel, keine neutrale Basis für gültige Auswahl. Alle vorherigen 72 Paare und 72 Fahrerwerte unverändert. Neue KI-Chassis je Welt.
 - Erweiterte Tests prüfen alle Tempodeckel und vier neue Heimatwelt-Szenen; bisherige Fallback-Tests auf direkten neutralen Start und unbekannte IDs umgestellt, da alle kanonischen Paare vorhanden sind. Menütest erwartet Wind-Planarprofil. Skill v0.1.25. CI ausstehend. Keine tatsächliche Wasserfahrt, Schweben, Windkräfte, Gravitation, neuen Modelle oder Strecken.
+
+## 0.0.25 — 2026-12-15
+- CI 49424749824 erfolgreich: 15 Testgruppen, Windows-Export/Upload.
+- Dynamische Hitze-/Korrosionszonen auf P04/P07 mit sichtbaren kreisförmigen Markierungen, zeitabhängigem Schildschaden und vorläufigen Fahrzeugresistenzen. Gemeinsamer Lifecycle, eigene Umweltzähler, kein Waffentreffer. Alle Fahrer- und Fahrprofilwerte unverändert.
+- Neue Modell-/Szenenregression, docs/WORLD_HAZARDS.md, Skill v0.1.26. CI ausstehend. KI nutzt dieselben Schäden, aber keine Ausweichlogik; keine Flüssigkeit, tatsächliche Temperatur- oder neue Streckengeometrie.

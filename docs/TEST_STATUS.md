@@ -1,4 +1,4 @@
-# Prüfstand 0.0.24
+# Prüfstand 0.0.25
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -55,3 +55,6 @@
 
 - 0.0.23: alle 15 Testgruppen, Windows-Export und Upload bestanden (Run 49424362294).
 - 0.0.24: 144 Fahrprofile und 1728 Fahrertripel statisch geprüft, alte 72 Paare unverändert. Laufzeitregression, Export und praktische Balance noch ausstehend. Keine echte Spezialtraversierung, neue Strecken oder Modelle.
+
+- 0.0.24: CI 49424749824 erfolgreich, 15 Testgruppen und Windows-Export/Upload bestanden.
+- 0.0.25: Umweltzonen, Resistenz, Zeitakkumulation, gemeinsame Shutdown-Logik und separate Zähler statisch geprüft; neue Modell-/Szenenregression ausstehend. Keine visuelle Abnahme, vollständigen Kampfrennen oder KI-Ausweichprüfung.

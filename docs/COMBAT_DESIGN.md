@@ -46,3 +46,5 @@ Offensive, Waffenstärke und Defensive aus docs/DRIVERS.md gelten dauerhaft auf 
 0.0.19: individual driver-based Arc-Pulse interval, rounded damage and shield capacity are implemented for all racers. Each racer has its own cooldown; a shot stores damage at launch. Recovery restores individual capacity. Direct neutral test uses original values. AI firing decisions are not implemented, only the shared per-racer API. New regression pending.
 
 0.0.20: autonomous prototype AI uses the same forward Arc Pulse and per-driver parameters. First contact along the forward line within 20 game metres must be an eligible racer, including another rival; no steering correction or target lock. Protected, offline or finished targets block the shot decision. No autonomous firing in the neutral direct fixture. The range for AI decisions is a provisional game design parameter; full combat race testing and vehicle-specific equipment remain open.
+
+0.0.25: environmental shield drain uses the common damage and shutdown path but does not increment weapon-hit counters. Driver defense remains capacity-only. Protection applies to both. See WORLD_HAZARDS.md.
