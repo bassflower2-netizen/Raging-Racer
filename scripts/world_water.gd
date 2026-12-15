@@ -6,7 +6,7 @@ const RADIUS: float = 6.0
 const WADE: Array[float] = [0.48, 0.55, 0.75, 0.55, 0.80]
 const JET: Array[float] = [0.95, 0.95, 0.85, 0.90, 0.95]
 const SEALED: Array[float] = [0.68, 0.70, 0.80, 0.72, 0.88]
-const HOVER_PROXY: Array[float] = [0.80, 0.80, 0.85, 0.80, 0.90]
+const HOVER_WATER: Array[float] = [0.80, 0.80, 0.85, 0.80, 0.90]
 var centers: Array[Vector3] = []
 var vehicle_ids: Array[String] = []
 var in_water: Array[bool] = []
@@ -43,14 +43,18 @@ func factors(vehicle_id: String) -> Array[float]:
 		"V03", "V07":
 			return SEALED.duplicate()
 		"V06":
-			return HOVER_PROXY.duplicate()
+			return HOVER_WATER.duplicate()
 		_:
 			return WADE.duplicate()
 
 func mode(id: int) -> String:
 	if id < 0 or id >= in_water.size() or not in_water[id]:
 		return "LAND"
-	return "WATER JET" if vehicle_ids[id] == "V05" else "SHALLOW WATER"
+	if vehicle_ids[id] == "V05":
+		return "WATER JET"
+	if vehicle_ids[id] == "V06":
+		return "HOVER WATER"
+	return "SHALLOW WATER"
 
 ## Temporarily scale the already composed chassis/world/driver values.
 ## Restore the baseline before returning, so no cumulative modifier or reset leak.

@@ -1,4 +1,4 @@
-# Prüfstand 0.0.28
+# Prüfstand 0.0.29
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -67,3 +67,6 @@
 
 - 0.0.27: CI 49426223360 erfolgreich, 18 Testgruppen und Windows-Export/Upload bestanden.
 - 0.0.28: Flachwasserlogik, unveränderte Basisparameter und gemeinsame Motoranbindung statisch geprüft; neue Regression/Export ausstehend. Keine praktische Balance, visuelle Abnahme, Tiefwasserfahrt oder Auftrieb.
+
+- 0.0.28: CI 49426777046 erfolgreich, 19 Testgruppen und Windows-Export/Upload bestanden.
+- 0.0.29: Höhenregler, exklusiver Vertikalmodus und Szenenanbindung statisch geprüft; Laufzeitregression/Export ausstehend. Kein Nachweis freier Flugbewegungen, Abgrundtraversierung, vollständiger Rennen oder praktischer Balance.

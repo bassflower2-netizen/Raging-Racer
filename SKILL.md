@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.29
+# GameBlamer Game Developer Skill v0.1.30
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -148,3 +148,7 @@
 ## Flachwasser und Antriebswechsel
 - Lokale Wasserzonen auf P05; alle Chassis können flache Abschnitte passieren. Hydro-Dart erhält expliziten Wasserstrahlmodus, nicht alle Fahrzeuge fiktiv schwimmfähig machen. Vorläufige situative Faktoren auf bereits komponierte Basiswerte anwenden; nach Motorschritt sofort wiederherstellen, kein Stapeln oder Reset-Leak. Tempoübergänge mit begrenzter Verzögerung statt sofortigem Snap; bestehende Sweep-Kollisionen und Tore erhalten.
 - Eintritt, Austritt, erneuten Eintritt, KI, Countdown/Finish/Offline, Reset, unveränderte Basis und nicht betroffene Welten testen. Keine echte Flüssigkeit, Auftrieb, einziehbare Radmodelle, Tiefwassertraversierung oder fertige Antigravitation behaupten. KI nutzt denselben Motorpfad, noch keine spezielle Wasserroutenplanung.
+
+## Chassisgebundene Antigravitation
+- V06-Schweberegler an Fahrzeug-ID binden, nicht Fahrer oder Heimatwelt. Begrenztes Y-Ziel und Änderungsrate, vertikaler Sweep, tatsächliche Körperposition als Zustand. Exklusiver Vertikalmodus statt zusätzlicher Sprungimpulse; horizontale Motorwerte, Sweeps und Tore unverändert. Kein Überqueren von Abgründen oder Leitplanken, keine freie Flugphysik oder Geländeabtastung behaupten.
+- Countdown, Finish und Offline frieren Bewegung; Reset erdet, Wiederanlauf setzt Regler fort. Spieler/KI gleiche Regeln. Alle zwölf Weltprofile mathematisch und ausgewählte Szenen mit fremden Fahrern, Wasser, Baryon, Selene-V, Barriere, Neutralstart und Reset prüfen. Vorläufige Höhenwerte dokumentieren; tatsächliche Schwebestrecken und 3D-Modell separat.

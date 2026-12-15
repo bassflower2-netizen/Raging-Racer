@@ -62,5 +62,8 @@
 - [x] 0.0.27: begrenzte Sprung- und Schwerkraftmechanik Baryon/Selene-V (CI bestanden).
 - [ ] Echte Spezialtraversierung, Rampen, vertikale Kollisionssweeps und weitere Umweltmechaniken separat entwickeln.
 
-- [x] 0.0.28: Flachwasserpassagen Pelagia und Hydro-Dart-Wasserstrahlmodus (CI ausstehend).
+- [x] 0.0.28: Flachwasserpassagen Pelagia und Hydro-Dart-Wasserstrahlmodus (CI bestanden).
 - [ ] Tiefwasser/Auftrieb, echte Antigravitation, übrige dynamische Welteffekte, individuelle Bewaffnung und komplette Kampfrunden.
+
+- [x] 0.0.29: chassisgebundener Antigrav-Höhenregler V06, begrenzte vertikale Bewegung (CI ausstehend).
+- [ ] Weitere dynamische Welteffekte: Eis, Sand, Schlamm, Dschungel, Canyon und Stadt. Vollständige Spezialtraversierung und individuelle Waffen separat.

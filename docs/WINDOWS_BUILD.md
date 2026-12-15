@@ -45,3 +45,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.27: purple jump-zone markers on Baryon and Selene-V trigger bounded jumps at driving speed. Different gravity and specialist stabilization; HUD shows height and jump/landing counts. Same horizontal collision sweeps and race gates. No free flight, actual ramp meshes, or changed controls. New CI pending.
 
 0.0.28: two blue shallow-water sections on Pelagia. Hydro-Dart automatically uses a water-jet handling mode; other vehicles wade through with additional resistance. Same controls, collisions and race gates. No buoyancy, deep water or wheel retraction models. HUD shows mode and entries. New CI pending.
+
+0.0.29: Gale-Phantom rises automatically after countdown, on all worlds and with any driver. Baryon has a lower hover height. HUD indicates ANTIGRAV; shallow water uses HOVER WATER mode. Existing track boundaries remain. No free flight, gap crossing, final models or control changes. New CI pending.

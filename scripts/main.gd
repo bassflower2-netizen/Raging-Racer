@@ -9,6 +9,7 @@ const WorldHazards = preload("res://scripts/world_hazards.gd")
 const WorldWind = preload("res://scripts/world_wind.gd")
 const WorldGravity = preload("res://scripts/world_gravity.gd")
 const WorldWater = preload("res://scripts/world_water.gd")
+const HoverDrive = preload("res://scripts/hover_drive.gd")
 const RivalCombat = preload("res://scripts/rival_combat.gd")
 const Catalog = preload("res://scripts/content_catalog.gd")
 const DriveProfiles = preload("res://scripts/drive_profiles.gd")
@@ -47,6 +48,7 @@ var hazards := WorldHazards.new()
 var wind := WorldWind.new()
 var gravity := WorldGravity.new()
 var water := WorldWater.new()
+var hover := HoverDrive.new()
 var water_markers: Array[MeshInstance3D] = []
 var jump_markers: Array[MeshInstance3D] = []
 var wind_markers: Array[MeshInstance3D] = []
@@ -112,6 +114,7 @@ func _ready() -> void:
 	configure_wind()
 	configure_gravity()
 	configure_water()
+	configure_hover()
 	reset_player()
 	camera = Camera3D.new()
 	add_child(camera)
@@ -243,6 +246,13 @@ func configure_gravity() -> void:
 		jump_markers.append(marker)
 
 func apply_height(id: int, body: CharacterBody3D, motor: ArcadeDrive, delta: float) -> void:
+	if hover.enabled_for(id):
+		# Hover mode owns Y; do not stack the ramp impulse on top of it.
+		# Sweep vertically and use the actual resulting body position next tick.
+		var dy := hover.next_y(id, body.position.y, delta) - body.position.y
+		if not is_zero_approx(dy):
+			body.move_and_collide(Vector3(0, dy, 0))
+		return
 	if not gravity.active():
 		return
 	# Keep the horizontal collision sweep at the current height. Both hulls
@@ -269,6 +279,11 @@ func configure_water() -> void:
 		add_child(marker)
 		marker.position = center + Vector3.UP * 0.10
 		water_markers.append(marker)
+
+func configure_hover() -> void:
+	var ids: Array[String] = [selected_vehicle_id]
+	ids.append_array(rival_vehicle_ids)
+	hover.configure(selected_world_id, ids)
 
 func reset_player() -> void:
 	player.position = track[0] + Vector3.UP * 0.12
@@ -463,10 +478,12 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.28\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.29\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
 	if ai_combat_enabled:
 		hud.text += "\nShots: you %d | rivals %d / %d / %d" % [combat.fired_by[0], combat.fired_by[1], combat.fired_by[2], combat.fired_by[3]]
+	if hover.enabled_for(0):
+		hud.text += "\nANTIGRAV | Height: %.2fm / %.2fm" % [maxf(0.0, player.position.y - HoverDrive.GROUND_Y), hover.target_height(0)]
 	if water.active():
 		hud.text += "\nPelagia: %s | Water entries: %d | Wet speed factor: %.0f%%" % [water.mode(0), water.entries[0], water.factors(selected_vehicle_id)[0] * 100.0]
 	if gravity.active():
