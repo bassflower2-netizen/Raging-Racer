@@ -299,3 +299,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.54 — 2026-12-15
 - 0.0.53 CI 49448213714 bestanden.
 - Persistenter Fahrzeugbesitz und atomarer Kaufbaustein; Startvalidierung prüft Besitz. Save-Schema 2 mit Migration von Schema 1 auf bisheriges Starterfahrzeug V01. Tests für Besitz, Kauf, Budget, Migration und ungültige Daten. Kaufpreise im Test sind keine Balanceentscheidung. Händlerfreigabe und Fahrzeugwahl im Menü noch nicht angebunden. CI offen.
+
+## 0.0.55 — 2026-12-15
+- 0.0.54 CI 49448627300 bestanden.
+- Zentraler Testhändler: V02 erst nach P01-Qualifikation, vorläufig 100 Credits. Kauf auf Zustandskopie, Veröffentlichung erst nach erfolgreichem Save; Fehler und Doppelkäufe ohne Abbuchung. Regression für Angebot, Kauf und Persistenz. Preis nicht final, sichtbares Händlermenü und Fahrzeugwahl offen. CI ausstehend.

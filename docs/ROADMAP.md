@@ -136,5 +136,7 @@
 
 - [x] 0.0.53: Controller-Navigation im Testkarrieremenü (CI bestanden).
 
-- [x] 0.0.54: persistenter Fahrzeugbesitz und Kauf-Domänenbaustein (CI offen).
+- [x] 0.0.54: persistenter Fahrzeugbesitz und Kauf-Domänenbaustein (CI bestanden).
 - [ ] Händlerangebot und Kauf-/Fahrzeugwahl im Karrieremenü.
+
+- [x] 0.0.55: qualifikationsgebundenes Händlerangebot und persistenter Kauf (CI offen).

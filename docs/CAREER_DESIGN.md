@@ -69,3 +69,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.53: View/F8 öffnet Karriere; Controller-Navigation mit D-Pad/Stick, A, Start und View-Rückweg. Hardwareabnahme ausstehend.
 
 0.0.54: Schema 2 speichert Fahrzeugbesitz, Schema 1 migriert auf V01. Kauf-Domänenbaustein validiert ID, Nichtbesitz und Budget; Händlerangebot und Preisvalidierung müssen vor UI-Anbindung ergänzt werden. Keine endgültigen Preise.
+
+0.0.55: vorläufiges Testangebot V02 für 100 Credits nach P01-Qualifikation. Persistenter Kauf über CareerAccess, Zustandskopie bei Schreibfehler unveröffentlicht. Keine finale Preisentscheidung; UI offen.

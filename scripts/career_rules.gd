@@ -15,3 +15,17 @@ static func unlocked_worlds(progress: Progress) -> Array[String]:
 
 static func can_start(progress: Progress, driver: String, vehicle: String, world: String) -> bool:
 	return progress != null and not Drivers.driver(driver).is_empty() and progress.owns_vehicle(vehicle) and world in unlocked_worlds(progress) and not Catalog.assess(vehicle, world).is_empty()
+
+# Provisional test offer; price is not final balance.
+const TEST_V02_PRICE: int = 100
+
+static func dealer_price(progress: Progress, vehicle: String) -> int:
+	if progress == null or progress.owns_vehicle(vehicle):
+		return 0
+	if vehicle == "V02" and NEXT_WORLD in unlocked_worlds(progress):
+		return TEST_V02_PRICE
+	return 0
+
+static func buy_vehicle(progress: Progress, vehicle: String) -> bool:
+	var price := dealer_price(progress, vehicle)
+	return price > 0 and progress.purchase_vehicle(vehicle, price)

@@ -1,5 +1,6 @@
 extends RefCounted
 ## Entry-state controller for a future career menu. Never starts a race.
+const Rules = preload("res://scripts/career_rules.gd")
 const Save = preload("res://scripts/career_save.gd")
 const Progress = preload("res://scripts/career_progress.gd")
 enum Status { MISSING, READY, RECOVERABLE, BLOCKED }
@@ -51,4 +52,19 @@ func recover_career() -> bool:
 		return false
 	progress = candidate
 	status = Status.READY
+	return true
+
+## Stage purchase on a copy; publish only after successful persistence.
+func buy_vehicle(vehicle: String) -> bool:
+	if progress == null:
+		last_error = ERR_UNCONFIGURED
+		return false
+	var candidate := Progress.new()
+	if not candidate.restore_snapshot(progress.snapshot()) or not Rules.buy_vehicle(candidate, vehicle):
+		last_error = ERR_INVALID_PARAMETER
+		return false
+	last_error = Save.save_progress(candidate, path)
+	if last_error != OK:
+		return false
+	progress = candidate
 	return true

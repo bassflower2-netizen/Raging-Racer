@@ -254,6 +254,31 @@ func run_tests() -> void:
 	invalid_owned["owned_vehicles"] = ["V01", "V01"]
 	check(not garage_copy.restore_snapshot(invalid_owned), "duplicate ownership rejected")
 	check(garage_copy.total_credits() == 20 and garage_copy.owned_vehicles() == ["V01"], "invalid ownership leaves state intact")
+	var dealer := Access.new()
+	dealer.path = save_path + ".dealer"
+	check(dealer.create_career(), "dealer career created")
+	var earnings := Ledger.new()
+	check(earnings.begin("dealer-income", "P01", Ledger.Mode.CAREER, 4), "dealer income begins")
+	check(earnings.record_value_pickup("dealer-value", "value", 0, 150), "dealer income pickup")
+	check(earnings.finish(1, true) and dealer.progress.post_result(earnings), "dealer income settled")
+	check(not dealer.buy_vehicle("V02"), "dealer unavailable before qualification")
+	for i in range(4):
+		check(dealer.progress.post_result(completed("dealer-win-%d" % i, "P01", 1)), "dealer qualification")
+	check(Rules.dealer_price(dealer.progress, "V02") == Rules.TEST_V02_PRICE, "qualified offer")
+	check(not dealer.buy_vehicle("V03"), "unlisted vehicle denied")
+	check(Save.save_progress(dealer.progress, dealer.path) == OK, "persist income")
+	var blocked_file := FileAccess.open(dealer.path, FileAccess.WRITE)
+	blocked_file.store_8(42)
+	blocked_file.close()
+	check(not dealer.buy_vehicle("V02") and dealer.progress.total_credits() == 150 and not dealer.progress.owns_vehicle("V02"), "failed purchase save leaves live state unchanged")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(dealer.path))
+	check(dealer.buy_vehicle("V02") and dealer.progress.total_credits() == 50, "dealer purchase persisted")
+	check(not dealer.buy_vehicle("V02") and dealer.progress.total_credits() == 50, "dealer duplicate denied")
+	var buyer := Progress.new()
+	check(Save.load_progress(buyer, dealer.path) == OK and buyer.owns_vehicle("V02") and buyer.total_credits() == 50, "dealer ownership and debit on disk")
+	for suffix in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(dealer.path + suffix):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(dealer.path + suffix))
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)
