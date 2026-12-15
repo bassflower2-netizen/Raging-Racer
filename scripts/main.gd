@@ -5,6 +5,10 @@ const ArcadeDrive = preload("res://scripts/arcade_drive.gd")
 const RaceInput = preload("res://scripts/race_input.gd")
 const RivalBrain = preload("res://scripts/rival_brain.gd")
 const ArcPulse = preload("res://scripts/arc_pulse.gd")
+const RaceLedger = preload("res://scripts/race_ledger.gd")
+const CareerPoints = preload("res://scripts/career_points.gd")
+# Provisional credit amount, not a final economy value.
+const DESTRUCTION_CREDITS: int = 20
 const WorldHazards = preload("res://scripts/world_hazards.gd")
 const WorldWind = preload("res://scripts/world_wind.gd")
 const WorldGravity = preload("res://scripts/world_gravity.gd")
@@ -45,6 +49,9 @@ var drive := ArcadeDrive.new()
 var controls := RaceInput.new()
 var director := RaceDirector.new()
 var combat := ArcPulse.new()
+var ledger := RaceLedger.new()
+var attempt_number: int = 0
+var respawn_positions: Dictionary = {}
 var hazards := WorldHazards.new()
 var wind := WorldWind.new()
 var gravity := WorldGravity.new()
@@ -113,6 +120,8 @@ func _ready() -> void:
 		rival_drives.append(ArcadeDrive.new())
 		rival_brains.append(RivalBrain.new())
 	apply_handling_profiles()
+	combat.rapid_opponent_respawn = not selected_world_id.is_empty()
+	combat.vehicle_destroyed.connect(on_vehicle_destroyed)
 	configure_hazards()
 	configure_wind()
 	configure_gravity()
@@ -335,6 +344,12 @@ func reset_player() -> void:
 	for i in range(rivals.size()):
 		place_rival_on_grid(i)
 	combat.reset(1 + rivals.size())
+	respawn_positions.clear()
+	ledger.abandon()
+	ledger = RaceLedger.new()
+	attempt_number += 1
+	if not selected_world_id.is_empty():
+		ledger.begin("%d:%d" % [get_instance_id(), attempt_number], selected_world_id, RaceLedger.Mode.DEVELOPMENT, 1 + rivals.size())
 	hazards.reset()
 	gravity.reset()
 	water.reset()
@@ -409,6 +424,9 @@ func step_race(delta: float, command: RaceInput.Command) -> void:
 		step_combat(delta, command.fire)
 	else:
 		combat.clear_shots()
+		var rank := director.finish_order.find(0) + 1
+		if rank > 0:
+			ledger.finish(rank, true)
 	update_camera(delta)
 	update_hud()
 
@@ -439,10 +457,27 @@ func step_combat(delta: float, fire: bool) -> void:
 			if target >= 0 and not director.entries[target].finished:
 				combat.try_fire(self, rivals[i], aim, i + 1)
 
+func on_vehicle_destroyed(attacker: int, target: int, life_id: int, cause: String) -> void:
+	if target > 0 and combat.rapid_opponent_respawn:
+		respawn_positions[target] = rivals[target - 1].position
+	if director.phase != RaceDirector.Phase.RUNNING or director.entries[target].finished:
+		return
+	ledger.record_destruction("kill:%d:%d" % [target, life_id], attacker, target, life_id, DESTRUCTION_CREDITS, true, cause)
+
 func sync_combat_status() -> void:
 	for id in range(shutdown_markers.size()):
 		var disabled := combat.is_disabled(id)
 		shutdown_markers[id].visible = disabled
+		if id > 0 and combat.rapid_opponent_respawn:
+			var body := rivals[id - 1]
+			if not disabled and respawn_positions.has(id):
+				body.position = respawn_positions[id]
+				respawn_positions.erase(id)
+			# Keep the collision hull as an occupied wreck/respawn reservation.
+			# The orange marker is the placeholder wreck, not an explosion model.
+			for child in body.get_children():
+				if child is MeshInstance3D and child != shutdown_markers[id]:
+					child.visible = not disabled
 		if disabled:
 			var motor: ArcadeDrive = drive if id == 0 else rival_drives[id - 1]
 			motor.velocity = Vector2.ZERO
@@ -522,8 +557,10 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.38\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.39\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | %s: %s | Hits: %d" % [combat.shields[0], combat.weapon_name(0), "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
+	if not selected_world_id.is_empty():
+		hud.text += "\nRace credits (test): %d | Rivals: %d / %d / %d" % [ledger.credits_for(0), ledger.credits_for(1), ledger.credits_for(2), ledger.credits_for(3)]
 	if ai_combat_enabled:
 		hud.text += "\nShots: you %d | rivals %d / %d / %d" % [combat.fired_by[0], combat.fired_by[1], combat.fired_by[2], combat.fired_by[3]]
 	if terrain.active():
@@ -570,5 +607,7 @@ func update_hud() -> void:
 		hud.text += "\nSTART IN %d" % ceili(director.remaining)
 	elif director.phase == RaceDirector.Phase.PLAYER_FINISHED:
 		hud.text += "\nFINISH — Position %d/4 — R / Start to race again" % rank
+		if not selected_world_id.is_empty():
+			hud.text += "\nCareer points preview: %d (development only)" % CareerPoints.for_rank(rank)
 	elif director.elapsed < 1.0:
 		hud.text += "\nGO!"

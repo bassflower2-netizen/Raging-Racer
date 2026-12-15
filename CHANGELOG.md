@@ -228,3 +228,8 @@ CI 49431812965 scheiterte ausschließlich in der neuen Soundtrack-Suite: ungült
 
 ### 0.0.38 — Testkorrektur
 Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: Typinferenz bei Zugriff auf untypisiertes Array-Literal. Expliziter int-Typ; keine Änderung an Punkte-, Credit- oder Rennlogik. Erneute CI ausstehend.
+
+## 0.0.39 — 2026-12-15
+- 0.0.38: 28 Testgruppen und Windows-Export/Upload bestanden (Run 49434775598).
+- Projektilbesitzer per Index/RID, bestätigte Fahrzeugzerstörung als Event; 20 vorläufige Testcredits je gegnerischem Leben, gemeinsame Spieler-/KI-Logik, Umwelt nicht gutgeschrieben. Neues Ledger je Versuch, kein Karrierezugriff; HUD Credit- und Rangpunkte-Vorschau.
+- Gewählte Rennen: Gegner nach 1s an identischer Position, Fahrzeugmesh verborgen und orange Markierung sichtbar; Kollision reserviert Platz. Spieler 2,5s, Schutz 1s, neutraler Testfixture unverändert. Keine Torfortschrittsgutschrift; Rundungsschutz. Neue Regression, Skill v0.1.42. CI offen, keine Pickups, Ladungen, Karriere-UI, Save oder fertigen Explosionseffekte.

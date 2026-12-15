@@ -63,3 +63,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.36: direct previous/next mouse buttons beside all three pickers; controller controls unchanged. F2 toggles local menu diagnostics (connected gamepads, latest button/axis event, selected IDs, launch status). F5 still starts directly. On failure capture a screenshot with F2 enabled. Launch request logged locally. CI pending, physical hardware verification still needed.
 
 0.0.37: optional local Music folder beside RagingRacer.exe. Copy MP3 files there and restart, no fixed number or new build. Music continues across garage/race; F6 next song, F7 mute/unmute. Missing folder is silent. Six GameBlamer songs in separate private ZIP, not in public artifact. CI and real audio/controller verification pending.
+
+0.0.39: selected races show temporary test credits for confirmed opponent destruction (20 provisional credits each). Opponent returns after 1 second at the same location; orange solid wreck placeholder during downtime. Player still 2.5 seconds, existing 1-second protection. No career wallet/save, pickups or ammo limits yet. Finish shows placement points preview only. CI pending.

@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.41
+# GameBlamer Game Developer Skill v0.1.42
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -197,3 +197,7 @@
 - CareerPoints: verbindlich 10/9/8/0, vorläufige Schwelle 50. RaceLedger genau eine Attempt-ID, bestätigte gegnerische Zerstörung je Ziel/Leben oder Wert-Pickup-ID einmalig; Credits je Racer, keine Rang-Credits. CareerProgress akzeptiert nur abgeschlossene Karriere-Ledger und verbucht Race-ID einmalig; je Welt separates Punktekonto, Credits getrennt, kein negatives Budget. Abbruchregel vorläufig keine Auszahlung. Isoliert, keine tatsächliche Renn-/UI-/Save-Anbindung, keine behauptete fertige Karriere. Neue Regression.
 
 - GDScript: bei Zugriff auf untypisierte Array-/Dictionary-Literale keine :=-Typinferenz verwenden. Zieltyp explizit deklarieren bzw. konvertieren. Parserfehler vor Feature-Erweiterung korrigieren.
+
+## Abschussattribution und Respawn 0.0.39
+- Nur aktiver->zerstörter Zustand emit vehicle_destroyed; Projektil speichert Besitzer-RID und Index, bei Kontakt überprüfen. Ledger dedupliziert Ziel/Leben und Events, keine Umwelt-/Selbst-/unbestätigte Zerstörungscredits. Vorläufig 20 pro Zerstörung im Entwicklungsledger, kein Karrierezugriff. Reset tauscht Ledger aus und versiegelt vorherigen Versuch. Ende friert ab, Punkte nur Vorschau 10/9/8/0.
+- Gewählte Rennen: Gegner 1s Offline-Zeit, gespeicherte genaue Position, Mesh verborgen, orange Wrackmarkierung und fester Collider reservieren Spawn; keine Bewegung/Torfortschritt, vorhandener 1s-Schutz. Spieler 2,5s bis Nutzerentscheidung, neutraler Direktfixture unverändert. Rundungsgrenze 1e-8 bei Recovery, Test 60*1/60. Kein finaler Zerstörungseffekt oder freies Ghosting. Tests für tatsächliche Sweeps Spieler/KI, Umwelt, Offline, Schutz, neue Leben, genaue Position/Timing, Countdown/Finish/Reset und Modustrennung. Hardwareabnahme weiter offen.

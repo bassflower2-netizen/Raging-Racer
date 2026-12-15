@@ -43,3 +43,5 @@ Stand 2026-12-15. Verbindliche Nutzeranforderungen und vorläufige eigene Design
 Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationsschwellen, Preise und Upgradestufen, Strecken/Rennen je Planet, Schwierigkeitskurve, Fahrerwechsel, endgültige Multiplayer-Regeln. Dies sind keine freigegebenen Zahlen/Regeln. Keine Laufzeitänderung in diesem Design-Commit.
 
 0.0.38: isolierte Punkte-, Ledger- und In-Memory-Fortschrittslogik implementiert; noch keine Anbindung an echte Rennergebnisse, Karriere-UI, Weltfreischaltung, Fahrzeugbesitz oder Save.
+
+0.0.39: tatsächliche Zerstörungen speisen das DEVELOPMENT-Rennledger, HUD zeigt vorläufige Testcredits und Platzierungspunkte-Vorschau. Kein CareerState-Settlement oder Spielstand. Modustrennung bleibt gewahrt.

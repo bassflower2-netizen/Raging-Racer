@@ -60,3 +60,5 @@ Offensiv-, Defensiv- und Heckausrüstung werden später progressive Händler-/Up
 
 ## Neue verbindliche Lifecycle- und Ladungsanforderungen
 Gegner-Respawn nach genau 1s aktiver Rennzeit am Zerstörungsort, ersetzt bisherigen 2,5s-Shutdown im Zielumfang. Bestehender Code unverändert. Abschuss-Credits mit eindeutiger Verursacherzuordnung; keine Karrierepunkte für Abschüsse. Zufällig platzierte Reparatur- und Waffenauflade-Pickups je Rennen; begrenzte Waffenladungen als vorgesehene Mechanik, konkrete Kapazitäten und Nachladeeffekte offen. Spieler-Respawn, Schutzdauer und Zustand bei Rückkehr noch nicht festgelegt. Siehe docs/RACE_REWARDS_AND_PICKUPS.md.
+
+0.0.39: Gegner in ausgewählten Rennen genau 1s Offline, anschließende Wiederkehr am gespeicherten Ort mit vollem Schild und bisherigem 1s-Schutz. Orange solid reservierter Wrackplatzhalter, kein finales Explosionsmodell. Spieler/neutraler Fixture 2,5s unverändert. Projektil-Verursacherzuordnung per Index und RID, vorläufige Testcredits 20 pro bestätigtem gegnerischem Leben; keine Umwelt- oder Treffercredits. CI offen.

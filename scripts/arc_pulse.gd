@@ -6,6 +6,10 @@ const COOLDOWN: float = 0.6
 const MAX_SHIELD: int = 100
 const DAMAGE: int = 18
 const DISABLE_SECONDS: float = 2.5
+const OPPONENT_RESPAWN_SECONDS: float = 1.0
+# Legacy neutral fixtures retain their original timing; selected races opt in.
+var rapid_opponent_respawn: bool = false
+signal vehicle_destroyed(attacker: int, target: int, life_id: int, cause: String)
 const PROTECTION_SECONDS: float = 1.0
 const HIT_MASK: int = 3
 var shields: Array[int] = []
@@ -25,6 +29,7 @@ class Shot:
 	var position: Vector3
 	var direction: Vector3
 	var owner: RID
+	var attacker: int = -1
 	var damage: int = DAMAGE
 	var remaining: float = RANGE
 	var speed: float = SPEED
@@ -103,22 +108,23 @@ func is_disabled(index: int) -> bool:
 func is_protected(index: int) -> bool:
 	return index >= 0 and index < protection_time.size() and protection_time[index] > 0.0
 
-func apply_hit(index: int, damage: int = DAMAGE) -> void:
-	if apply_damage(index, damage) > 0:
+func apply_hit(index: int, damage: int = DAMAGE, attacker: int = -1) -> void:
+	if apply_damage(index, damage, attacker, "weapon") > 0:
 		hits += 1
 
 func apply_environment_damage(index: int, damage: int) -> int:
 	# Environmental damage is not a weapon hit.
 	return apply_damage(index, damage)
 
-func apply_damage(index: int, damage: int) -> int:
+func apply_damage(index: int, damage: int, attacker: int = -1, cause: String = "environment") -> int:
 	if index < 0 or index >= shields.size() or damage <= 0 or is_disabled(index) or is_protected(index):
 		return 0
 	var previous := shields[index]
 	shields[index] = maxi(0, previous - damage)
 	if shields[index] == 0:
-		disabled_time[index] = DISABLE_SECONDS
+		disabled_time[index] = OPPONENT_RESPAWN_SECONDS if rapid_opponent_respawn and index > 0 else DISABLE_SECONDS
 		shutdowns[index] += 1
+		vehicle_destroyed.emit(attacker, index, shutdowns[index], cause)
 	return previous - shields[index]
 
 ## Advance race-time only. Excess time beyond restart consumes protection.
@@ -132,7 +138,8 @@ func advance_recovery(delta: float) -> void:
 			var used := minf(remaining, disabled_time[i])
 			disabled_time[i] = maxf(0.0, disabled_time[i] - used)
 			remaining -= used
-			if disabled_time[i] <= 0.0:
+			if disabled_time[i] <= 0.00000001:
+				disabled_time[i] = 0.0
 				shields[i] = shield_cap(i)
 				protection_time[i] = PROTECTION_SECONDS
 		protection_time[i] = maxf(0.0, protection_time[i] - remaining)
@@ -157,6 +164,7 @@ func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3, racer_i
 	shot.position = shot_origin(source)
 	shot.direction = flat.normalized()
 	shot.owner = source.get_rid()
+	shot.attacker = racer_index
 	shot.damage = shot_damage(racer_index)
 	shot.speed = shot_speed(racer_index)
 	shot.remaining = shot_range(racer_index)
@@ -209,7 +217,10 @@ func advance(delta: float, space: PhysicsDirectSpaceState3D, bodies: Array[Chara
 			var collider: Object = contact.get("collider")
 			for id in range(bodies.size()):
 				if bodies[id] == collider and bodies[id].get_rid() != shot.owner:
-					apply_hit(id, shot.damage)
+					var attacker := -1
+					if shot.attacker >= 0 and shot.attacker < bodies.size() and bodies[shot.attacker].get_rid() == shot.owner:
+						attacker = shot.attacker
+					apply_hit(id, shot.damage, attacker)
 					break
 			remove_visual(shot)
 			shots.remove_at(i)

@@ -26,3 +26,5 @@ Stand 2026-12-15. Verbindliche Nutzerregeln und vorläufige eigene Ausgestaltung
 - Reihenfolge: isolierte Punkte-/Ledgerlogik, Abschussattribution und Respawn, Pickup-Verteilung/Abholung, Ladungssystem, Ergebnis-/Save-Anbindung, Garage/Shop/Balance. Keine Laufzeitänderung in diesem Design-Commit.
 
 0.0.38: Punkte und getrennte Credits in isoliertem Ledger/In-Memory-Fortschritt; bestätigte Events müssen später von der Rennsimulation geliefert werden. Keine realen Pickups, Abschussattribution oder Respawn-Änderung in dieser Iteration.
+
+0.0.39: tatsächliche Abschussattribution in gewählten Entwicklungsrennen, vorläufig 20 Credits je bestätigter gegnerischer Zerstörung, pro Ziel/Leben einmalig, keine Umweltcredits, kein Karriere-Settlement. Gegner 1s am gespeicherten Zerstörungsort, feste Wrack-Kollision reserviert Platz; orange Marker statt fertigem Effekt, Fahrzeugmesh verborgen. Spieler/neutral behalten 2,5s, Schutz 1s bis weiterer Entscheidung. Ledger schließt bei Finish, Reset ersetzt es; HUD Testcredits und Punkte-Vorschau. Pickups, begrenzte Ladungen, Karriere-Kontext, dauerhafte Save-/Ökonomieanbindung und vollständiger Event-Audit offen. CI ausstehend.
