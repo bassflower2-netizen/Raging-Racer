@@ -117,5 +117,8 @@
 - [x] 0.0.45: validierter versionierter Karriere-Snapshot (CI bestanden).
 - [ ] Snapshot-Dateispeicherung mit sicherer Wiederherstellung.
 
-- [x] 0.0.46: lokaler Save-/Load-Baustein mit Backup (CI offen).
+- [x] 0.0.46: lokaler Save-/Load-Baustein mit Backup (CI bestanden).
 - [ ] Automatische Speicherung, Fehleranzeige und expliziter Wiederherstellungsdialog.
+
+- [x] 0.0.47: optionaler interner Autosave nach Finish und Fehler-Retry (CI offen).
+- [ ] Öffentliche Karriereverwaltung mit Start-/Lade-/Wiederherstellungsdialog und Schutz aller Ausstiegspfade.

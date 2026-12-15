@@ -8,6 +8,7 @@ const ArcPulse = preload("res://scripts/arc_pulse.gd")
 const RaceLedger = preload("res://scripts/race_ledger.gd")
 const TrackPickups = preload("res://scripts/track_pickups.gd")
 const PickupStrategy = preload("res://scripts/rival_pickup_strategy.gd")
+const CareerSave = preload("res://scripts/career_save.gd")
 const CareerProgress = preload("res://scripts/career_progress.gd")
 const CareerPoints = preload("res://scripts/career_points.gd")
 # Provisional credit amount, not a final economy value.
@@ -55,6 +56,9 @@ var combat := ArcPulse.new()
 var ledger := RaceLedger.new()
 var career_progress: CareerProgress
 var career_attempt_prefix: String = ""
+var career_save_path: String = ""
+var career_save_pending: bool = false
+var career_save_error: Error = OK
 var pickups := TrackPickups.new()
 var pickup_rng := RandomNumberGenerator.new()
 var pickup_markers: Array[Node3D] = []
@@ -87,10 +91,11 @@ func configure_selection(vehicle_id: String, world_id: String, driver_id: String
 	return true
 
 ## Internal career entry point; no unrestricted career menu is exposed.
-func configure_career(vehicle_id: String, world_id: String, driver_id: String, progress: CareerProgress) -> bool:
-	if progress == null or driver_id.is_empty() or not configure_selection(vehicle_id, world_id, driver_id):
+func configure_career(vehicle_id: String, world_id: String, driver_id: String, progress: CareerProgress, save_path: String = "") -> bool:
+	if progress == null or (not save_path.is_empty() and not save_path.begins_with("user://")) or driver_id.is_empty() or not configure_selection(vehicle_id, world_id, driver_id):
 		return false
 	career_progress = progress
+	career_save_path = save_path
 	career_attempt_prefix = progress.allocate_session_id()
 	return true
 
@@ -100,7 +105,20 @@ func settle_finished_race() -> bool:
 	var rank := director.finish_order.find(0) + 1
 	if rank <= 0 or not ledger.finish(rank, true):
 		return false
-	return career_progress.post_result(ledger) if career_progress != null else false
+	if career_progress == null or not career_progress.post_result(ledger):
+		return false
+	if not career_save_path.is_empty():
+		career_save_pending = true
+		retry_career_save()
+	return true
+
+## Retry writes the same already-posted state, never the ledger again.
+func retry_career_save() -> bool:
+	if not career_save_pending:
+		return true
+	career_save_error = CareerSave.save_progress(career_progress, career_save_path)
+	career_save_pending = career_save_error != OK
+	return not career_save_pending
 
 func _ready() -> void:
 	var world := WorldEnvironment.new()
@@ -361,6 +379,8 @@ func step_motor(id: int, motor: ArcadeDrive, position: Vector3, delta: float, co
 	return water.step(id, motor, position, delta, command.throttle, command.brake, command.steer, command.handbrake, on_road)
 
 func reset_player() -> void:
+	if career_save_pending and not retry_career_save():
+		return
 	player.position = track[0] + Vector3.UP * 0.12
 	var tangent := track[1] - track[0]
 	drive.reset(atan2(tangent.x, tangent.z))
@@ -623,7 +643,7 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.46\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.47\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | %s: %s | Hits: %d" % [combat.shields[0], combat.weapon_name(0), "EMPTY" if not combat.has_charge(0) else ("READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown), combat.hits]
 	if not selected_world_id.is_empty():
 		var credit_label := "Race credits" if career_progress != null else "Race credits (test)"
@@ -683,6 +703,10 @@ func update_hud() -> void:
 		if not selected_world_id.is_empty():
 			if career_progress != null:
 				hud.text += "\nCareer: %d points earned | World total: %d | Wallet: %d" % [CareerPoints.for_rank(rank), career_progress.points_for(selected_world_id), career_progress.total_credits()]
+				if career_save_pending:
+					hud.text += "\nSAVE FAILED (%d) - R / Start to retry" % career_save_error
+				elif not career_save_path.is_empty():
+					hud.text += "\nCareer saved"
 			else:
 				hud.text += "\nCareer points preview: %d (development only)" % CareerPoints.for_rank(rank)
 	elif director.elapsed < 1.0:

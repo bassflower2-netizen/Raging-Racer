@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.50
+# GameBlamer Game Developer Skill v0.1.51
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -224,3 +224,5 @@
 - Karriere-Snapshots vor jeder Übernahme vollständig validieren, Schema-Version, ID-Referenzen, nichtnegative ganzzahlige Bestände und Session-Zähler prüfen. Ungültige Snapshots dürfen den laufenden Zustand nicht verändern. Dateipersistenz separat testen.
 
 - Lokale Saves ohne Objektdekodierung lesen, Größe begrenzen, temporäre Datei vor Ersetzung validieren, vorherige gültige Hauptdatei sichern und defekte Hauptdatei nicht automatisch überschreiben. Backup-Wiederherstellung explizit anbieten. Zielplattform-Dateiersetzung separat abnehmen.
+
+- Autosave erst nach einmaliger Ergebnisverbuchung; Schreibfehler sichtbar halten, Retry schreibt denselben Zustand ohne erneute Belohnung. Solange ungespeicherte Resultate vorliegen, keine stillen Zustandswechsel erlauben. Tests für Fehler und Retry vor UI-Freigabe.

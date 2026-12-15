@@ -140,6 +140,34 @@ func run_tests() -> void:
 	for suffix in ["", ".bak", ".tmp"]:
 		if FileAccess.file_exists(save_path + suffix):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path + suffix))
+	var auto_path := save_path + ".auto"
+	var auto_progress := Progress.new()
+	var auto_scene: Race = RaceScene.instantiate() as Race
+	check(auto_scene.configure_career("V01", "P01", "D01", auto_progress, auto_path), "persistent career context")
+	root.add_child(auto_scene)
+	check(not FileAccess.file_exists(auto_path), "no save before finish")
+	auto_scene.director.finish_order.assign([0])
+	auto_scene.director.phase = Director.Phase.PLAYER_FINISHED
+	check(auto_scene.settle_finished_race() and not auto_scene.career_save_pending, "finish auto-saves")
+	var auto_disk := Progress.new()
+	check(Save.load_progress(auto_disk, auto_path) == OK and auto_disk.points_for("P01") == 10, "automatic save on disk")
+	auto_scene.reset_player()
+	var corrupt := FileAccess.open(auto_path, FileAccess.WRITE)
+	corrupt.store_8(42)
+	corrupt.close()
+	auto_scene.director.finish_order.assign([0])
+	auto_scene.director.phase = Director.Phase.PLAYER_FINISHED
+	check(auto_scene.settle_finished_race() and auto_scene.career_save_pending, "failed save retains posted result")
+	auto_scene.reset_player()
+	check(auto_scene.director.phase == Director.Phase.PLAYER_FINISHED and auto_progress.points_for("P01") == 20, "failed save blocks reset")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(auto_path))
+	check(auto_scene.retry_career_save() and not auto_scene.career_save_pending, "retry saves without reposting")
+	check(Save.load_progress(auto_disk, auto_path) == OK and auto_disk.points_for("P01") == 20, "retry persists exactly once")
+	root.remove_child(auto_scene)
+	auto_scene.free()
+	for suffix in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(auto_path + suffix):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(auto_path + suffix))
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)

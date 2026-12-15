@@ -267,3 +267,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.46 — 2026-12-15
 - 0.0.45 CI 49444809823 bestanden.
 - Lokale Karriere-Dateispeicherung mit validiertem Variant-Format ohne Objektdekodierung, temporärer Datei, vorheriger Sicherung, explizitem Backup-Laden und Fehlerstatus. Defekte Hauptdatei wird nicht still überschrieben. Regression für Dateirundlauf, Sicherung und Korruption. Noch keine automatische Speicherung, UI oder Besitz-/Weltfreischaltung; Windows-Dateiersetzung praktisch nicht geprüft. CI offen.
+
+## 0.0.47 — 2026-12-15
+- 0.0.46 CI 49445239420 bestanden.
+- Optionaler persistenter interner Karriere-Rennkontext speichert nach Ergebnisverbuchung automatisch. Bei Schreibfehler bleibt Ergebnis im Speicher, HUD meldet Fehler, Reset blockiert bis erfolgreichem Retry ohne Doppelbuchung. Tests für automatisches Speichern und Retry. Noch kein öffentliches Karrieremenü, automatisches Laden oder Wiederherstellungsdialog; Windows-Praxistest offen. CI offen.

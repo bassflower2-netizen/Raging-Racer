@@ -53,3 +53,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.45: versionierter Variant-Snapshot für Punkte, Credits, verbuchte Rennen und Session-Zähler. Atomare In-Memory-Validierung; Dateispeicherung und Besitz-/Weltvalidierung weiterhin offen.
 
 0.0.46: separater lokaler Save-/Load-Baustein, temporäre validierte Datei und Sicherung; defekte Hauptdatei blockiert Überschreiben. Keine automatische Anbindung oder UI. Windows-Praxistest offen.
+
+0.0.47: optionaler interner Autosave nach Finish, Fehlerstatus im HUD, blockierter Rennreset bis Retry. Öffentlicher Einstieg, Lade-/Recovery-UI und vollständiger Ausstiegsschutz noch offen.
