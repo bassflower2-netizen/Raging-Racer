@@ -213,3 +213,6 @@
 
 ## Designentscheidung nach 0.0.37 — 2026-12-15
 - Karriere als Hauptspiel verbindlich, Planetenaufstieg über Rennpunkte und progressive Fahrzeug-/Waffen-/Upgrade-Angebote. Freie Auswahl bleibt Entwicklung und spätere Netzwerk-Matches. docs/CAREER_DESIGN.md mit offenen Designwerten, Architektur und Abnahmekriterien. Skill v0.1.39. Nur Dokumentation; keine Runtime-/Versionsänderung, keine Behauptung vorhandener Karriere oder Netzwerkfunktion.
+
+### 0.0.37 — Audio-Testkorrektur
+CI 49431812965 scheiterte ausschließlich in der neuen Soundtrack-Suite: ungültig kopierte Base64-Stille ergab leere Testdateien. Ersetzt durch vollständige 504 Bytes (sieben MP3-Frames), lokal aus ffmpeg-generierter Stille rekonstruiert, Hex-Dekodierung mit Längenprüfung. Laufzeitcode, Songs und Spielwerte unverändert. Neue CI ausstehend.
