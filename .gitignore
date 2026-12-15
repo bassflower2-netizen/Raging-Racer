@@ -25,3 +25,6 @@ reference_local/
 *.state
 *.7zip
 private/
+
+# Private user soundtrack; never include in public source/export.
+/Music/

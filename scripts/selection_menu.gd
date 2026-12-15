@@ -18,6 +18,7 @@ var launch_pending: bool = false
 var menu_controls: Array[Control] = []
 var stick_latches: Dictionary = {}
 var status_label: Label
+var music_status: Label
 var diagnostic_label: Label
 var last_pad_event: String = "keines"
 var last_field: int = 0
@@ -44,7 +45,7 @@ func _ready() -> void:
 	heading.add_theme_font_size_override("font_size", 32)
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.36"
+	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.37"
 	column.add_child(subtitle)
 	var fields := HBoxContainer.new()
 	fields.add_theme_constant_override("separation", 20)
@@ -69,6 +70,10 @@ func _ready() -> void:
 	status_label.text = "Wähle Fahrer, Fahrzeug und Planet."
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(status_label)
+	music_status = Label.new()
+	music_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	music_status.text = "Musik: Music-Ordner neben der EXE (MP3)"
+	column.add_child(music_status)
 	diagnostic_label = Label.new()
 	diagnostic_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	diagnostic_label.hide()

@@ -3,15 +3,36 @@ extends Node
 const Menu = preload("res://scripts/selection_menu.gd")
 const Race = preload("res://scripts/main.gd")
 const RaceScene = preload("res://scenes/main.tscn")
+const Soundtrack = preload("res://scripts/soundtrack.gd")
 var menu: Menu
 var race: Race
 var driver_id: String = "D01"
 var vehicle_id: String = "V01"
 var world_id: String = "P01"
 var transition_pending: bool = false
+var music_folder_override: String = ""
+var music: Soundtrack
 
 func _ready() -> void:
+	music = Soundtrack.new()
+	music.folder = music_folder_override
+	add_child(music)
+	music.track_changed.connect(update_music_status)
 	show_menu()
+
+func update_music_status() -> void:
+	if is_instance_valid(menu) and is_instance_valid(music):
+		menu.music_status.text = music.status_text()
+
+func _input(event: InputEvent) -> void:
+	if not is_instance_valid(music) or not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if event.keycode == KEY_F6:
+		get_viewport().set_input_as_handled()
+		music.play_next()
+	elif event.keycode == KEY_F7:
+		get_viewport().set_input_as_handled()
+		music.set_muted(not music.muted)
 
 func show_menu() -> void:
 	if is_instance_valid(race):
@@ -23,6 +44,7 @@ func show_menu() -> void:
 	menu.select_driver(driver_id)
 	menu.launch_requested.connect(request_race)
 	add_child(menu)
+	update_music_status()
 	transition_pending = false
 
 func request_race(v: String, w: String, d: String) -> void:

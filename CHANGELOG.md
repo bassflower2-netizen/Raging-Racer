@@ -206,3 +206,7 @@
 ## 0.0.36 — 2026-12-15 — Menü-Fallback und Diagnose
 - 0.0.35: alle 26 Testgruppen, Export und Upload erfolgreich (Run 49430334083). Physische Hardwareabnahme fehlt weiterhin.
 - Direkte Maus-Pfeile an allen drei Feldern, letzter Feldfokus als Rückfall, F2-Menüdiagnose für Geräte/Ereignisse/IDs/Startstatus. Lokale Startprotokollierung. Erweiterte bestehende Eingaberegression für Pfeilklicks, Diagnose, Fokusverlust und ungültigen Start mit Retry. Skill v0.1.37, CI offen. Keine Fahr-/Waffen-/Fahreränderung.
+
+## 0.0.37 — 2026-12-15
+- 0.0.36: alle 26 Testgruppen, Export und Upload erfolgreich (Run 49431055285).
+- Erweiterbare lokale MP3-Playlist mit GameBlamer-Soundtrack als privatem Paket, ein persistenter Player, F6/F7, Menüstatus und neue Regression. Sechs Originaldateien mit Prüfsummen erfasst; keine Audiofiles im öffentlichen Repo. Keine Änderung von Fahrerwerten, Waffen oder Fahrphysik. Skill v0.1.38, CI und Hardware-/Hörabnahme offen.

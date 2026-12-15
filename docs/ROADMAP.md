@@ -84,4 +84,7 @@
 - [x] 0.0.35: Menü-Hotfix nach Nutzerbericht, sichtbarer Rennstart und explizite Controller-Direktauswahl; CI bestanden.
 - [ ] Nutzer-Hardwareabnahme von Rennstart und Controller, vor Fortsetzung der Waffenentwicklung.
 
-- [x] 0.0.36: Auswahlpfeile, Fokus-Fallback, lokale Menüdiagnose und erweiterte Eingaberegression (CI ausstehend).
+- [x] 0.0.36: Auswahlpfeile, Fokus-Fallback, lokale Menüdiagnose und erweiterte Eingaberegression (CI bestanden).
+
+- [x] 0.0.37: erweiterbare lokale Musikbibliothek, erste sechs GameBlamer-Songs separat bereitgestellt (CI ausstehend).
+- [ ] Titelbildschirm, getrennte Musikgruppen, Shuffle und Lautstärkemenü; öffentliche Medienrechte und tatsächliche Audioabnahme.

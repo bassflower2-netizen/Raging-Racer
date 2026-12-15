@@ -17,7 +17,7 @@ Keine Audio-, Bild-, Modell- oder ROM-Dateien enthalten. Neue Assets erst nach H
 | Umweltzonen 0.0.25 | Eigenständig prozedural erzeugte farbige CylinderMesh-Markierungen | Keine externen Assets; Platzhalter, visuelle Abnahme offen |
 
 | Raging-Racer-Titelbild, RaginRacertitel.webp | Nutzerupload 15.12.2026, 2048×1152; Referenz und Prüfsumme in docs/TITLE_AND_AUDIO.md | Nicht öffentlich hochgeladen, Weitergaberechte offen |
-| Geplante Musik | Nutzer arbeitet an Stücken; noch keine Dateien erhalten | Nicht integriert; Herkunft und Rechte bei Lieferung prüfen |
+| GameBlamer-Soundtrack (6 MP3) | Nutzerupload 15.12.2026; Suno-Herkunft laut Metadaten, Prüfsummen in docs/TITLE_AND_AUDIO.md | Privates separates Paket; öffentliche Weitergaberechte offen |
 | Windzonenmarkierungen 0.0.26 | Eigene prozedurale BoxMesh-Geometrie | Platzhalter, visuelle Abnahme offen |
 
 | Sprungzonenmarkierungen 0.0.27 | Eigene prozedurale BoxMesh-Geometrie | Platzhalter, visuelle Abnahme offen |
@@ -33,3 +33,5 @@ Keine Audio-, Bild-, Modell- oder ROM-Dateien enthalten. Neue Assets erst nach H
 | Energieimpulse V02/V05 | Eigene prozedurale BoxMesh-Form und Farbmaterial | Keine externe Grafik, kein finales Waffenmodell |
 
 | Plasmaimpulse V03/V06/V11 | Eigene prozedurale SphereMesh-Größen und Farbmaterial | Keine externe Grafik, kein finales Waffenmodell |
+
+| Soundtrack-Testfixture | Eigenständig erzeugte kurze Stille per ffmpeg anullsrc | Keine Nutzer- oder Fremdmusik |

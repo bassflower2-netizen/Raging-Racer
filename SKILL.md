@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.37
+# GameBlamer Game Developer Skill v0.1.38
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -179,3 +179,6 @@
 
 ## Bedienungsdiagnose und Fallback
 - Native Auswahl um sichtbare direkte Vor-/Zurück-Schaltflächen ergänzen; dieselbe ID-/Signal-Logik wie Controller verwenden, kein zweiter Auswahlzustand. Hilfsschaltflächen nicht in Tab-Reihenfolge aufnehmen, letzten gültigen Feldfokus bei Fokusverlust erhalten. F2-Diagnose lokal, zeigt erkannte Geräte und letzte Eingabe sowie Auswahl-IDs; keine Übertragung personenbezogener Daten. Startanforderung lokal protokollieren. Tests für tatsächliche Pfeilklicks, Diagnose, Fokusverlust und Fehler-/Retry-Pfad. Keine neue Gameplay-Funktion vor Hardwareabnahme.
+
+## Erweiterbarer Soundtrack
+- Nutzertracks unverändert als lokale Dateien mit GameBlamer-Credits, Herkunft und Prüfsumme dokumentieren. Keine öffentliche Medienweitergabe bis Rechteklärung. Music-Ordner ignorieren, Runtime-Dateien neben EXE statt feste Trackanzahl oder Importzwang. Fehlender Ordner sicher still, nur aktueller Track geladen, Playlist am Ende wiederholen. Shell besitzt einen Player, kein Neustart bei Menü-/Rennwechsel. F6 nächster Titel, F7 unabhängige Musikstummschaltung, provisorische Lautstärke. Tests mit selbst erzeugter Stille, keine Nutzertracks in CI. Physische Menü- und Audioabnahme offen, keine Waffenfortsetzung.

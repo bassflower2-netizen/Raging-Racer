@@ -91,3 +91,6 @@
 
 - 0.0.35: CI 49430334083 erfolgreich, 26 Testgruppen einschließlich Viewport-Eingabe, Windows-Export und Upload bestanden. Hardwarebericht noch nicht auf physischem Gerät nachgetestet.
 - 0.0.36: direkte Auswahlpfeile, F2-Diagnose, Fokusverlust und Start-Retry statisch geprüft; erweiterte Laufzeitregression/Export ausstehend. Physische Windows-Abnahme fehlt weiterhin.
+
+- 0.0.36: alle 26 Testgruppen, Windows-Export und Upload bestanden (Run 49431055285). Physischer Controller weiterhin nicht bestätigt.
+- 0.0.37: Soundtrack-Scan, Runtime-MP3-Loader, Playlistwechsel, Mute, Shell-Persistenz, Erweiterung und fehlender Ordner statisch geprüft; CI ausstehend. Testsignal simuliert Titelende, kein echter Hörtest auf Windows. Nutzertracks nicht in CI.
