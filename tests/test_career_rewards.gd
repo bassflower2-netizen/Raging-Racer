@@ -362,6 +362,17 @@ func run_tests() -> void:
 	check(not workshop.buy_upgrade("V01", "engine"), "duplicate workshop purchase denied")
 	check(not stale_workshop.buy_upgrade("V01", "traction") and stale_workshop.last_error == ERR_BUSY, "stale workshop cannot overwrite newer purchase")
 	check(not stale_workshop.remember_selection("D01", "V01", "P01") and stale_workshop.last_error == ERR_BUSY, "unchanged stale selection cannot start race")
+	var stale_menu := CareerMenu.new()
+	stale_menu.access = stale_workshop
+	root.add_child(stale_menu)
+	stale_menu.active = true
+	stale_menu.refresh()
+	stale_menu.buy_upgrade()
+	check(stale_menu.reload_button.visible and stale_menu.launch_button.disabled, "stale menu exposes reload and blocks launch")
+	stale_menu.reload_career()
+	check(stale_menu.active and not stale_menu.reload_button.visible and stale_menu.access.progress.upgrade_level("V01", "engine") == 1, "reload shows newer purchase")
+	root.remove_child(stale_menu)
+	stale_menu.free()
 	var workshop_disk := Progress.new()
 	check(Save.load_progress(workshop_disk, workshop.path) == OK and workshop_disk.upgrade_level("V01", "engine") == 1 and workshop_disk.total_credits() == 60, "upgrade persisted")
 	var workshop_menu := CareerMenu.new()

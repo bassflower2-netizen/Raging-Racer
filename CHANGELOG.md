@@ -346,3 +346,6 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 
 ## 0.0.66 — 2026-12-15
 - Menütransaktionen prüfen validierten aktuellen Hauptspielstand vor Fahrzeug-/Upgradekauf und Rennstart; veraltete, fehlende oder beschädigte Hauptdatei blockiert statt Überschreiben. Tests für explizite Recovery und konkurrierende Leser. Kein prozessübergreifender Dateilock; CI und Hardwaretest offen.
+
+## 0.0.67 — 2026-12-15
+- Explizites Neuladen bei veraltetem, fehlendem oder beschädigtem Spielstand im Karrieremenü. Käufe und Rennstart bis zur Klärung blockiert, Recovery bleibt explizit. Regression ergänzt; CI 0.0.64–0.0.67 noch nicht bestätigt, Hardwaretest offen.

@@ -163,3 +163,5 @@
 - [x] 0.0.65: planetenbezogene Fortschritts- und Freischaltanzeige (CI offen).
 
 - [x] 0.0.66: Schutz vor veralteten Menütransaktionen und fehlender Hauptdatei (CI offen).
+
+- [x] 0.0.67: Menü-Konfliktbehandlung und explizites Neuladen (CI offen).

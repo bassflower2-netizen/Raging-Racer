@@ -100,7 +100,7 @@ func start_career_race(world: String, driver: String, vehicle: String) -> void:
 		return
 	if not career_menu.access.remember_selection(driver, vehicle, world):
 		transition_pending = false
-		career_menu.status_label.text = "Karrierestart abgelehnt: Auswahl konnte nicht gespeichert werden."
+		career_menu.transaction_failed("Karrierestart abgelehnt: Auswahl konnte nicht gespeichert werden")
 		return
 	var next_race: Race = RaceScene.instantiate() as Race
 	if not next_race.configure_career(vehicle, world, driver, career_menu.access.progress, career_path):

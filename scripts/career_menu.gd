@@ -12,6 +12,7 @@ var new_button: Button
 var continue_button: Button
 var recover_button: Button
 var development_button: Button
+var reload_button: Button
 var launch_button: Button
 var driver_picker: OptionButton
 var world_picker: OptionButton
@@ -67,6 +68,7 @@ func _ready() -> void:
 	vehicle_picker.item_selected.connect(func(_index: int): refresh_upgrade())
 	upgrade_picker.item_selected.connect(func(_index: int): refresh_upgrade())
 	launch_button = add_action(column, "Karriererennen starten", launch)
+	reload_button = add_action(column, "Spielstand neu laden", reload_career)
 	development_button = add_action(column, "Freies Entwicklungsmenü", func(): development_requested.emit())
 	refresh()
 
@@ -90,6 +92,7 @@ func refresh() -> void:
 	buy_button.visible = active
 	upgrade_picker.visible = active
 	upgrade_button.visible = active
+	reload_button.visible = false
 	new_button.visible = not active
 	continue_button.visible = not active
 	recover_button.visible = not active
@@ -154,6 +157,24 @@ func finish_entry(success: bool) -> void:
 	else:
 		status_label.text += " Fehler: %d" % error
 
+## A stale or inaccessible save requires explicit reload/recovery.
+func transaction_failed(message: String) -> void:
+	var error := access.last_error
+	status_label.text += " | %s (%d)" % [message, error]
+	if error in [ERR_BUSY, ERR_FILE_NOT_FOUND, ERR_FILE_CORRUPT]:
+		reload_button.visible = true
+		launch_button.disabled = true
+		buy_button.disabled = true
+		upgrade_button.disabled = true
+		reload_button.grab_focus()
+
+func reload_career() -> void:
+	active = false
+	if access.inspect() == Access.Status.READY:
+		resume()
+	else:
+		refresh()
+
 func buy_offer() -> void:
 	if not active or buy_button.disabled:
 		return
@@ -164,11 +185,11 @@ func buy_offer() -> void:
 		refresh_upgrade()
 		vehicle_picker.grab_focus()
 	else:
-		status_label.text += " | Kauf fehlgeschlagen: %d" % access.last_error
+		transaction_failed("Kauf fehlgeschlagen")
 
 func refresh_upgrade() -> void:
 	upgrade_button.disabled = true
-	if not active or vehicle_picker.selected < 0 or upgrade_picker.selected < 0:
+	if not active or reload_button.visible or vehicle_picker.selected < 0 or upgrade_picker.selected < 0:
 		return
 	var vehicle: String = vehicle_picker.get_item_metadata(vehicle_picker.selected)
 	var category: String = upgrade_picker.get_item_metadata(upgrade_picker.selected)
@@ -197,10 +218,10 @@ func buy_upgrade() -> void:
 		status_label.text += " | Upgrade gekauft und gespeichert."
 		upgrade_picker.grab_focus()
 	else:
-		status_label.text += " | Upgrade-Kauf fehlgeschlagen: %d" % access.last_error
+		transaction_failed("Upgrade-Kauf fehlgeschlagen")
 
 func launch() -> void:
-	if not active or driver_picker.selected < 0 or world_picker.selected < 0 or vehicle_picker.selected < 0:
+	if not active or launch_button.disabled or driver_picker.selected < 0 or world_picker.selected < 0 or vehicle_picker.selected < 0:
 		return
 	var driver: String = driver_picker.get_item_metadata(driver_picker.selected)
 	var world: String = world_picker.get_item_metadata(world_picker.selected)
@@ -210,7 +231,7 @@ func launch() -> void:
 
 func available_controls() -> Array[Control]:
 	var result: Array[Control] = []
-	for control in [new_button, continue_button, recover_button, driver_picker, world_picker, vehicle_picker, buy_button, upgrade_picker, upgrade_button, launch_button, development_button]:
+	for control in [new_button, continue_button, recover_button, driver_picker, world_picker, vehicle_picker, buy_button, upgrade_picker, upgrade_button, launch_button, reload_button, development_button]:
 		if control.visible and not control.disabled:
 			result.append(control)
 	return result

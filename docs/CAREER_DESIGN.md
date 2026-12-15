@@ -93,3 +93,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.65: Fortschrittsanzeige folgt gewählter Welt, zeigt Restpunkte und Freischaltung; P02 kennzeichnet fehlende weitere Prototypwelten. Schwelle weiterhin vorläufig 50 Punkte.
 
 0.0.66: Menütransaktionen prüfen aktuelle Hauptdatei gegen normalisierten Fortschritt, auch bei unveränderter Rennwahl. Explizite Recovery statt stiller Neuanlage. Kein Mehrprozess-Locking.
+
+0.0.67: bei Save-Konflikt explizites Neuladen im Menü, Käufe und Rennstart bis zur Klärung gesperrt.
