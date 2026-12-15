@@ -137,7 +137,12 @@ func run_tests() -> void:
 	check(Save.load_progress(previous, save_path) == ERR_FILE_CORRUPT and previous.total_credits() == 10, "corruption leaves state intact")
 	check(Save.save_progress(disk, save_path) == ERR_FILE_CORRUPT, "corrupt primary not silently overwritten")
 	check(Save.load_backup(previous, save_path) == OK and previous.total_credits() == 15, "explicit backup recovery")
-	for suffix in ["", ".bak", ".tmp"]:
+	check(Save.recover_backup(previous, save_path) == OK, "explicit recovery restores primary")
+	check(FileAccess.file_exists(save_path + ".damaged"), "damaged primary archived")
+	check(Save.load_progress(previous, save_path) == OK and previous.total_credits() == 15, "recovered primary readable")
+	check(Save.recover_backup(previous, save_path) == ERR_ALREADY_IN_USE, "valid primary cannot be overwritten by recovery")
+	check(Save.save_progress(previous, save_path) == OK, "normal saving resumes after recovery")
+	for suffix in ["", ".bak", ".tmp", ".damaged", ".recovery.tmp"]:
 		if FileAccess.file_exists(save_path + suffix):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path + suffix))
 	var auto_path := save_path + ".auto"

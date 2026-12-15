@@ -123,4 +123,6 @@
 - [x] 0.0.47: optionaler interner Autosave nach Finish und Fehler-Retry (CI bestanden).
 - [ ] Öffentliche Karriereverwaltung mit Start-/Lade-/Wiederherstellungsdialog und Schutz aller Ausstiegspfade.
 
-- [x] 0.0.48: freiwillige Ausstiegspfade gegen ausstehende Saves abgesichert (CI offen).
+- [x] 0.0.48: freiwillige Ausstiegspfade gegen ausstehende Saves abgesichert (CI bestanden).
+
+- [x] 0.0.49: explizite Backup-Wiederherstellung mit Schadensarchiv (CI offen).

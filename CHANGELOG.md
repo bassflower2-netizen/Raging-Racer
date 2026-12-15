@@ -275,3 +275,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.48 — 2026-12-15
 - 0.0.47 CI 49445670879 bestanden.
 - Ausstiegsschutz bei ausstehendem Karriere-Autosave: Escape/Controller-Back, Menüwechsel und reguläres Fensterschließen prüfen Retry. Keine Doppelbuchung. Szenenregression für blockierten und erlaubten Rückweg. Erzwungener Prozessabbruch bleibt ungeschützt; Windows-Fensterschließen nicht praktisch geprüft. Projektmetadaten an Versionsstand angepasst. CI offen.
+
+## 0.0.49 — 2026-12-15
+- 0.0.48 CI 49446071880 bestanden.
+- Explizite Wiederherstellung der Hauptdatei aus validiertem Backup, beschädigte Datei separat archiviert, gültige Hauptdatei und bestehendes Schadensarchiv nicht überschrieben. Regression für Wiederherstellung und erneutes Speichern. Dialog noch offen; Windows-Praxistest offen. CI ausstehend.

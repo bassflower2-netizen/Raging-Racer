@@ -62,3 +62,37 @@ static func save_progress(progress: Progress, path: String = DEFAULT_PATH) -> Er
 	if moved != OK:
 		return moved
 	return OK
+
+## Explicit recovery preserves the damaged primary separately and keeps the backup.
+static func recover_backup(progress: Progress, path: String = DEFAULT_PATH) -> Error:
+	if progress == null or not path.begins_with("user://"):
+		return ERR_INVALID_PARAMETER
+	var recovered := read_snapshot(path + ".bak")
+	if recovered.is_empty():
+		return ERR_FILE_CORRUPT if FileAccess.file_exists(path + ".bak") else ERR_FILE_NOT_FOUND
+	var absolute := ProjectSettings.globalize_path(path)
+	var archive := absolute + ".damaged"
+	if FileAccess.file_exists(path):
+		if not read_snapshot(path).is_empty():
+			return ERR_ALREADY_IN_USE
+		if FileAccess.file_exists(path + ".damaged"):
+			return ERR_ALREADY_EXISTS
+		var copied := DirAccess.copy_absolute(absolute, archive)
+		if copied != OK:
+			return copied
+	var temp := path + ".recovery.tmp"
+	var file := FileAccess.open(temp, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	file.store_var(recovered, false)
+	file.flush()
+	var write_error := file.get_error()
+	file.close()
+	if write_error != OK or read_snapshot(temp) != recovered:
+		return ERR_FILE_CANT_WRITE
+	var moved := DirAccess.rename_absolute(ProjectSettings.globalize_path(temp), absolute)
+	if moved != OK:
+		return moved
+	if not progress.restore_snapshot(recovered):
+		return ERR_INVALID_DATA
+	return OK

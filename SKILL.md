@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.52
+# GameBlamer Game Developer Skill v0.1.53
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -228,3 +228,5 @@
 - Autosave erst nach einmaliger Ergebnisverbuchung; Schreibfehler sichtbar halten, Retry schreibt denselben Zustand ohne erneute Belohnung. Solange ungespeicherte Resultate vorliegen, keine stillen Zustandswechsel erlauben. Tests für Fehler und Retry vor UI-Freigabe.
 
 - Freiwillige Ausstiegspfade (Eingabe, Szenenwechsel, reguläres Fensterschließen) zentral gegen ungespeicherte Resultate absichern. Erzwungenes Prozessende separat als Restrisiko benennen. Versionsmetadaten synchron halten.
+
+- Backup-Recovery nur explizit auslösen, validierte Sicherung unverändert lassen, defekte Hauptdatei archivieren, gültige Hauptdatei nicht durch ältere Sicherung überschreiben. Wiederaufnahme normaler Saves testen.
