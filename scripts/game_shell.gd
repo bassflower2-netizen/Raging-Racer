@@ -1,9 +1,15 @@
 extends Node
 ## Owns one menu OR one race instance. Deferred transitions avoid deleting an input handler during its event.
+const CareerMenu = preload("res://scripts/career_menu.gd")
+const Rules = preload("res://scripts/career_rules.gd")
+const Save = preload("res://scripts/career_save.gd")
 const Menu = preload("res://scripts/selection_menu.gd")
 const Race = preload("res://scripts/main.gd")
 const RaceScene = preload("res://scenes/main.tscn")
 const Soundtrack = preload("res://scripts/soundtrack.gd")
+var career_menu: CareerMenu
+var career_path: String = Save.DEFAULT_PATH
+var career_race: bool = false
 var menu: Menu
 var race: Race
 var driver_id: String = "D01"
@@ -31,11 +37,65 @@ func _input(event: InputEvent) -> void:
 	if event.keycode == KEY_F6:
 		get_viewport().set_input_as_handled()
 		music.play_next()
+	elif event.keycode == KEY_F8 and is_instance_valid(menu) and not transition_pending:
+		get_viewport().set_input_as_handled()
+		transition_pending = true
+		call_deferred("show_career_menu")
 	elif event.keycode == KEY_F7:
 		get_viewport().set_input_as_handled()
 		music.set_muted(not music.muted)
 
+func show_career_menu() -> void:
+	if is_instance_valid(race):
+		if not race.can_leave_race():
+			transition_pending = false
+			return
+		remove_child(race)
+		race.queue_free()
+		race = null
+	if is_instance_valid(menu):
+		remove_child(menu)
+		menu.queue_free()
+		menu = null
+	career_race = false
+	career_menu = CareerMenu.new()
+	career_menu.access.path = career_path
+	career_menu.race_requested.connect(request_career_race)
+	career_menu.development_requested.connect(func(): call_deferred("show_menu"))
+	add_child(career_menu)
+	transition_pending = false
+
+func request_career_race(world: String, driver: String) -> void:
+	if transition_pending or not is_instance_valid(career_menu):
+		return
+	transition_pending = true
+	call_deferred("start_career_race", world, driver)
+
+func start_career_race(world: String, driver: String) -> void:
+	if not is_instance_valid(career_menu):
+		transition_pending = false
+		return
+	var next_race: Race = RaceScene.instantiate() as Race
+	if not next_race.configure_career(Rules.START_VEHICLE, world, driver, career_menu.access.progress, career_path):
+		next_race.free()
+		transition_pending = false
+		career_menu.status_label.text = "Karrierestart abgelehnt."
+		return
+	remove_child(career_menu)
+	career_menu.queue_free()
+	career_menu = null
+	career_race = true
+	race = next_race
+	race.return_to_selection.connect(request_menu)
+	add_child(race)
+	transition_pending = false
+
 func show_menu() -> void:
+	if is_instance_valid(career_menu):
+		remove_child(career_menu)
+		career_menu.queue_free()
+		career_menu = null
+	career_race = false
 	if is_instance_valid(race):
 		if not race.can_leave_race():
 			transition_pending = false
@@ -80,7 +140,7 @@ func request_menu() -> void:
 	if transition_pending or not is_instance_valid(race) or not race.can_leave_race():
 		return
 	transition_pending = true
-	call_deferred("show_menu")
+	call_deferred("show_career_menu" if career_race else "show_menu")
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:

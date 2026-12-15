@@ -130,4 +130,6 @@
 - [x] 0.0.50: isolierter Karriere-Einstiegscontroller (CI bestanden).
 - [ ] Besitz-/Weltregeln und sichtbares Karrieremenü anbinden.
 
-- [x] 0.0.51: vorläufige zentrale Startregeln für zwei Welten (CI offen).
+- [x] 0.0.51: vorläufige zentrale Startregeln für zwei Welten (CI bestanden).
+
+- [x] 0.0.52: sichtbares separates Testkarrieremenü mit Rennstart (CI offen).

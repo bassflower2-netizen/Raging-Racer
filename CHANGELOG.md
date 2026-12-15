@@ -287,3 +287,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.51 — 2026-12-15
 - 0.0.50 CI 49446916477 bestanden.
 - Vorläufige Karriere-Startregeln für einen Zwei-Welten-Vertical-Slice: V01 als einziges Starterfahrzeug, P01 als Start, P02 nach 50 Punkten; Fahrer frei aus gültigem Katalog. Interner Rennstart prüft Regeln; Freischaltung gewährt kein Fahrzeug. Kein endgültiger Kampagnenplan, keine Garage oder UI. CI offen.
+
+## 0.0.52 — 2026-12-15
+- 0.0.51 CI 49447325438 bestanden.
+- Separates sichtbares Testkarrieremenü (F8 aus Entwicklungsmenü), Neu/Fortsetzen/Recovery, Fahrer- und freigeschaltete Weltwahl, V01 fest, Start mit Autosave und Rückkehr zur Karriere. Freie Entwicklung bleibt Standardstart während Entwicklung. Menüregression für Start und beschränkte Auswahl; Hardware-/Controller-Abnahme offen. Keine persistente Fahrerwahl, Garage oder finale Kampagne. CI offen.
