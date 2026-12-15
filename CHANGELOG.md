@@ -152,3 +152,8 @@
 - CI 49424749824 erfolgreich: 15 Testgruppen, Windows-Export/Upload.
 - Dynamische Hitze-/Korrosionszonen auf P04/P07 mit sichtbaren kreisförmigen Markierungen, zeitabhängigem Schildschaden und vorläufigen Fahrzeugresistenzen. Gemeinsamer Lifecycle, eigene Umweltzähler, kein Waffentreffer. Alle Fahrer- und Fahrprofilwerte unverändert.
 - Neue Modell-/Szenenregression, docs/WORLD_HAZARDS.md, Skill v0.1.26. CI ausstehend. KI nutzt dieselben Schäden, aber keine Ausweichlogik; keine Flüssigkeit, tatsächliche Temperatur- oder neue Streckengeometrie.
+
+## 0.0.26 — 2026-12-15
+- 0.0.25: alle 16 Testgruppen, Windows-Export und Upload bestanden (Run 49425274435).
+- Aeolus: zwei lokale Windzonen, deterministische 4-s-Böen, fahrzeugspezifische Querbeschleunigung, sichtbare Markierungen und HUD. Kein Vorwärtsschub, keine Höhenphysik; bestehende Kollision und Shutdown bleiben. Neue Regression, Skill v0.1.27.
+- Nutzer-Titelbild 2048×1152 und laufende Musikproduktion dokumentiert, Bild-/Audiodateien nicht veröffentlicht. CI ausstehend. Alle kanonischen Werte und bisherigen Fahrprofile unverändert.

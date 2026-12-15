@@ -1,0 +1,5 @@
+# Titelbild und Musik — Nutzerreferenzen
+- Titelbild RaginRacertitel.webp, vom Nutzer am 15.12.2026 bereitgestellt, 2048 × 1152, 16:9, SHA-256 07296071d82011f9df63ac7022deb4c5501158b2c099d93b8992f2066ccefa32. Unveränderte Vorlage für den späteren Titelbildschirm; Text RAGING RACER / PLANETARY COMBAT RACING / 12 WORLDS • NO RULES • TOTAL CARNAGE.
+- Bilddatei bleibt außerhalb des öffentlichen Repositorys, Weitergaberechte einschließlich dargestellter Personen und zugrunde liegender Assets vor öffentlicher Nutzung klären. Keine Titel- oder Markenfreigabe durch Aufnahme in diese Liste. Keine neue Grafik als Ersatz generieren.
+- Nutzer arbeitet bereits an Musik; noch keine Audiodateien übergeben. Musik zunächst für Titelmenü, Auswahl und Rennen getrennt einplanen; endgültige Zuordnung erst anhand der gelieferten Stücke. Rechte, Herkunft, Loop-Punkte, Lautheit und Exportformat bei Integration dokumentieren. Keine fremden Spielsoundtracks oder ungeprüften Samples.
+- Titelbildschirm mit unverzerrtem Seitenverhältnis und lesbaren UI-Elementen planen; Musik-/Effektlautstärke separat regelbar. Noch keine aktive Titelbild- oder Musikintegration.

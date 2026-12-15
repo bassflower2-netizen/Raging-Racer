@@ -15,3 +15,7 @@ Keine Audio-, Bild-, Modell- oder ROM-Dateien enthalten. Neue Assets erst nach H
 | Zwei Nutzer-Konzepttafeln Fahrer 1–6 und 7–12 | Vom Nutzer im Projektchat bereitgestellt; Zuordnung und sichtbare Merkmale in docs/DRIVERS.md | Nicht öffentlich hochgeladen; Rechte vor Verwendung prüfen, Textabweichung D09 vermerkt, fremde Logos nicht übernehmen |
 
 | Umweltzonen 0.0.25 | Eigenständig prozedural erzeugte farbige CylinderMesh-Markierungen | Keine externen Assets; Platzhalter, visuelle Abnahme offen |
+
+| Raging-Racer-Titelbild, RaginRacertitel.webp | Nutzerupload 15.12.2026, 2048×1152; Referenz und Prüfsumme in docs/TITLE_AND_AUDIO.md | Nicht öffentlich hochgeladen, Weitergaberechte offen |
+| Geplante Musik | Nutzer arbeitet an Stücken; noch keine Dateien erhalten | Nicht integriert; Herkunft und Rechte bei Lieferung prüfen |
+| Windzonenmarkierungen 0.0.26 | Eigene prozedurale BoxMesh-Geometrie | Platzhalter, visuelle Abnahme offen |

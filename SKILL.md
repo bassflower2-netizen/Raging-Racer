@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.26
+# GameBlamer Game Developer Skill v0.1.27
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -136,3 +136,7 @@
 ## Dynamische Umweltgefahren
 - Umweltparameter getrennt von Motor- und Waffenwerten; klar sichtbare lokale Zonen, identische Regeln für Spieler/KI. Fahrzeugresistenzen aus Kanon als vorläufige Spielwerte, Fahrerboni nicht doppelt anwenden. Gemeinsamer Schadens-/Shutdown-Pfad, separate Umweltzähler, Schutz und Reset respektieren.
 - Exposition nur während laufendem Rennen, Bruchteile bei zusammenhängendem Aufenthalt sammeln, beim Verlassen/Schutz/Offline löschen. Keine Stapelung überlappender Zonen. Endpunktabfrage bei regulärem Physiktick als Prototypgrenze dokumentieren. Tests für Zeit, Resistenz, Außenzone, Schutz, Shutdown, HUD, Reset und Szenenintegration. Kein Anspruch auf echte Flüssigkeit, Hitzephysik oder KI-Ausweichmanöver.
+
+## Dynamischer Seitenwind und Medienreferenzen
+- Lokalen Wind als begrenzte planare Querbeschleunigung nach Motorintegration, vor bestehendem Kollisionssweep anwenden. Keine Vorwärtsbeschleunigung, kein Teleport, keine Stapelung überlappender Zonen, gleiche Funktion für Spieler/KI. Deterministische Rennzeit, keine Wirkung im Countdown, nach Finish oder bei Shutdown. Fahrzeugstabilität getrennt von kanonischen Fahrerwerten. Test von Zone, Böenphase, Richtung, Resistenz, Tempoobergrenze, Szene und Reset.
+- Vom Nutzer geliefertes Titelbild unverändert als Referenz dokumentieren, keine öffentliche Datei ohne geklärte Weitergaberechte. Musik des Nutzers erst bei Lieferung und dokumentierten Rechten integrieren. Siehe docs/TITLE_AND_AUDIO.md. Keine Bild-/Audiointegration als abgeschlossen ausgeben, wenn nur Register aktualisiert wurde.

@@ -39,3 +39,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.24: all 12 vehicles on all 12 world handling profiles, with independent driver bonuses. Wet terrain, wind terrain and low gravity labels denote planar test parameters only. No actual water travel, hover, vertical gravity or additional tracks. Direct neutral fixture retained; new CI pending.
 
 0.0.25: Vulcanis has orange heat zones, Corrosia green corrosion zones. Staying inside drains shields according to vehicle resistance; HUD shows exposure and environmental damage. Player and AI follow the same rules. No actual lava or acid fluid simulation, new geometry or control changes. New CI pending.
+
+0.0.26: Aeolus has two marked wind zones with deterministic lateral gusts. Gale-Phantom is more stable, other chassis react differently. Same sweep and collision rules, no actual hover flight. New CI pending. Title artwork and music not yet included.

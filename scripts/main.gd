@@ -6,6 +6,7 @@ const RaceInput = preload("res://scripts/race_input.gd")
 const RivalBrain = preload("res://scripts/rival_brain.gd")
 const ArcPulse = preload("res://scripts/arc_pulse.gd")
 const WorldHazards = preload("res://scripts/world_hazards.gd")
+const WorldWind = preload("res://scripts/world_wind.gd")
 const RivalCombat = preload("res://scripts/rival_combat.gd")
 const Catalog = preload("res://scripts/content_catalog.gd")
 const DriveProfiles = preload("res://scripts/drive_profiles.gd")
@@ -41,6 +42,8 @@ var controls := RaceInput.new()
 var director := RaceDirector.new()
 var combat := ArcPulse.new()
 var hazards := WorldHazards.new()
+var wind := WorldWind.new()
+var wind_markers: Array[MeshInstance3D] = []
 var hazard_markers: Array[MeshInstance3D] = []
 var reset_was_down: bool = false
 var impact_count: int = 0
@@ -100,6 +103,7 @@ func _ready() -> void:
 		rival_brains.append(RivalBrain.new())
 	apply_handling_profiles()
 	configure_hazards()
+	configure_wind()
 	reset_player()
 	camera = Camera3D.new()
 	add_child(camera)
@@ -206,6 +210,22 @@ func configure_hazards() -> void:
 		marker.position = center + Vector3.UP * 0.10
 		hazard_markers.append(marker)
 
+func configure_wind() -> void:
+	wind.configure(selected_world_id, track)
+	for center in wind.centers:
+		# Three blue stripes with a wider positive-X tip, no collision body.
+		for offset in [-2.0, 0.0, 2.0]:
+			var stripe := box(self, Vector3(3.0, 0.035, 0.22), center + Vector3(0, 0.10, offset), Color("58bbdf"))
+			wind_markers.append(stripe)
+			var tip := box(self, Vector3(0.45, 0.04, 0.75), center + Vector3(1.5, 0.10, offset), Color("b4efff"))
+			wind_markers.append(tip)
+
+func apply_wind(motor: ArcadeDrive, position: Vector3, vehicle_id: String, delta: float, displacement: Vector2) -> Vector2:
+	if not wind.active():
+		return displacement
+	motor.velocity = wind.adjust(motor.velocity, position, director.elapsed, vehicle_id, motor.forward(), delta, motor.road_speed)
+	return motor.velocity * delta
+
 func reset_player() -> void:
 	player.position = track[0] + Vector3.UP * 0.12
 	var tangent := track[1] - track[0]
@@ -266,6 +286,7 @@ func step_race(delta: float, command: RaceInput.Command) -> void:
 		for p in track:
 			nearest = minf(nearest, Vector2(p.x - player.position.x, p.z - player.position.z).length())
 		var displacement := drive.step(delta, command.throttle, command.brake, command.steer, command.handbrake, nearest < WIDTH * 0.5)
+		displacement = apply_wind(drive, previous, selected_vehicle_id, delta, displacement)
 		player.rotation.y = drive.heading
 		var hit := player.move_and_collide(Vector3(displacement.x, 0, displacement.y))
 		if hit != null:
@@ -337,6 +358,8 @@ func step_rival(i: int, delta: float) -> void:
 	var previous := rival.position
 	var command := brain.decide(track, previous, motor, obstacles, delta)
 	var displacement := motor.step(delta, command.throttle, command.brake, command.steer, command.handbrake, brain.on_road)
+	if wind.active():
+		displacement = apply_wind(motor, previous, rival_vehicle_ids[i], delta, displacement)
 	rival.rotation.y = motor.heading
 	var hit := rival.move_and_collide(Vector3(displacement.x, 0, displacement.y))
 	if hit != null:
@@ -389,10 +412,13 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.25\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.26\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
 	if ai_combat_enabled:
 		hud.text += "\nShots: you %d | rivals %d / %d / %d" % [combat.fired_by[0], combat.fired_by[1], combat.fired_by[2], combat.fired_by[3]]
+	if wind.active():
+		var exposure := wind.exposure(player.position)
+		hud.text += "\nWIND +X: %s | Gust: %.1f | Response: %.0f%%" % ["EXPOSED" if exposure > 0.0 else "CLEAR", wind.gust_strength(director.elapsed) * exposure, wind.susceptibility(selected_vehicle_id) * 100.0]
 	if hazards.active():
 		hud.text += "\n%s zones: %s | Environment damage: %d | Rate: %.1f/s" % [hazards.label(), "EXPOSED" if hazards.inside[0] else "CLEAR", hazards.damage_taken[0], hazards.rate_for(selected_vehicle_id)]
 	hud.text += "\nRival shields: %d / %d / %d" % [combat.shields[1], combat.shields[2], combat.shields[3]]

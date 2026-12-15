@@ -1,4 +1,4 @@
-# Prüfstand 0.0.25
+# Prüfstand 0.0.26
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -58,3 +58,6 @@
 
 - 0.0.24: CI 49424749824 erfolgreich, 15 Testgruppen und Windows-Export/Upload bestanden.
 - 0.0.25: Umweltzonen, Resistenz, Zeitakkumulation, gemeinsame Shutdown-Logik und separate Zähler statisch geprüft; neue Modell-/Szenenregression ausstehend. Keine visuelle Abnahme, vollständigen Kampfrennen oder KI-Ausweichprüfung.
+
+- 0.0.25: alle 16 Testgruppen, Windows-Export und Upload bestanden (Run 49425274435).
+- 0.0.26: Windfunktion, Szenenintegration und neue Regression statisch geprüft; Laufzeit/Export ausstehend. Keine visuelle oder praktische Balanceabnahme, keine neue Flug-/Höhenphysik. Titelbild nur dokumentiert.
