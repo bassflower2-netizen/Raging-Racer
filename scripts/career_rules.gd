@@ -6,11 +6,23 @@ const Progress = preload("res://scripts/career_progress.gd")
 const START_WORLD: String = "P01"
 const START_VEHICLE: String = "V01"
 const NEXT_WORLD: String = "P02"
+# Explicit test progression; not inferred from catalog order.
+const TEST_WORLD_CHAIN: Array[String] = ["P01", "P02"]
+
+static func next_world(world: String) -> String:
+	var index := TEST_WORLD_CHAIN.find(world)
+	if index < 0 or index + 1 >= TEST_WORLD_CHAIN.size():
+		return ""
+	return TEST_WORLD_CHAIN[index + 1]
 
 static func unlocked_worlds(progress: Progress) -> Array[String]:
 	var result: Array[String] = [START_WORLD]
-	if progress != null and progress.is_qualified(START_WORLD):
-		result.append(NEXT_WORLD)
+	if progress == null:
+		return result
+	for i in range(1, TEST_WORLD_CHAIN.size()):
+		if not progress.is_qualified(TEST_WORLD_CHAIN[i - 1]):
+			break
+		result.append(TEST_WORLD_CHAIN[i])
 	return result
 
 static func can_start(progress: Progress, driver: String, vehicle: String, world: String) -> bool:

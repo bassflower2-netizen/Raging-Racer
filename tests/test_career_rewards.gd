@@ -467,6 +467,11 @@ func run_tests() -> void:
 	for suffix in ["", ".bak", ".tmp"]:
 		if FileAccess.file_exists(save_path + ".shell" + suffix):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path + ".shell" + suffix))
+	var out_of_order := Progress.new()
+	for i in range(5):
+		check(out_of_order.post_result(completed("out-of-order-%d" % i, "P02", 1)), "fixture qualifies later world")
+	check(Rules.unlocked_worlds(out_of_order) == ["P01"], "later world points cannot bypass predecessor")
+	check(Rules.next_world("P01") == "P02" and Rules.next_world("P02").is_empty() and Rules.next_world("INVALID").is_empty(), "explicit test progression successors")
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)

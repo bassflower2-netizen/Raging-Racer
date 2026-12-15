@@ -146,8 +146,9 @@ func refresh_world_status() -> void:
 	progress_bar.value = mini(points, Points.DEFAULT_THRESHOLD)
 	var qualification := "Qualifiziert" if remaining == 0 else "Noch %d Punkte" % remaining
 	var next_step := ""
-	if world == Rules.START_WORLD:
-		next_step = " | Nächster Planet freigeschaltet" if access.progress.is_qualified(world) else " | Nächster Planet gesperrt"
+	var successor := Rules.next_world(world)
+	if not successor.is_empty():
+		next_step = " | Nächster Planet: %s (%s)" % [Catalog.world(successor)["name"], "freigeschaltet" if successor in Rules.unlocked_worlds(access.progress) else "gesperrt"]
 	else:
 		next_step = " | Weitere Welten noch nicht im Karriere-Prototyp"
 	status_label.text = "Garage | Credits: %d | %s: %d/%d Punkte | %s%s" % [access.progress.total_credits(), Catalog.world(world)["name"], points, Points.DEFAULT_THRESHOLD, qualification, next_step]

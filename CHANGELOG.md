@@ -355,3 +355,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 
 ## 0.0.69 — 2026-12-15
 - CI-Stabilisierung: zwei weitere Entwicklungsmenü-Tests nach Umstellung des Standardstarts auf Karriere explizit auf Entwicklungsmodus gesetzt; fehlendes Menü beendet Test mit Fehler. Einzelaufrufe der Godot-Tests auf 120 s, Export auf 180 s begrenzt; Aufruf wird protokolliert. Seit 0.0.64 hängende Tests: plausible Ursache gefunden, genaue Laufzeitlogs noch nicht verfügbar. Bestätigung durch CI ausstehend.
+
+## 0.0.70 — 2026-12-15
+- 0.0.69 CI 49454842158 bestanden; komplette aktuelle Regression und Windows-Export erfolgreich. Ältere hängende Einzelstände nicht rückwirkend als bestanden gewertet.
+- Explizite erweiterbare Test-Planetenkette mit zusammenhängender Vorgängerqualifikation und namentlicher Anzeige des nächsten Planeten. P01/P02 bleiben vorläufig; keine neue endgültige Reihenfolge. Regression ergänzt, CI offen.

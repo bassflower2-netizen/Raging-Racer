@@ -97,3 +97,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.67: bei Save-Konflikt explizites Neuladen im Menü, Käufe und Rennstart bis zur Klärung gesperrt.
 
 0.0.68: planetenbezogener Fortschrittsbalken mit zentraler Schwelle, separate Kauf-/Konfliktmeldungen bleiben bei Auswahlwechsel sichtbar.
+
+0.0.70: explizite Testkette P01/P02 statt fest verdrahteter Einzelfreischaltung; zusammenhängende Vorgängerqualifikation, benannter Nachfolger. Keine endgültige Reihenfolge der zwölf Welten.
