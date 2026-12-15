@@ -293,6 +293,30 @@ func run_tests() -> void:
 	for suffix in ["", ".bak", ".tmp"]:
 		if FileAccess.file_exists(dealer.path + suffix):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(dealer.path + suffix))
+	var tuning := Progress.new()
+	var tuning_income := Ledger.new()
+	check(tuning_income.begin("tuning-income", "P01", Ledger.Mode.CAREER, 4), "tuning income")
+	check(tuning_income.record_value_pickup("tuning-value", "value", 0, 100), "tuning pickup")
+	check(tuning_income.finish(1, true) and tuning.post_result(tuning_income), "tuning income settled")
+	check(not tuning.purchase_upgrade("V02", "engine", 10), "unowned chassis denied")
+	check(not tuning.purchase_upgrade("V01", "invalid", 10), "unknown category denied")
+	check(not tuning.purchase_upgrade("V01", "engine", 101), "unaffordable upgrade denied")
+	check(tuning.purchase_upgrade("V01", "engine", 40), "engine upgrade purchased")
+	check(not tuning.purchase_upgrade("V01", "engine", 1) and tuning.total_credits() == 60, "duplicate tier denied")
+	check(tuning.purchase_upgrade("V01", "traction", 30) and tuning.total_credits() == 30, "independent upgrade category")
+	var tuning_copy := Progress.new()
+	check(tuning_copy.restore_snapshot(tuning.snapshot()) and tuning_copy.upgrade_level("V01", "engine") == 1, "upgrade persists")
+	var v2 := tuning.snapshot()
+	v2["schema_version"] = 2
+	v2.erase("upgrades")
+	check(tuning_copy.restore_snapshot(v2) and tuning_copy.upgrade_level("V01", "engine") == 0 and tuning_copy.total_credits() == 30, "v2 migration retains wallet")
+	var invalid_tuning := tuning.snapshot()
+	invalid_tuning["upgrades"]["V02"] = {"engine": 1}
+	check(not tuning_copy.restore_snapshot(invalid_tuning), "unowned upgrade rejected")
+	invalid_tuning = tuning.snapshot()
+	invalid_tuning["upgrades"]["V01"]["engine"] = 2
+	check(not tuning_copy.restore_snapshot(invalid_tuning), "unsupported tier rejected")
+	check(tuning_copy.upgrade_level("V01", "engine") == 0 and tuning_copy.total_credits() == 30, "invalid tuning leaves state unchanged")
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)

@@ -73,3 +73,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.55: vorläufiges Testangebot V02 für 100 Credits nach P01-Qualifikation. Persistenter Kauf über CareerAccess, Zustandskopie bei Schreibfehler unveröffentlicht. Keine finale Preisentscheidung; UI offen.
 
 0.0.56: Garage und Testhändler sichtbar, Kauf über persistente Transaktion, Rennstart mit ausgewähltem eigenen Fahrzeug. Keine endgültige Preisgestaltung oder Hardwareabnahme.
+
+0.0.57: Schema 3 mit fahrzeuggebundenen Upgrade-Stufen für Motor, Traktion, Offensive und Defensive, vorläufig Stufe 1. Keine endgültigen Preise oder Effekte; Händler- und Rennanbindung ausstehend.

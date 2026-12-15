@@ -307,3 +307,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.56 — 2026-12-15
 - 0.0.55 CI 49449030414 bestanden.
 - Sichtbare Garage und Testhändler im Karrieremenü, Kauf mit Save und Fehleranzeige, Auswahl ausschließlich eigener Fahrzeuge; gewähltes Fahrzeug an Rennstart übergeben. Controller-Fokus und Regression für Besitzwahl ergänzt. Testangebot und Preise vorläufig; Hardwareabnahme offen. CI ausstehend.
+
+## 0.0.57 — 2026-12-15
+- 0.0.56 CI 49449464942 bestanden.
+- Fahrzeuggebundene Upgrade-Daten für Motor, Traktion, Offensive und Defensive; vorläufig eine Stufe je Kategorie, Kauf-Domänenbaustein mit Besitz- und Budgetprüfung. Save-Schema 3, Migration von 1/2 ohne erfundene Upgrades. Regression für Kauf, Migration und ungültige Daten. Noch keine Händlerangebote, UI oder Fahr-/Kampfwerteffekte; Preise und Stufen nicht final. CI offen.
