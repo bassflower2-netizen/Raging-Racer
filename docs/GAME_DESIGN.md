@@ -25,3 +25,6 @@ Die zwölf Fahrer nach docs/DRIVERS.md bilden neben Fahrzeug und Planet eine eig
 
 ## Verbindlicher Karrieremodus (Nutzerentscheidung 2026-12-15)
 Die Einzelspielerkarriere ist das Hauptspiel: Punkte durch Rennen, schrittweise Qualifikation für neue Planeten, neue Fahrzeuge und offensive/defensive Ausrüstung sowie Motor-/Reifenupgrades. Keine freie Vollauswahl am Karrierebeginn. Aktuelles freies Menü bleibt Entwicklungswerkzeug und spätere Grundlage für Netzwerk-Matches. Details, eigene Designvorschläge und offene Entscheidungen: docs/CAREER_DESIGN.md. Kein bestehender Fahrzeug- oder Fahrerwert wird geändert.
+
+## Verbindliche Rennbelohnungen (2026-12-15)
+Credits aus zerstörten gegnerischen Fahrzeugen und/oder Wertgegenständen auf der Strecke, keine regulären Platzierungs-Credits. Karrierepunkte nur Plätze 1–3 absteigend; fünf Siege als Richtwert zur nächsten Welt. Zufällig neu angeordnete Wert-, Reparatur- und Waffenladegegenstände je Rennen. Gegner nach 1 Sekunde am Zerstörungsort zurück. Siehe docs/RACE_REWARDS_AND_PICKUPS.md. Noch nicht implementiert.

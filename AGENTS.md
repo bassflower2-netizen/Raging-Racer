@@ -13,3 +13,5 @@
 - Vor Änderungen an Auswahl, Motor, Kampf, KI, Balancing und Fahrerassets zusätzlich docs/DRIVERS.md und data/drivers.json lesen. Fahrerwerte sind unabhängig vom Fahrzeug; die sechs Nutzerwerte nicht ohne Freigabe ändern.
 
 - Bei Karriere-, Ergebnis-, Menü-, Save-, Wirtschafts-, Upgrade- und Netzwerkänderungen docs/CAREER_DESIGN.md lesen. Freies Entwicklungsmenü und späteres Netzwerk-Match strikt von Karrierefreischaltungen/Belohnungen trennen. Keine konkreten Progressionswerte als Nutzerentscheidung ausgeben, solange sie offen sind.
+
+- Bei Kampf-Lifecycle, Pickup-, Munitions-, Punkte- und Credit-Änderungen docs/RACE_REWARDS_AND_PICKUPS.md lesen. Credits und Karrierepunkte nie vermischen; neuer Nutzerkanon hat Vorrang vor früherem 2,5s-Shutdown und Preisgeldentwurf.

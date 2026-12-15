@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.39
+# GameBlamer Game Developer Skill v0.1.40
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -189,3 +189,6 @@
 - Umsetzung erst nach Basisregression und Klärung gemeldeter Startprobleme; Datenmodell vor UI, RaceResult und Save vor Wirtschaft/Shop. Kein Netzwerk als implementiert ausgeben. Design-Commit ohne Laufzeitänderung.
 
 - Audio-Testdaten vor Commit auf exakte Bytezahl und Dekodierbarkeit prüfen; kein kopierter unvollständiger Base64-String. Testdatenfehler von Laufzeitfehlern unterscheiden und Regression erneut laufen lassen.
+
+## Verbindliche Rennbelohnungen und Respawn
+- Credits ausschließlich gegnerische Zerstörung/Wert-Pickups, Karrierepunkte nur Plätze 1–3 absteigend. Fünf Siege als Qualifikationsrichtwert; Vorschlag 10/6/4/0 und 50 pro Welt, keine endgültige Balance. Kein Platzierungs-Preisgeld, keine Kampf-Karrierepunkte. Zufällige Wert-/Reparatur-/Waffenlade-Pickups je Rennen, gültige Spawnslots, Seed und Einmalverbrauch. Gegner exakt nach 1s Rennzeit am Zerstörungsort zurück, ohne Gate-Fortschritt. Spieler-Respawn, Schutz, Mengen und Ladungsbalance noch Vorschläge/offen. Historischer 2,5s-Prototyp noch nicht geändert. RaceLedger mit eindeutigen Events, Verursacher, getrennte Ergebnisverbuchung und Modustrennung. Siehe docs/RACE_REWARDS_AND_PICKUPS.md. Design-Commit, keine Laufzeitänderung.

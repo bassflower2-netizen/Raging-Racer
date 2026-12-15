@@ -74,3 +74,6 @@ Kanonische unabhängige Definitionen in data/drivers.json, docs/DRIVERS.md; stab
 
 ## Geplante Modus- und Progressionsarchitektur
 Siehe docs/CAREER_DESIGN.md. CAREER/DEVELOPMENT/NETWORK_MATCH getrennt, Karrierezustand und ProgressionCatalog mit stabilen IDs, konfigurierbare Freischaltungen, Besitz und Upgrades, einmalige RaceResult-Verbuchen, versionierter lokaler Save. Noch kein Code. Bestehende Rennphysik, freie Entwicklung und Fahrerwerte bleiben unverändert.
+
+## Geplante RaceLedger-, Pickup- und Respawn-Schicht
+RaceContext mit Race-ID/Seed; bestätigte Zerstörungsereignisse mit Verursacher/ID; atomarer Pickup-Verbrauch an geprüften zufällig gewählten Slots; einmalige Credits getrennt von Rangpunkten. Gegner-Respawn exakt 1s am gespeicherten Zerstörungsort ohne Torfortschritt, Ladungskapazitäten pro Waffe. Technische Abnahmekriterien in docs/RACE_REWARDS_AND_PICKUPS.md. Keine Laufzeitänderung.

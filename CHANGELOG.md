@@ -216,3 +216,7 @@
 
 ### 0.0.37 — Audio-Testkorrektur
 CI 49431812965 scheiterte ausschließlich in der neuen Soundtrack-Suite: ungültig kopierte Base64-Stille ergab leere Testdateien. Ersetzt durch vollständige 504 Bytes (sieben MP3-Frames), lokal aus ffmpeg-generierter Stille rekonstruiert, Hex-Dekodierung mit Längenprüfung. Laufzeitcode, Songs und Spielwerte unverändert. Neue CI ausstehend.
+
+## Designergänzung — Rennbelohnungen und Respawn
+- 0.0.37 Audio-Testkorrektur: CI 49432481651 erfolgreich.
+- Nutzerkanon: Credits aus Abschüssen/Wert-Pickups, Karrierepunkte nur Platz 1–3, fünf Siege als Aufstiegsbeispiel; zufällige Wert-/Reparatur-/Waffenlade-Pickups je Rennen und Gegner-Respawn nach 1s am Zerstörungsort. Vorschlag 10/6/4/0 und 50 Punkte, getrennt von verbindlichen Regeln. docs/RACE_REWARDS_AND_PICKUPS.md und Skill v0.1.40, nur Design; bisherige Spielwerte/Runtime unverändert.

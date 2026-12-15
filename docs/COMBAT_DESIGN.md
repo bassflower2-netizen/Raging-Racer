@@ -57,3 +57,6 @@ Rein fiktive eigene Spielparameter: V03 Mire Heavy Plasma, V06 Gale Rotary Plasm
 
 ## Karriere-Ausrüstung
 Offensiv-, Defensiv- und Heckausrüstung werden später progressive Händler-/Upgrade-Angebote innerhalb der Karriere. Chassis-Kompatibilität, individuelle Signaturausrüstung und unveränderte Fahrerboni beachten. Freischaltung, Erwerb und Einbau trennen. Preise, Stufen und konkrete Effektwerte offen; keine neue Laufzeitmechanik. Siehe docs/CAREER_DESIGN.md.
+
+## Neue verbindliche Lifecycle- und Ladungsanforderungen
+Gegner-Respawn nach genau 1s aktiver Rennzeit am Zerstörungsort, ersetzt bisherigen 2,5s-Shutdown im Zielumfang. Bestehender Code unverändert. Abschuss-Credits mit eindeutiger Verursacherzuordnung; keine Karrierepunkte für Abschüsse. Zufällig platzierte Reparatur- und Waffenauflade-Pickups je Rennen; begrenzte Waffenladungen als vorgesehene Mechanik, konkrete Kapazitäten und Nachladeeffekte offen. Spieler-Respawn, Schutzdauer und Zustand bei Rückkehr noch nicht festgelegt. Siehe docs/RACE_REWARDS_AND_PICKUPS.md.

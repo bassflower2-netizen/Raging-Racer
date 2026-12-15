@@ -86,7 +86,7 @@
 
 - [x] 0.0.36: Auswahlpfeile, Fokus-Fallback, lokale Menüdiagnose und erweiterte Eingaberegression (CI bestanden).
 
-- [x] 0.0.37: erweiterbare lokale Musikbibliothek, erste sechs GameBlamer-Songs separat bereitgestellt (CI ausstehend).
+- [x] 0.0.37: erweiterbare lokale Musikbibliothek, erste sechs GameBlamer-Songs separat bereitgestellt (CI bestanden nach Testfixture-Korrektur).
 - [ ] Titelbildschirm, getrennte Musikgruppen, Shuffle und Lautstärkemenü; öffentliche Medienrechte und tatsächliche Audioabnahme.
 
 ## Karriere und Netzwerk (verbindlicher Zielumfang, 15.12.2026)
@@ -96,3 +96,8 @@
 - [ ] Garage, Fahrzeug-/Teilehändler, Aufrüstung, Planetenqualifikation und Titelmenü; freie Testauswahl erhalten.
 - [ ] Vollständige planetare Karriere mit eigenen Strecken, Ausrüstung und Balance; keine feste Zahlen-/Reihenfolgezusage.
 - [ ] Netzwerk-Multiplayer mit eigener Lobby-/Auswahl-/Balancinglogik, ohne Karrierebelohnungen.
+
+- [x] Verbindliche Rennbelohnungen, zufällige Pickups und 1s-Gegner-Respawn als Design festgelegt.
+- [ ] Isolierte Platzierungspunkte/Qualifikation und Credit-Ledger; Abschussattribution und 1s-Respawn am Ort.
+- [ ] Zufällige Wert-/Reparatur-/Waffenlade-Pickups auf geprüften Spawnslots, begrenzte Waffenladungen, HUD und gemeinsame KI-Regeln.
+- [ ] Ergebnisverbuchung/Save und praktische Wirtschaftsbalance, keine Vermischung von Credits und Karrierepunkten.

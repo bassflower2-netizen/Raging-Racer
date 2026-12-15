@@ -96,3 +96,5 @@
 - 0.0.37: Soundtrack-Scan, Runtime-MP3-Loader, Playlistwechsel, Mute, Shell-Persistenz, Erweiterung und fehlender Ordner statisch geprüft; CI ausstehend. Testsignal simuliert Titelende, kein echter Hörtest auf Windows. Nutzertracks nicht in CI.
 
 - 0.0.37: Run 49431812965 fehlgeschlagen: ungültige Base64-Testfixture, dadurch leere MP3-Testdateien. Vorherige 26 Testgruppen bestanden. Korrektur: 504-Byte-Hex-Fixture mit Längenprüfung. Erneute Regression und Export ausstehend; reale Audiowiedergabe weiterhin unbestätigt.
+
+- 0.0.37: korrigierte Audio-Regression CI 49432481651 erfolgreich; reale Menü-/Audiowiedergabe auf Windows weiter offen. Neue Rennbelohnungen/Pickups/Respawn ausschließlich dokumentiert, noch keine Laufzeittests dafür.

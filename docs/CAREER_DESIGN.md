@@ -3,7 +3,8 @@ Stand 2026-12-15. Verbindliche Nutzeranforderungen und vorläufige eigene Design
 
 ## Verbindliche Nutzeranforderungen
 - Hauptspiel ist eine fortlaufende Einzelspielerkarriere. Keine freie Wahl aller zwölf Fahrzeuge und Planeten zu Karrierebeginn.
-- Rennen liefern Punkte; ausreichend gesammelte Punkte ermöglichen den weiteren Aufstieg von Planet zu Planet.
+- Karrierepunkte ausschließlich über Platzierungen 1–3 in absteigender Höhe; ausreichend gesammelte Punkte auf der jeweiligen Welt ermöglichen den weiteren Aufstieg. Nutzerbeispiel: fünf Siege, bei niedrigeren Platzierungen mehr Rennen.
+- Credits ausschließlich aus gegnerischen Fahrzeugzerstörungen und/oder Wertgegenständen auf der Strecke; kein reguläres Platzierungs-Preisgeld. Zufällig platzierte Reparatur- und Waffenaufladegegenstände. Gegner-Respawn nach exakt 1 Sekunde am Zerstörungsort. Siehe docs/RACE_REWARDS_AND_PICKUPS.md.
 - Mit fortschreitender Karriere werden neue Fahrzeuge, Waffen und Aufrüstoptionen verfügbar. Offensive, Defensive, Motor und Reifen sind ausdrückliche Upgrade-Kategorien.
 - Bestehendes freies Auswahlmenü bleibt während der Entwicklung vollständig verfügbar. Später dieselbe freie Auswahl als Grundlage für Netzwerk-Multiplayer-Matches, getrennt vom Karrieremodus.
 - Alle zwölf Fahrzeug- und Weltidentitäten sowie alle 72 Fahrerwerte aus dem Nutzerkanon bleiben unverändert. Signaturfahrzeug/Heimatwelt sind keine Fahrerbindung.
@@ -12,7 +13,7 @@ Stand 2026-12-15. Verbindliche Nutzeranforderungen und vorläufige eigene Design
 ## Vorgeschlagene eigenständige Ausgestaltung (noch nicht freigegebene Balance)
 - Titelmenü: Karriere fortsetzen, neue Karriere, Multiplayer, Optionen, Mitwirkende, Beenden. Freies Entwicklungsmenü als separater Testmodus, im späteren Release nicht als Umgehung der Karriere.
 - Eine Karriere beginnt mit Fahrerwahl und kleinem, auf dem Startplaneten fahrbarem Startangebot. Fahrerwechselregeln, Starterzahl, Anfangsplanet, Planetensequenz und Schwellen nicht aus numerischen IDs ableiten; später bewusst festlegen.
-- Rennpunkte als nicht ausgebbare Qualifikation, Credits als getrenntes Kaufbudget. Punkte nach gültigem Rennresultat; keine Belohnung beim Abbruch oder Neustart. Preisgeld ebenfalls erst nach Abschluss. Vorläufig Schwerpunkt Platzierung, mögliche Kampf-/Fairplay-Boni erst nach Balancing; keine Anreize, endlos Gegner zu farmen.
+- Karrierepunkte als nicht ausgebbare Qualifikation, Credits als getrenntes Kaufbudget. Nur Platzierungen 1–3 geben Punkte; Credits nur aus Abschüssen und/oder Wert-Pickups. Vorschlag 10/6/4/0 Punkte und 50 je Welt, entspricht fünf Siegen. Keine Kampfboni auf Karrierepunkte. Vorläufige Verbuchung beider getrennten Erträge nach gültigem Abschluss, Abbruchregel noch offen. Siehe docs/RACE_REWARDS_AND_PICKUPS.md.
 - Planetare Freischaltung über konfigurierbare Qualifikationsregeln und explizite Vorgänger; freigeschaltet bleibt freigeschaltet. Rückkehr zu früheren Welten für zusätzliche Rennen als Vorschlag, mit noch zu prüfender Ökonomie. Kein Freischalten durch Besuch im Test-/Netzwerkmodus.
 - Planetare Händlerangebote sind von Besitz getrennt: neues Fahrzeug verfügbar bedeutet nicht automatisch gekauft. Bevorzugte Heimatfahrzeuge können dort erscheinen, jedoch keine verbindliche 1:1-Freischaltfolge. Mindestens ein bezahlbarer oder bereits vorhandener geeigneter Weg zur nächsten Welt; keine Sackgasse durch Ausgaben.
 - Garage verwaltet eigene Fahrzeuge und individuelle Ausrüstung je Fahrzeug. Starterausrüstung, Kauf, Einbau, Wechsel und Upgrade-Kompatibilität sind verschiedene Zustände. Preise, Stufen, Verkauf und Rückerstattung sind offen.
@@ -25,7 +26,7 @@ Stand 2026-12-15. Verbindliche Nutzeranforderungen und vorläufige eigene Design
 - Datengetriebenes ProgressionCatalog: stabile Welt-, Fahrzeug- und Upgrade-IDs, Vorgänger/Qualifikationsbedingungen, Händlerangebote, Preise, Kompatibilitäten. Vorläufige Daten explizit markieren; kein hartcodierter Schwellenwert in UI oder Rennmotor.
 - CareerState: schema_version, Fahrer-ID, aktive Welt, freigeschaltete Welten, Punkte je Welt und Gesamtpunkte, Credits, Fahrzeugbesitz, Ausrüstungs-/Upgradestufen je Fahrzeug, gewähltes Fahrzeug und abgeschlossene Ergebnis-IDs. Keine reale Währung oder Onlinekäufe vorgesehen.
 - RaceContext ist bei Start fixiert: Modus, eindeutige Renn-ID, Fahrer, Chassis, Planet, Strecke, Ausrüstung. Startprüfungen in einer gemeinsamen Domänenlogik und nicht nur ausgegrauten Buttons; Karriere erlaubt nur freigeschaltete Welten, besessene geeignete Fahrzeuge und kompatible Ausrüstung.
-- RaceResult liefert Rang und gültigen Abschluss aus RaceDirector; nur berechtigtes, noch nicht verbuchtes Karriere-Ergebnis darf atomar Punkte/Credits verbuchen und Freischaltungen prüfen. Wiederholte UI-Aufrufe, Reset und Abbruch liefern keine doppelte Belohnung. Rennen auf früheren Welten nach späterer Wirtschaftsregel.
+- RaceResult liefert Rang und gültigen Abschluss aus RaceDirector plus eindeutige Credit-Ereignisse aus RaceLedger (Abschüsse/Wert-Pickups). Nur berechtigtes, noch nicht verbuchtes Karriere-Ergebnis darf atomar Platzierungspunkte und gesondert erspielte Credits verbuchen und Freischaltungen prüfen. Wiederholte UI-Aufrufe, Reset und Abbruch liefern keine doppelte Belohnung. Rennen auf früheren Welten nach späterer Wirtschaftsregel.
 - Lokaler versionierter Save unter user://, mit validierten IDs, nichtnegativen Beständen, temporärer Datei und Sicherung vor Ersetzen. Fehlender/defekter Spielstand löscht nicht unbemerkt Fortschritt. Migration und Fehleranzeige testen. Kein Cloud-Save oder manipulationssicherer Online-Service zugesagt.
 - Entwicklungsmenü bleibt unabhängig von Save, Wirtschaft und Karriere. Bestehende Controller-/Maus-/Tastaturregression beibehalten, dieselben zwölf Katalogeinträge bleiben zum Testen erreichbar.
 - Keine öffentlichen Nutzer-Audio-/Bilddateien oder neue fremde Assets; Titel- und Soundtrack-Rechte weiterhin separat.
@@ -33,7 +34,7 @@ Stand 2026-12-15. Verbindliche Nutzeranforderungen und vorläufige eigene Design
 ## Umsetzungsetappen und Akzeptanz
 1. Bestehende Menü-/Audio-CI und echte Hardwareabnahme; Fehler vor neuen Laufzeitfeatures beheben.
 2. Datenmodell und isolierte Tests: Startangebot, Punkte/Credits, Schwellen unter/an/über Grenze, keine negativen Konten, Besitz/Kompatibilität, freie Entwicklung getrennt.
-3. RaceResult-Anbindung mit eindeutiger Ergebnisverbuchung, Abbruch/Reset/Mehrfachauslösung prüfen.
+3. Abschussattribution, 1s-Respawn, zufällige Pickups, Waffenladungen und RaceLedger; RaceResult-Anbindung mit eindeutiger Ergebnisverbuchung, Abbruch/Reset/Mehrfachauslösung prüfen.
 4. Save/Load, Fehlerfälle, Schema-Migration, Wiederaufnahme.
 5. Karriere-Garage, Händler, Upgrade-Installation und planetare Auswahl, realer Controller-/Mauspfad. Erst dann Titelmenü mit Karriere als Standardmodus.
 6. Inhalte und Balancing: vollständige Ausstattung, eigene Strecken, Wirtschaft/Schwierigkeit, mindestens ein kompletter Aufstieg im realen Spiel.
