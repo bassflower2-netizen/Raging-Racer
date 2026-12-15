@@ -125,4 +125,7 @@
 
 - [x] 0.0.48: freiwillige Ausstiegspfade gegen ausstehende Saves abgesichert (CI bestanden).
 
-- [x] 0.0.49: explizite Backup-Wiederherstellung mit Schadensarchiv (CI offen).
+- [x] 0.0.49: explizite Backup-Wiederherstellung mit Schadensarchiv (CI bestanden).
+
+- [x] 0.0.50: isolierter Karriere-Einstiegscontroller (CI offen).
+- [ ] Besitz-/Weltregeln und sichtbares Karrieremenü anbinden.

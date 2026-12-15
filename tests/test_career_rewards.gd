@@ -4,6 +4,7 @@ const RaceScene = preload("res://scenes/main.tscn")
 const Director = preload("res://scripts/race_director.gd")
 const Points = preload("res://scripts/career_points.gd")
 const Ledger = preload("res://scripts/race_ledger.gd")
+const Access = preload("res://scripts/career_access.gd")
 const Save = preload("res://scripts/career_save.gd")
 const Progress = preload("res://scripts/career_progress.gd")
 var failures: int = 0
@@ -179,6 +180,27 @@ func run_tests() -> void:
 	for suffix in ["", ".bak", ".tmp"]:
 		if FileAccess.file_exists(auto_path + suffix):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(auto_path + suffix))
+	var access := Access.new()
+	access.path = save_path + ".entry"
+	check(access.inspect() == Access.Status.MISSING, "new career available only without files")
+	check(not access.continue_career() and access.create_career(), "create new career explicitly")
+	check(not access.create_career(), "existing career not replaced")
+	check(access.continue_career() and access.progress.total_credits() == 0, "continue valid career")
+	check(Save.save_progress(access.progress, access.path) == OK, "create recovery backup")
+	var entry_broken := FileAccess.open(access.path, FileAccess.WRITE)
+	entry_broken.store_8(42)
+	entry_broken.close()
+	check(access.inspect() == Access.Status.RECOVERABLE, "recoverable entry classified")
+	check(not access.create_career() and not access.continue_career(), "broken primary blocks normal entry")
+	check(access.recover_career() and access.inspect() == Access.Status.READY, "explicit recovery enables continue")
+	for suffix in ["", ".bak", ".tmp", ".damaged", ".recovery.tmp"]:
+		if FileAccess.file_exists(access.path + suffix):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(access.path + suffix))
+	var orphan := FileAccess.open(access.path + ".tmp", FileAccess.WRITE)
+	orphan.store_8(42)
+	orphan.close()
+	check(access.inspect() == Access.Status.BLOCKED and not access.create_career(), "orphan save blocks destructive new career")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(access.path + ".tmp"))
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)

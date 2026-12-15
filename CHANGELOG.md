@@ -279,3 +279,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.49 — 2026-12-15
 - 0.0.48 CI 49446071880 bestanden.
 - Explizite Wiederherstellung der Hauptdatei aus validiertem Backup, beschädigte Datei separat archiviert, gültige Hauptdatei und bestehendes Schadensarchiv nicht überschrieben. Regression für Wiederherstellung und erneutes Speichern. Dialog noch offen; Windows-Praxistest offen. CI ausstehend.
+
+## 0.0.50 — 2026-12-15
+- 0.0.49 CI 49446494231 bestanden.
+- Separater Karriere-Einstiegscontroller für Neu/Fortsetzen/Wiederherstellen mit Dateizustandsprüfung. Vorhandene oder verwaiste Save-Dateien verhindern stilles Überschreiben. Regression für alle Einstiegszustände. Noch kein sichtbares Menü, Fahrer-/Fahrzeugbesitz oder Weltfreischaltung. CI offen.

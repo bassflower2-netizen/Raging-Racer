@@ -59,3 +59,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.48: freiwillige Renn-/Menü-/Fensterausstiege prüfen ausstehenden Autosave und Retry. Kein Schutz vor erzwungenem Prozessabbruch; Recovery-UI und öffentliche Karriere weiterhin offen.
 
 0.0.49: explizite Recovery-Funktion stellt Hauptdatei aus validiertem Backup wieder her, archiviert beschädigte Datei und schützt gültige Hauptdateien. UI-Anbindung weiterhin offen.
+
+0.0.50: CareerAccess klassifiziert Save-Zustände und bietet explizites Neu/Fortsetzen/Recovery ohne Rennstart. Leerer Fortschritt ist noch kein vollständiges Fahrer-/Garage-Profil; UI und Besitzregeln offen.

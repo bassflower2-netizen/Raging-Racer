@@ -1,0 +1,54 @@
+extends RefCounted
+## Entry-state controller for a future career menu. Never starts a race.
+const Save = preload("res://scripts/career_save.gd")
+const Progress = preload("res://scripts/career_progress.gd")
+enum Status { MISSING, READY, RECOVERABLE, BLOCKED }
+var path: String = Save.DEFAULT_PATH
+var progress: Progress
+var status: Status = Status.MISSING
+var last_error: Error = OK
+
+func inspect() -> Status:
+	var candidate := Progress.new()
+	last_error = Save.load_progress(candidate, path)
+	if last_error == OK:
+		status = Status.READY
+	elif not Save.read_snapshot(path + ".bak").is_empty():
+		status = Status.RECOVERABLE
+	elif last_error == ERR_FILE_NOT_FOUND and not FileAccess.file_exists(path + ".bak") and not FileAccess.file_exists(path + ".damaged") and not FileAccess.file_exists(path + ".tmp") and not FileAccess.file_exists(path + ".recovery.tmp"):
+		status = Status.MISSING
+	else:
+		status = Status.BLOCKED
+	return status
+
+func continue_career() -> bool:
+	if inspect() != Status.READY:
+		return false
+	var candidate := Progress.new()
+	last_error = Save.load_progress(candidate, path)
+	if last_error != OK:
+		return false
+	progress = candidate
+	return true
+
+func create_career() -> bool:
+	if inspect() != Status.MISSING:
+		return false
+	var candidate := Progress.new()
+	last_error = Save.save_progress(candidate, path)
+	if last_error != OK:
+		return false
+	progress = candidate
+	status = Status.READY
+	return true
+
+func recover_career() -> bool:
+	if inspect() != Status.RECOVERABLE:
+		return false
+	var candidate := Progress.new()
+	last_error = Save.recover_backup(candidate, path)
+	if last_error != OK:
+		return false
+	progress = candidate
+	status = Status.READY
+	return true
