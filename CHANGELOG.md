@@ -187,3 +187,8 @@
 - 0.0.31: alle 22 Testgruppen, Windows-Export und Upload bestanden (Run 49428487256).
 - P10: Schotterzonen, begrenzte Bodenwellen-Sprünge und einmalige Landedämpfung, V10 spezialisiert. P12: kontinuierlich tempoabhängige lokale Grip-/Brems-/Lenkfaktoren, V12 behält mehr Kontrolle. Alle bisherigen Basis-, Fahrer- und Zonenwerte unverändert. Alle zwölf Welten verfügen nun über mindestens eine dynamische lokale Mechanik.
 - Neue Modell-/Szenenregression, Skill v0.1.33. CI ausstehend. Vorläufige eigene Spielwerte, kein echtes Geröllobjekt, Rampenmesh, Regen-/Flüssigkeitssimulation oder neue Streckengeometrie.
+
+## 0.0.33 — 2026-12-15
+- 0.0.32: alle 23 Testgruppen, Windows-Export und Upload bestanden (Run 49428956235).
+- V02/V05 erhalten eigene Impulsenergie-Profile (Cryo Twin Pulse/Hydro Bow Pulse), individuelle Geschwindigkeit, Reichweite, Schaden, Intervall und Farbe/Längsform. Fahrerbonus einmal auf Waffenbasis, KI verwendet gleiches Profil, übrige zehn Chassis behalten Arc Pulse als Platzhalter. Menü/HUD zeigen tatsächlich aktive Waffen. Alle Fahrer- und Fahrprofilwerte unverändert.
+- Neue Modell-/Szenenregression, Skill v0.1.34. CI ausstehend. Einzelne schnelle Bolzen statt finaler Zwillingswaffenmontage; keine Strahlphysik, Abkühl-/Wettereffekte, neue Defensiv-/Heckwaffen oder reale Waffensimulation.

@@ -72,5 +72,8 @@
 - [ ] Schlamm, Dschungel, Canyon und Stadt sowie individuelle Bewaffnung und komplette Kampfrunden.
 
 - [x] 0.0.31: Tiefschlamm Bog-Prime und nachwachsende Rankenfelder Mycelia, gemeinsame Öffnung durch V09 (Regression bestanden).
-- [x] 0.0.32: Rubicon und Aethelgard, erste lokale dynamische Mechanik auf allen zwölf Welten (CI ausstehend).
+- [x] 0.0.32: Rubicon und Aethelgard, erste lokale dynamische Mechanik auf allen zwölf Welten (Regression bestanden).
 - [ ] Fahrzeugspezifische Offensive, Defensive und Heckausrüstung schrittweise nach Nutzerkanon entwickeln; vollständige Kampfrunden, Streckendesign und praktische Balance.
+
+- [x] 0.0.33: erste zwei individuelle Impulslaser-Profile für V02/V05 (CI ausstehend).
+- [ ] Weitere Energie-, Plasma-, Raketen- und Spezialeffekte nach Nutzerkanon; individuelle Defensive und Heckausrüstung; vollständige Kampfrunden.

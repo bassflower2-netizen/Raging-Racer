@@ -82,6 +82,8 @@ jobs:
           grep -F 'PASS: mud and vines tests' "$RUNNER_TEMP/godot.log"
           run_checked --script res://tests/test_gravel_and_aquaplaning.gd
           grep -F 'PASS: gravel and aquaplaning tests' "$RUNNER_TEMP/godot.log"
+          run_checked --script res://tests/test_weapon_profiles.gd
+          grep -F 'PASS: weapon profile tests' "$RUNNER_TEMP/godot.log"
           run_checked --quit-after 120
           run_checked res://scenes/main.tscn --quit-after 120
       - name: Install matching Windows export template

@@ -15,7 +15,7 @@ static func target_for(space: PhysicsDirectSpaceState3D, bodies: Array[Character
 	if flat.length_squared() < 0.000001:
 		return -1
 	var origin := Pulse.shot_origin(source)
-	var contact := Pulse.trace(space, origin, origin + flat.normalized() * minf(ENGAGEMENT_RANGE, Pulse.RANGE), source.get_rid())
+	var contact := Pulse.trace(space, origin, origin + flat.normalized() * minf(ENGAGEMENT_RANGE, combat.shot_range(shooter)), source.get_rid())
 	if contact.is_empty():
 		return -1
 	var target: Object = contact.get("collider")

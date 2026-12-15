@@ -1,4 +1,4 @@
-# Prüfstand 0.0.32
+# Prüfstand 0.0.33
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -79,3 +79,6 @@
 
 - 0.0.31: alle 22 Testgruppen, Windows-Export und Upload bestanden (Run 49428487256).
 - 0.0.32: zwei weitere Weltprofile, Interpolation, einmalige Landedämpfung und Szenenanbindung statisch geprüft; Laufzeitregression/Export ausstehend. Keine visuelle Abnahme, reale Rampen, Wetter-/Reifensimulation oder vollständige Kampf-Rennbalance.
+
+- 0.0.32: alle 23 Testgruppen, Windows-Export und Upload bestanden (Run 49428956235).
+- 0.0.33: zwei eigene Waffenprofile, unveränderte neutrale Basis, Fahrerkomposition und Szenenanbindung statisch geprüft; Laufzeitregression/Export ausstehend. Keine visuelle Abnahme, praktische Kampf-Balance oder vollständige Ausrüstung aller Fahrzeuge.

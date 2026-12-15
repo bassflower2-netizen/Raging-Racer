@@ -53,3 +53,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.31: Bog-Prime has deep mud patches; Mycelia has regenerating vine patches. A moving Spore-Stalker clears a patch for all racers for five race seconds. Marker disappears while clear. No new controls, actual sinking, solid vegetation or new tracks. New CI pending.
 
 0.0.32: Rubicon has loose gravel and purple bounded jump zones; Canyon-Wraith loses less speed on landing. Aethelgard has marked wet asphalt with increasing grip loss at higher speeds, Neon-Bastion retains more control. Same controls and greybox. No final tracks, actual ramps, rain or tyre fluid simulation. New CI pending.
+
+0.0.33: Cryo-Fang and Hydro-Dart have individual fast energy bolt prototypes, composed with the selected driver's bonuses. AI uses the same loadout. F/X unchanged. Other ten vehicles retain Arc Pulse placeholders. No final twin mounts or rear/defense systems. New CI pending.

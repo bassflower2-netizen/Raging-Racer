@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.33
+# GameBlamer Game Developer Skill v0.1.34
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -164,3 +164,7 @@
 ## Geröll, Bodenwellen und nasser Asphalt
 - P10/P12 in WorldTerrain ergänzen, alte Faktoren unverändert. Aquaplaning als stetige tempobasierte Interpolation von neutral bei <=8m/s zu vollem lokalen Malus ab 18m/s; kein zusätzlicher harter Tempodeckel. HUD zeigt Faktoren bei aktuellem Tempo. Spezialisten anhand Chassis-ID, unveränderte Fahrerbasis.
 - P10 begrenzte Sprünge über bestehendes WorldGravity-Modell mit vorläufig 1g, einmalige Landedämpfung nur bei Zählerwechsel, V10 geringerer Verlust. V06 bleibt exklusiv im Schwebemodus. Andere Schwerkraftwelten unverändert. Modell-/Szenenregression für Schwellen, Schotter, einmalige Landung, KI, Countdown, Offline, Finish und Reset. Vollständige lokale Umweltmatrix nicht mit fertigen Rennstrecken, physikalischer Reifen-/Flüssigkeitssimulation oder Balanceabnahme verwechseln.
+
+## Individuelle Offensivprofile
+- Chassis-ID wählt eigenes Profil unabhängig von Fahrer/Welt; unveränderliche Basisdaten. Offensivbonus teilt Basisintervall, Waffenstärke multipliziert Basisschaden genau einmal, Defensive bleibt Schildkapazität. Projektil trägt eigene Geschwindigkeit, Reichweite, Schaden und sichtbare Darstellung; gemeinsame Sweep-Kollision, Besitzerprüfung, Schutz, Shutdown und Reset. KI verwendet dieselben Profile und begrenzt die Sichtlinie auf ihre eigene Spielreichweite. Neutrales Arc-Pulse-Verhalten und noch nicht umgesetzte Fahrzeuge explizit als Platzhalter erhalten.
+- 0.0.33: V02/V05 als schnelle einzelne Energieimpulse (keine echten Strahlen, Doppelläufe oder finalen Montagepunkte). Tests für 144 Fahrer-/Chassis-Paare, zwei echte Szenentreffer, KI, Wand, Cooldown, Reset und Baseline. Eigene vorläufige Spielwerte, keine realen Waffendaten. Weitere Waffenfamilien und Defensive/Heck separat entwickeln.

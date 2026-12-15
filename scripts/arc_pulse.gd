@@ -27,6 +27,7 @@ class Shot:
 	var owner: RID
 	var damage: int = DAMAGE
 	var remaining: float = RANGE
+	var speed: float = SPEED
 	var visual: MeshInstance3D
 
 var shots: Array[Shot] = []
@@ -50,6 +51,15 @@ func fire_interval(index: int) -> float:
 
 func shot_damage(index: int) -> int:
 	return int(parameters(index).get("damage", DAMAGE))
+
+func weapon_name(index: int) -> String:
+	return String(parameters(index).get("weapon_name", "Arc Pulse (placeholder)"))
+
+func shot_speed(index: int) -> float:
+	return float(parameters(index).get("speed", SPEED))
+
+func shot_range(index: int) -> float:
+	return float(parameters(index).get("range", RANGE))
 
 func cooldown_for(index: int) -> float:
 	if index < 0 or index >= cooldowns.size():
@@ -148,20 +158,34 @@ func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3, racer_i
 	shot.direction = flat.normalized()
 	shot.owner = source.get_rid()
 	shot.damage = shot_damage(racer_index)
+	shot.speed = shot_speed(racer_index)
+	shot.remaining = shot_range(racer_index)
+	var p := parameters(racer_index)
 	var visual := MeshInstance3D.new()
-	var shape := SphereMesh.new()
-	shape.radius = 0.22
-	shape.height = 0.44
+	var shape: PrimitiveMesh
+	var length := float(p.get("bolt_length", 0.0))
+	if length > 0.0:
+		var bolt := BoxMesh.new()
+		bolt.size = Vector3(0.13, 0.13, length)
+		shape = bolt
+	else:
+		var sphere := SphereMesh.new()
+		sphere.radius = 0.22
+		sphere.height = 0.44
+		shape = sphere
 	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("55f8ff")
+	var tint := Color(String(p.get("color", "55f8ff")))
+	material.albedo_color = tint
 	material.emission_enabled = true
-	material.emission = Color("55f8ff")
+	material.emission = tint
 	material.emission_energy_multiplier = 2.0
 	shape.material = material
 	visual.mesh = shape
 	visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(visual)
 	visual.global_position = shot.position
+	if length > 0.0:
+		visual.look_at(shot.position + shot.direction, Vector3.UP)
 	shot.visual = visual
 	shots.append(shot)
 	cooldowns[racer_index] = fire_interval(racer_index)
@@ -177,7 +201,7 @@ func advance(delta: float, space: PhysicsDirectSpaceState3D, bodies: Array[Chara
 		cooldowns[id] = maxf(0.0, cooldowns[id] - delta)
 	for i in range(shots.size() - 1, -1, -1):
 		var shot := shots[i]
-		var distance := minf(shot.remaining, SPEED * delta)
+		var distance := minf(shot.remaining, shot.speed * delta)
 		var endpoint := shot.position + shot.direction * distance
 		var contact := trace(space, shot.position, endpoint, shot.owner)
 		if not contact.is_empty():

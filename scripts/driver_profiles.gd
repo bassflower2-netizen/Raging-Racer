@@ -3,6 +3,7 @@ extends RefCounted
 const Drivers = preload("res://scripts/driver_catalog.gd")
 const Drive = preload("res://scripts/arcade_drive.gd")
 const Pulse = preload("res://scripts/arc_pulse.gd")
+const Weapons = preload("res://scripts/weapon_profiles.gd")
 const Surfaces = preload("res://scripts/drive_profiles.gd")
 
 static func factor(driver: Dictionary, key: String) -> float:
@@ -29,13 +30,13 @@ static func driving(base: Dictionary, driver_id: String) -> Dictionary:
 	p["dirt_grip"] = float(base.get("dirt_grip", Drive.DIRT_GRIP)) * grip
 	return p
 
-static func combat(driver_id: String) -> Dictionary:
+static func combat(driver_id: String, vehicle_id: String = "") -> Dictionary:
 	var d := Drivers.driver(driver_id) if not driver_id.is_empty() else {}
-	return {
-		"cooldown": Pulse.COOLDOWN / factor(d, "offense"),
-		"damage": roundi(float(Pulse.DAMAGE) * factor(d, "weapon_strength")),
-		"shield": roundi(float(Pulse.MAX_SHIELD) * factor(d, "defense"))
-	}
+	var p := Weapons.profile(vehicle_id)
+	p["cooldown"] = float(p.get("cooldown", Pulse.COOLDOWN)) / factor(d, "offense")
+	p["damage"] = roundi(float(p.get("damage", Pulse.DAMAGE)) * factor(d, "weapon_strength"))
+	p["shield"] = roundi(float(Pulse.MAX_SHIELD) * factor(d, "defense"))
+	return p
 
 static func rival_ids(player_id: String, count: int) -> Array[String]:
 	var result: Array[String] = []

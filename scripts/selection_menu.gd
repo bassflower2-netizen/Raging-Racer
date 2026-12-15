@@ -35,7 +35,7 @@ func _ready() -> void:
 	heading.add_theme_font_size_override("font_size", 32)
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.32"
+	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.33"
 	column.add_child(subtitle)
 	var fields := HBoxContainer.new()
 	fields.add_theme_constant_override("separation", 20)
@@ -61,7 +61,7 @@ func _ready() -> void:
 	details.add_theme_font_size_override("normal_font_size", 19)
 	column.add_child(details)
 	var warning := Label.new()
-	warning.text = "144 Fahrprofile: alle zwölf Chassis auf zwölf Weltprofilen. Planare Fahrwerte plus Hitze-/Korrosionszonen auf Vulcanis und Corrosia sowie Windböen auf Aeolus. Begrenzte Sprungzonen auf Baryon und Selene-V. Flachwasserpassagen auf Pelagia mit Wasserstrahlmodus für Hydro-Dart. Begrenzte Antigrav-Schwebehöhe für Gale-Phantom auf allen Welten. Lokale Eis-, Tiefsand- und Schlammzonen, nachwachsende Rankenfelder auf Mycelia, Geröll und Bodenwellen auf Rubicon sowie tempoabhängiges Aquaplaning auf Aethelgard. Keine Tiefwasserfahrt, freier Flug oder massive Dschungelobjekte. Fahrerboni und KI-Kampf aktiv. Immer dieselbe Teststrecke und Platzhaltermodelle."
+	warning.text = "144 Fahrprofile: alle zwölf Chassis auf zwölf Weltprofilen. Planare Fahrwerte plus Hitze-/Korrosionszonen auf Vulcanis und Corrosia sowie Windböen auf Aeolus. Begrenzte Sprungzonen auf Baryon und Selene-V. Flachwasserpassagen auf Pelagia mit Wasserstrahlmodus für Hydro-Dart. Begrenzte Antigrav-Schwebehöhe für Gale-Phantom auf allen Welten. Lokale Eis-, Tiefsand- und Schlammzonen, nachwachsende Rankenfelder auf Mycelia, Geröll und Bodenwellen auf Rubicon sowie tempoabhängiges Aquaplaning auf Aethelgard. Keine Tiefwasserfahrt, freier Flug oder massive Dschungelobjekte. Fahrerboni und KI-Kampf aktiv. Individuelle Impulslaser V02/V05; alle anderen Waffen Arc-Pulse-Platzhalter. Immer dieselbe Teststrecke und Platzhaltermodelle."
 	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	warning.modulate = Color("ffce79")
 	column.add_child(warning)
@@ -163,8 +163,8 @@ func refresh() -> void:
 		details.text += "\n\nAKTIVES PROTOTYP-FAHRPROFIL\nMasse: %.0f kg | Tempo-Obergrenze: %.1f km/h | Beschleunigung: %.1f m/s² | Grip: %.2f" % [p["mass"], p["speed"] * 3.6, p["accel"], p["grip"]]
 		launch_button.text = "FAHRPROFIL-TEST STARTEN"
 	var effective := DriverProfiles.driving(p, driver_id)
-	var fight := DriverProfiles.combat(driver_id)
-	details.text += "\n\nEFFEKTIVE WERTE MIT FAHRER\nTempo: %.1f km/h | Beschleunigung: %.1f m/s² | Grip: %.2f\nSchild: %d | Arc-Pulse-Schaden: %d | Abklingzeit: %.3f s" % [effective["speed"] * 3.6, effective["accel"], effective["grip"], fight["shield"], fight["damage"], fight["cooldown"]]
+	var fight := DriverProfiles.combat(driver_id, vehicle_id)
+	details.text += "\n\nEFFEKTIVE WERTE MIT FAHRER\nTempo: %.1f km/h | Beschleunigung: %.1f m/s² | Grip: %.2f\nSchild: %d | Waffe: %s | Schaden: %d | Abklingzeit: %.3f s" % [effective["speed"] * 3.6, effective["accel"], effective["grip"], fight["shield"], String(fight.get("weapon_name", "Arc Pulse (Platzhalter)")), fight["damage"], fight["cooldown"]]
 	var signature := Catalog.vehicle(d["signature_vehicle"])
 	var origin := Catalog.world(d["home_world"])
 	details.text = "%s | Signatur: %s | Herkunft: %s\n%s\n\nSTÄRKEN\n%s\n\nSCHWÄCHEN\n%s\n\nFAHRZEUG\n" % [d["name"], signature["name"], origin["name"], d["biography"], d["strengths"], d["weaknesses"]] + details.text
