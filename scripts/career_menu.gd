@@ -21,6 +21,7 @@ var driver_picker: OptionButton
 var world_picker: OptionButton
 var vehicle_picker: OptionButton
 var buy_button: Button
+var dealer_picker: OptionButton
 var upgrade_picker: OptionButton
 var upgrade_button: Button
 const UPGRADE_NAMES: Dictionary = {"engine": "Motor", "traction": "Traktion", "offense": "Offensive", "defense": "Defensive"}
@@ -69,6 +70,9 @@ func _ready() -> void:
 	world_picker.item_selected.connect(func(_index: int): refresh_world_status())
 	vehicle_picker = OptionButton.new()
 	column.add_child(vehicle_picker)
+	dealer_picker = OptionButton.new()
+	column.add_child(dealer_picker)
+	dealer_picker.item_selected.connect(func(_index: int): refresh_dealer())
 	buy_button = add_action(column, "Fahrzeug kaufen", buy_offer)
 	upgrade_picker = OptionButton.new()
 	column.add_child(upgrade_picker)
@@ -103,6 +107,7 @@ func refresh() -> void:
 	launch_button.visible = active
 	vehicle_picker.visible = active
 	buy_button.visible = active
+	dealer_picker.visible = active
 	upgrade_picker.visible = active
 	upgrade_button.visible = active
 	reload_button.visible = false
@@ -129,9 +134,12 @@ func refresh() -> void:
 	for id in access.progress.owned_vehicles():
 		vehicle_picker.add_item(Catalog.vehicle(id)["name"])
 		vehicle_picker.set_item_metadata(vehicle_picker.item_count - 1, id)
-	var price := Rules.dealer_price(access.progress, "V02")
-	buy_button.text = "%s kaufen — %d Credits (Testpreis)" % [Catalog.vehicle("V02")["name"], price] if price > 0 else "Kein weiteres Händlerangebot"
-	buy_button.disabled = price <= 0 or access.progress.total_credits() < price
+	dealer_picker.clear()
+	for id in Rules.dealer_offers(access.progress):
+		dealer_picker.add_item(Catalog.vehicle(id)["name"])
+		dealer_picker.set_item_metadata(dealer_picker.item_count - 1, id)
+	dealer_picker.visible = dealer_picker.item_count > 0
+	refresh_dealer()
 	launch_button.disabled = driver_picker.item_count == 0 or world_picker.item_count == 0 or vehicle_picker.item_count == 0
 	refresh_upgrade()
 	refresh_world_status()
@@ -190,10 +198,21 @@ func reload_career() -> void:
 	else:
 		refresh()
 
+func refresh_dealer() -> void:
+	buy_button.disabled = true
+	if not active or reload_button.visible or dealer_picker.selected < 0:
+		buy_button.text = "Kein weiteres Händlerangebot"
+		return
+	var id: String = dealer_picker.get_item_metadata(dealer_picker.selected)
+	var price := Rules.dealer_price(access.progress, id)
+	buy_button.text = "%s kaufen — %d Credits (Testpreis)" % [Catalog.vehicle(id)["name"], price]
+	buy_button.disabled = price <= 0 or access.progress.total_credits() < price
+
 func buy_offer() -> void:
 	if not active or buy_button.disabled:
 		return
-	if access.buy_vehicle("V02"):
+	var id: String = dealer_picker.get_item_metadata(dealer_picker.selected)
+	if access.buy_vehicle(id):
 		refresh()
 		notice_label.text = "Fahrzeug gekauft und gespeichert."
 		vehicle_picker.select(vehicle_picker.item_count - 1)
@@ -246,7 +265,7 @@ func launch() -> void:
 
 func available_controls() -> Array[Control]:
 	var result: Array[Control] = []
-	for control in [new_button, continue_button, recover_button, driver_picker, world_picker, vehicle_picker, buy_button, upgrade_picker, upgrade_button, launch_button, reload_button, development_button]:
+	for control in [new_button, continue_button, recover_button, driver_picker, world_picker, vehicle_picker, dealer_picker, buy_button, upgrade_picker, upgrade_button, launch_button, reload_button, development_button]:
 		if control.visible and not control.disabled:
 			result.append(control)
 	return result
@@ -268,6 +287,8 @@ func change_value(direction: int) -> void:
 		refresh_upgrade()
 	if picker == world_picker:
 		refresh_world_status()
+	if picker == dealer_picker:
+		refresh_dealer()
 
 func confirm_field() -> void:
 	var focus := get_viewport().gui_get_focus_owner()

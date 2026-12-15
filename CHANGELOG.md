@@ -359,3 +359,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.70 — 2026-12-15
 - 0.0.69 CI 49454842158 bestanden; komplette aktuelle Regression und Windows-Export erfolgreich. Ältere hängende Einzelstände nicht rückwirkend als bestanden gewertet.
 - Explizite erweiterbare Test-Planetenkette mit zusammenhängender Vorgängerqualifikation und namentlicher Anzeige des nächsten Planeten. P01/P02 bleiben vorläufig; keine neue endgültige Reihenfolge. Regression ergänzt, CI offen.
+
+## 0.0.71 — 2026-12-15
+- 0.0.70 CI 49455203385 bestanden.
+- Dritter Testplanet Bog-Prime nach Qualifikation auf P01/P02; Mire-Crusher als zusätzliches Händlerangebot für vorläufig 150 Credits. Händler unterstützt mehrere Angebote und fahrzeugbezogene Werkstatt. Kein endgültiger Kampagnenplan; CI und Hardwaretest offen.

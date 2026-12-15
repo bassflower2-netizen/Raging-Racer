@@ -170,4 +170,6 @@
 
 - [x] 0.0.69: Entwicklungsfixtures und CI-Zeitlimits korrigiert (CI bestanden).
 
-- [x] 0.0.70: explizite erweiterbare Testkampagnenfolge (CI offen).
+- [x] 0.0.70: explizite erweiterbare Testkampagnenfolge (CI bestanden).
+
+- [x] 0.0.71: dritte Testwelt und Mehrfachangebote im Händler (CI offen).

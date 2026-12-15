@@ -99,3 +99,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.68: planetenbezogener Fortschrittsbalken mit zentraler Schwelle, separate Kauf-/Konfliktmeldungen bleiben bei Auswahlwechsel sichtbar.
 
 0.0.70: explizite Testkette P01/P02 statt fest verdrahteter Einzelfreischaltung; zusammenhängende Vorgängerqualifikation, benannter Nachfolger. Keine endgültige Reihenfolge der zwölf Welten.
+
+0.0.71: vorläufige Testkette P01/P02/P03, V03 für 150 Testcredits nach P02-Qualifikation. Händlerlistenauswahl und Werkstatt für V03; Starter bleibt auch auf P03 zugelassen. Kein finaler Preis oder Fahrbalance.

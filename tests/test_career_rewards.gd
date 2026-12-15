@@ -301,7 +301,7 @@ func run_tests() -> void:
 	garage_menu.world_picker.grab_focus()
 	garage_menu.change_value(1)
 	check(garage_menu.progress_bar.value == 0, "qualification meter follows selected world")
-	check(garage_menu.status_label.text.contains("0/50") and garage_menu.status_label.text.contains("Weitere Welten"), "world selection displays its own progress")
+	check(garage_menu.status_label.text.contains("0/50") and garage_menu.status_label.text.contains("gesperrt"), "world selection displays its own progress")
 	garage_menu.world_picker.select(0)
 	garage_menu.refresh_world_status()
 	garage_menu.vehicle_picker.select(1)
@@ -471,7 +471,13 @@ func run_tests() -> void:
 	for i in range(5):
 		check(out_of_order.post_result(completed("out-of-order-%d" % i, "P02", 1)), "fixture qualifies later world")
 	check(Rules.unlocked_worlds(out_of_order) == ["P01"], "later world points cannot bypass predecessor")
-	check(Rules.next_world("P01") == "P02" and Rules.next_world("P02").is_empty() and Rules.next_world("INVALID").is_empty(), "explicit test progression successors")
+	check(Rules.next_world("P01") == "P02" and Rules.next_world("P02") == "P03" and Rules.next_world("P03").is_empty() and Rules.next_world("INVALID").is_empty(), "explicit test progression successors")
+	for i in range(5):
+		check(out_of_order.post_result(completed("first-world-%d" % i, "P01", 1)), "fixture qualifies first world")
+	check(Rules.unlocked_worlds(out_of_order) == ["P01", "P02", "P03"], "third world unlocks after both predecessors")
+	check(Rules.dealer_offers(out_of_order) == ["V02", "V03"], "multiple dealer offers")
+	check(Rules.can_start(out_of_order, "D01", "V01", "P03"), "third world accessible with starter")
+	check(not Rules.can_start(out_of_order, "D01", "V03", "P03"), "third vehicle not granted automatically")
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)

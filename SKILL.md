@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.74
+# GameBlamer Game Developer Skill v0.1.75
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -272,3 +272,5 @@
 - Bei Änderung des Standard-Startmodus alle Shell-Testfixtures prüfen, erwarteten Modus explizit setzen und fehlende Szenenknoten vor Zugriff mit quit(1) behandeln. CI-Aufrufe einzeln begrenzen und protokollieren; unbestätigte Hängerursache als Hypothese kennzeichnen.
 
 - Kampagnenfolge explizit konfigurieren, keine numerische ID-Reihenfolge als endgültige Kampagne ausgeben. Freischaltungen nur entlang zusammenhängender Vorgängerqualifikation; Nachfolgeranzeige aus derselben Regel ableiten.
+
+- Händlerliste aus zentralen freigeschalteten Angeboten erzeugen, Kauf per ausgewählter ID statt festem Fahrzeug. Weitere Testwelten mit vorhandener Fahrphysik und ohne zwingenden Fahrzeugkauf zugänglich halten; Balance separat prüfen.
