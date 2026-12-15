@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.64
+# GameBlamer Game Developer Skill v0.1.65
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -252,3 +252,5 @@
 - Karriere-Upgrades einmalig auf Kopien der fahreradjustierten Basisprofile anwenden; niemals Basisdaten mutieren oder bei Reset multiplizieren. Fahrzeugbindung, Modustrennung und unveränderte Gegnerprofile prüfen.
 
 - Werkstatt-UI muss Angebote nach Fahrzeug-/Kategorieauswahl auch bei programmatischer Controller-Auswahl aktualisieren. Installierte und unbezahlbare Upgrades deaktivieren, Kaufzustand nur nach erfolgreichem Save anzeigen und Auswahl bewahren.
+
+- Reine Profiltests durch instanziierte Rennszenen ergänzen: tatsächliche Drive-/Combat-Werte, Gegnerisolation, Modustrennung und erneute Profilanwendung plus Reset prüfen. Szenentest nicht als Hardware-Fahrtest ausgeben.

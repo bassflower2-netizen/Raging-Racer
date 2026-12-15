@@ -81,3 +81,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.59: vorläufig +10% je Upgrade-Kategorie auf Tempo/Beschleunigung, Grip, Schaden oder Schild, nach Fahrerboni einmalig und nur auf das eigene Karrierekauto. Keine Änderung der kanonischen Fahrerwerte. Fahrtest und Werkstatt-UI offen.
 
 0.0.60: Werkstatt im Karrieremenü, fahrzeugbezogene Kategorien, installierte Stufen, Testpreise und persistenter Kauf. Controller-Auswahl aktualisiert Angebote; visuelle Hardwareabnahme und endgültige Balance offen.
+
+0.0.61: Szenenbasierte Regression für tatsächliche Upgrade-Werte, Reset und getrennte Gegner-/Entwicklungsprofile ergänzt. Praktische Fahrabnahme weiterhin offen.

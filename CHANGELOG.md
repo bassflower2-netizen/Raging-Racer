@@ -323,3 +323,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.60 — 2026-12-15
 - 0.0.59 CI 49450700843 bestanden.
 - Sichtbare Werkstatt im Karrieremenü: vier Kategorien, fahrzeugbezogene Angebote, installierte Stufe, Preis/Budget, persistenter Kauf und Fehleranzeige. Maus-/Controller-Auswahl aktualisiert Angebote; Einstiegsbuttons im aktiven Profil ausgeblendet. Tests für UI-Kauf, Fokus und Save. Preise/Effekte vorläufig; visuelle und Hardwareabnahme offen. CI ausstehend.
+
+## 0.0.61 — 2026-12-15
+- 0.0.60 CI 49451108281 bestanden.
+- Szenenbasierte Upgrade-Regression: tatsächliche Renninstanz prüft Tempo, Beschleunigung, Grip, Schaden und Schild, unveränderte Gegner und Entwicklungsmodus sowie erneute Profilanwendung/Reset ohne Stapelung. Kein gefahrener Hardwaretest; CI offen.
