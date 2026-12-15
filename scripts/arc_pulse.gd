@@ -170,8 +170,9 @@ func try_fire(parent: Node3D, source: CharacterBody3D, forward: Vector3, racer_i
 		shape = bolt
 	else:
 		var sphere := SphereMesh.new()
-		sphere.radius = 0.22
-		sphere.height = 0.44
+		var radius := float(p.get("orb_radius", 0.22))
+		sphere.radius = radius
+		sphere.height = radius * 2.0
 		shape = sphere
 	var material := StandardMaterial3D.new()
 	var tint := Color(String(p.get("color", "55f8ff")))

@@ -33,7 +33,7 @@ func run_tests() -> void:
 			else:
 				check(is_equal_approx(float(p["cooldown"]), float(base["cooldown"]) * float(neutral["cooldown"]) / Pulse.COOLDOWN), "offense applied once")
 				check(p["speed"] == base["speed"] and p["range"] == base["range"], "weapon fixed travel")
-	check(supported == 2, "two individual weapon prototypes")
+	check(supported == 5, "five individual weapon prototypes")
 	var cryo := Drivers.combat("D04", "V02")
 	var hydro := Drivers.combat("D04", "V05")
 	check(cryo["damage"] == 12 and hydro["damage"] == 17, "GameBlamer strength composition")

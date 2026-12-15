@@ -75,5 +75,8 @@
 - [x] 0.0.32: Rubicon und Aethelgard, erste lokale dynamische Mechanik auf allen zwölf Welten (Regression bestanden).
 - [ ] Fahrzeugspezifische Offensive, Defensive und Heckausrüstung schrittweise nach Nutzerkanon entwickeln; vollständige Kampfrunden, Streckendesign und praktische Balance.
 
-- [x] 0.0.33: erste zwei individuelle Impulslaser-Profile für V02/V05 (CI ausstehend).
+- [x] 0.0.33: erste zwei individuelle Impulslaser-Profile für V02/V05 (Regression bestanden).
 - [ ] Weitere Energie-, Plasma-, Raketen- und Spezialeffekte nach Nutzerkanon; individuelle Defensive und Heckausrüstung; vollständige Kampfrunden.
+
+- [x] 0.0.34: drei individuelle Plasma-Offensivprofile V03/V06/V11 (CI ausstehend).
+- [ ] V09/V12 Energieprofile, V07 Säure-Plasma-Statuswirkung, V01/V04/V08/V10 fiktive Raketenfamilien; anschließend Defensive und Heckausrüstung.

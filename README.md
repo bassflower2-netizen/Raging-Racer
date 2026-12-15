@@ -1,7 +1,7 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.33 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.34 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
@@ -58,3 +58,5 @@ Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwö
 0.0.31: alle 22 Testgruppen, Windows-Export und Upload bestanden (Run 49428487256). 0.0.32: Rubicon mit losen Schotterpassagen und begrenzten Sprungzonen samt einmaligem Landetempo-Verlust. Aethelgard mit geschwindigkeitsabhängiger Aquaplaning-Annäherung. Alle zwölf Welten haben nun mindestens eine lokale dynamische Mechanik auf derselben Greybox. Keine neuen Strecken, echten Rampen, Reifen-/Flüssigkeitssimulation oder Fahrzeugmodelle. CI ausstehend.
 
 0.0.32: alle 23 Testgruppen, Windows-Export und Upload bestanden (Run 49428956235). 0.0.33: zwei individuelle Offensivprototypen V02 Cryo Twin Pulse und V05 Hydro Bow Pulse; schnell fliegende sichtbare Energieimpulse, eigene Spielwerte, gemeinsame Sweep-Kollision, Fahrerbonus und KI. Restliche zehn Fahrzeuge Arc-Pulse-Platzhalter. Keine finalen Waffenmodelle, Doppelläufe, weitere Spezialeffekte, Defensive oder Heckwaffen. CI ausstehend.
+
+0.0.33: alle 24 Testgruppen, Windows-Export und Upload bestanden (Run 49429381808). 0.0.34: V03/V06/V11 mit eigenen Plasmaimpulsen, unterschiedlicher Kadenz, Stärke, Reichweite und sichtbarer Kugelgröße. Fünf individuelle Offensivprototypen, sieben Arc-Pulse-Platzhalter. Fahrerwerte, Fahrprofile und bisherige Laser unverändert. Keine Flächenwirkung, echten Doppelläufe, drehende Kanonen oder Heck-/Defensivsysteme. CI ausstehend.

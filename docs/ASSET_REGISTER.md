@@ -31,3 +31,5 @@ Keine Audio-, Bild-, Modell- oder ROM-Dateien enthalten. Neue Assets erst nach H
 | Rubicon-/Aethelgard-Zonen 0.0.32 | Vorhandene eigene prozedurale CylinderMesh-/BoxMesh-Markierungen mit eigenen Farbwerten | Platzhalter, keine externe Textur oder Rampenmodelle |
 
 | Energieimpulse V02/V05 | Eigene prozedurale BoxMesh-Form und Farbmaterial | Keine externe Grafik, kein finales Waffenmodell |
+
+| Plasmaimpulse V03/V06/V11 | Eigene prozedurale SphereMesh-Größen und Farbmaterial | Keine externe Grafik, kein finales Waffenmodell |

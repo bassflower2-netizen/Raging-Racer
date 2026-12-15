@@ -192,3 +192,8 @@
 - 0.0.32: alle 23 Testgruppen, Windows-Export und Upload bestanden (Run 49428956235).
 - V02/V05 erhalten eigene Impulsenergie-Profile (Cryo Twin Pulse/Hydro Bow Pulse), individuelle Geschwindigkeit, Reichweite, Schaden, Intervall und Farbe/Längsform. Fahrerbonus einmal auf Waffenbasis, KI verwendet gleiches Profil, übrige zehn Chassis behalten Arc Pulse als Platzhalter. Menü/HUD zeigen tatsächlich aktive Waffen. Alle Fahrer- und Fahrprofilwerte unverändert.
 - Neue Modell-/Szenenregression, Skill v0.1.34. CI ausstehend. Einzelne schnelle Bolzen statt finaler Zwillingswaffenmontage; keine Strahlphysik, Abkühl-/Wettereffekte, neue Defensiv-/Heckwaffen oder reale Waffensimulation.
+
+## 0.0.34 — 2026-12-15
+- 0.0.33: alle 24 Testgruppen, Windows-Export und Upload bestanden (Run 49429381808).
+- V03 Mire Heavy Plasma, V06 Gale Rotary Plasma und V11 Vacuum Twin Plasma erhalten eigene Offensivprototypen, Kugelvisualisierung, Schaden, Kadenz und Reichweite. Fünf individuelle Profile, sieben Arc-Pulse-Platzhalter. Keine Änderungen der bisherigen Waffen-, Fahr- oder Fahrerwerte.
+- Bestehende Waffentests auf fünf Profile erweitert, neue Plasma-Szenenregression für Spieler/KI, Schutz und Reset. Skill v0.1.35. CI ausstehend. Kein Flächenschaden, reale Waffenphysik, rotierendes Modell, Zwillingsläufe oder finale Ausrüstung.

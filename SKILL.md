@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.34
+# GameBlamer Game Developer Skill v0.1.35
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -168,3 +168,7 @@
 ## Individuelle Offensivprofile
 - Chassis-ID wählt eigenes Profil unabhängig von Fahrer/Welt; unveränderliche Basisdaten. Offensivbonus teilt Basisintervall, Waffenstärke multipliziert Basisschaden genau einmal, Defensive bleibt Schildkapazität. Projektil trägt eigene Geschwindigkeit, Reichweite, Schaden und sichtbare Darstellung; gemeinsame Sweep-Kollision, Besitzerprüfung, Schutz, Shutdown und Reset. KI verwendet dieselben Profile und begrenzt die Sichtlinie auf ihre eigene Spielreichweite. Neutrales Arc-Pulse-Verhalten und noch nicht umgesetzte Fahrzeuge explizit als Platzhalter erhalten.
 - 0.0.33: V02/V05 als schnelle einzelne Energieimpulse (keine echten Strahlen, Doppelläufe oder finalen Montagepunkte). Tests für 144 Fahrer-/Chassis-Paare, zwei echte Szenentreffer, KI, Wand, Cooldown, Reset und Baseline. Eigene vorläufige Spielwerte, keine realen Waffendaten. Weitere Waffenfamilien und Defensive/Heck separat entwickeln.
+
+## Plasma-Profile
+- V03/V06/V11 als schwere, schnelle bzw. reichweitenbetonte fiktive Energieimpulse, jeweils eigener visueller Kugelradius. Nur Darstellung, kein vergrößerter Trefferbereich. Gemeinsamer Sweep und unveränderte Fahrerkomposition; vorhandene Laser und neutrale Arc Pulse unverändert. Keine neuen Status- oder Flächeneffekte, keine echten Montagepunkte oder Rotation behaupten.
+- Alle 144 Chassis-/Fahrer-Paare prüfen, neue Plasma-Szenen mit gleicher KI-Chassis-ID und unabhängigem Fahrer, Cooldown, Schutz, Wand, Eigentümer, Ablauf, Finish und Reset. Vorläufige eigene Spielwerte; separate praktische Balanceabnahme.

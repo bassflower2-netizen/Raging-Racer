@@ -1,4 +1,4 @@
-# Prüfstand 0.0.33
+# Prüfstand 0.0.34
 - 0.0.2: Run 49411064647 erfolgreich (Import, Rundenregression, Headless-Start).
 - 0.0.3: Run 49411549406 erfolgreich (zusätzlich Windows-x64-Export und Artefakt-Upload).
 - 0.0.4: Run 49411779149 erfolgreich (zusätzlich Fahrdynamikregression).
@@ -82,3 +82,6 @@
 
 - 0.0.32: alle 23 Testgruppen, Windows-Export und Upload bestanden (Run 49428956235).
 - 0.0.33: zwei eigene Waffenprofile, unveränderte neutrale Basis, Fahrerkomposition und Szenenanbindung statisch geprüft; Laufzeitregression/Export ausstehend. Keine visuelle Abnahme, praktische Kampf-Balance oder vollständige Ausrüstung aller Fahrzeuge.
+
+- 0.0.33: alle 24 Testgruppen, Windows-Export und Upload bestanden (Run 49429381808).
+- 0.0.34: drei Plasma-Profile und Kugelgrößen statisch geprüft, bestehende Testfälle erhalten, zusätzliche Modell-/Szenenregression ausstehend. Keine visuelle Abnahme, praktische Kampf-Balance oder fertige Waffenmodelle.
