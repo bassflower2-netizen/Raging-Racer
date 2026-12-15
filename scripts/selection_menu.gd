@@ -18,6 +18,11 @@ var launch_pending: bool = false
 var menu_controls: Array[Control] = []
 var stick_latches: Dictionary = {}
 var status_label: Label
+var diagnostic_label: Label
+var last_pad_event: String = "keines"
+var last_field: int = 0
+var previous_buttons: Array[Button] = []
+var next_buttons: Array[Button] = []
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -39,7 +44,7 @@ func _ready() -> void:
 	heading.add_theme_font_size_override("font_size", 32)
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.35"
+	subtitle.text = "12 Fahrer • 12 Fahrzeuge • 12 Welten | Entwicklungsmenü 0.0.36"
 	column.add_child(subtitle)
 	var fields := HBoxContainer.new()
 	fields.add_theme_constant_override("separation", 20)
@@ -57,13 +62,17 @@ func _ready() -> void:
 	launch_button.pressed.connect(request_launch)
 	column.add_child(launch_button)
 	var help := Label.new()
-	help.text = "Pad: links/rechts Feld • hoch/runter Auswahl • A weiter/bestätigen • Start Rennen | Maus / Tab / Enter • F5 Rennen"
+	help.text = "Pad: links/rechts Feld • hoch/runter Auswahl • A weiter/bestätigen • Start Rennen | Maus / Tab / Enter • F5 Rennen • F2 Diagnose"
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(help)
 	status_label = Label.new()
 	status_label.text = "Wähle Fahrer, Fahrzeug und Planet."
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(status_label)
+	diagnostic_label = Label.new()
+	diagnostic_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	diagnostic_label.hide()
+	column.add_child(diagnostic_label)
 	menu_controls.assign([driver_picker, vehicle_picker, world_picker, launch_button])
 	for i in range(menu_controls.size()):
 		var control := menu_controls[i]
@@ -71,6 +80,7 @@ func _ready() -> void:
 		var next := menu_controls[posmod(i + 1, menu_controls.size())]
 		control.focus_previous = control.get_path_to(previous)
 		control.focus_next = control.get_path_to(next)
+		control.focus_entered.connect(_on_field_focus.bind(i))
 	fit_label = Label.new()
 	fit_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	fit_label.add_theme_font_size_override("font_size", 19)
@@ -104,9 +114,29 @@ func add_picker(parent: HBoxContainer, title: String, entries: Array) -> OptionB
 	var label := Label.new()
 	label.text = title
 	col.add_child(label)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	col.add_child(row)
+	var previous := Button.new()
+	previous.text = "‹"
+	previous.tooltip_text = title + ": vorherige Auswahl"
+	previous.custom_minimum_size = Vector2(32, 44)
+	previous.focus_mode = Control.FOCUS_NONE
+	row.add_child(previous)
 	var picker := OptionButton.new()
 	picker.custom_minimum_size.y = 44
-	col.add_child(picker)
+	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(picker)
+	var next := Button.new()
+	next.text = "›"
+	next.tooltip_text = title + ": nächste Auswahl"
+	next.custom_minimum_size = Vector2(32, 44)
+	next.focus_mode = Control.FOCUS_NONE
+	row.add_child(next)
+	previous_buttons.append(previous)
+	next_buttons.append(next)
+	previous.pressed.connect(cycle_picker.bind(picker, -1))
+	next.pressed.connect(cycle_picker.bind(picker, 1))
 	for entry: Dictionary in entries:
 		picker.add_item(entry["name"])
 		picker.set_item_metadata(picker.item_count - 1, entry["id"])
@@ -186,12 +216,29 @@ func refresh() -> void:
 	var origin := Catalog.world(d["home_world"])
 	details.text = "%s | Signatur: %s | Herkunft: %s\n%s\n\nSTÄRKEN\n%s\n\nSCHWÄCHEN\n%s\n\nFAHRZEUG\n" % [d["name"], signature["name"], origin["name"], d["biography"], d["strengths"], d["weaknesses"]] + details.text
 	details.scroll_to_line(0)
+	update_diagnostic()
+
+func _on_field_focus(index: int) -> void:
+	last_field = index
+	update_diagnostic()
+
+func update_diagnostic() -> void:
+	if not is_instance_valid(diagnostic_label) or not diagnostic_label.visible:
+		return
+	var pads: PackedStringArray = []
+	for device in Input.get_connected_joypads():
+		pads.append("#%d %s" % [device, Input.get_joy_name(device).left(32)])
+	diagnostic_label.text = "Pad: %s | Letztes Ereignis: %s\nFeld: %s | Auswahl: %s / %s / %s | Start: %s" % [
+		", ".join(pads) if not pads.is_empty() else "kein Gerät erkannt",
+		last_pad_event, ["Fahrer", "Fahrzeug", "Planet", "Rennstart"][last_field],
+		driver_id, vehicle_id, world_id, "lädt" if launch_pending else "bereit"]
 
 # Raw gamepad events are handled before Godot's default OptionButton navigation.
 # No controller popup is needed; mouse/keyboard retain their native dropdowns.
 func focused_index() -> int:
 	var focus := get_viewport().gui_get_focus_owner()
-	return maxi(0, menu_controls.find(focus))
+	var index := menu_controls.find(focus)
+	return index if index >= 0 else last_field
 
 func move_field(direction: int) -> void:
 	var index := posmod(focused_index() + direction, menu_controls.size())
@@ -202,8 +249,10 @@ func change_value(direction: int) -> void:
 	if index >= 3:
 		move_field(direction)
 		return
-	var picker := menu_controls[index] as OptionButton
-	if picker.item_count == 0:
+	cycle_picker(menu_controls[index] as OptionButton, direction)
+
+func cycle_picker(picker: OptionButton, direction: int) -> void:
+	if launch_pending or picker.item_count == 0:
 		return
 	var item := posmod(picker.selected + direction, picker.item_count)
 	picker.select(item)
@@ -220,11 +269,19 @@ func confirm_field() -> void:
 func _input(event: InputEvent) -> void:
 	if menu_controls.size() != 4:
 		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2:
+		get_viewport().set_input_as_handled()
+		diagnostic_label.visible = not diagnostic_label.visible
+		update_diagnostic()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F5:
 		get_viewport().set_input_as_handled()
 		request_launch()
 		return
 	if event is InputEventJoypadButton:
+		if event.pressed:
+			last_pad_event = "#%d Taste %d" % [event.device, event.button_index]
+			update_diagnostic()
 		if event.button_index not in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_A, JOY_BUTTON_START]:
 			return
 		get_viewport().set_input_as_handled()
@@ -238,6 +295,9 @@ func _input(event: InputEvent) -> void:
 			JOY_BUTTON_A: confirm_field()
 			JOY_BUTTON_START: request_launch()
 	elif event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+		if absf(event.axis_value) >= 0.65:
+			last_pad_event = "#%d Achse %d: %.2f" % [event.device, event.axis, event.axis_value]
+			update_diagnostic()
 		get_viewport().set_input_as_handled()
 		if launch_pending:
 			return
@@ -263,6 +323,7 @@ func launch_failed(message: String) -> void:
 	launch_button.disabled = false
 	status_label.text = message
 	launch_button.grab_focus()
+	update_diagnostic()
 
 func request_launch() -> void:
 	if launch_pending:
@@ -273,4 +334,6 @@ func request_launch() -> void:
 	launch_pending = true
 	launch_button.disabled = true
 	status_label.text = "Rennen wird geladen ..."
+	update_diagnostic()
+	print("Race launch requested: %s / %s / %s" % [driver_id, vehicle_id, world_id])
 	launch_requested.emit(vehicle_id, world_id, driver_id)

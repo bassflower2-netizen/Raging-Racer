@@ -88,3 +88,6 @@
 
 - 0.0.34: CI 49429790860 erfolgreich, 25 Testgruppen und Windows-Export/Upload bestanden.
 - Nutzerbericht 0.0.33: Rennstart nicht möglich, Controller fokussiert nur Felder; bisherige Signaltests deckten physische UI-Bedienung und Layout nicht ab. 0.0.35: Layout-/Viewport-Eingabetests ergänzt. CI und echte Windows-Hardwareabnahme ausstehend, genaue ursprüngliche Ursache nicht reproduziert.
+
+- 0.0.35: CI 49430334083 erfolgreich, 26 Testgruppen einschließlich Viewport-Eingabe, Windows-Export und Upload bestanden. Hardwarebericht noch nicht auf physischem Gerät nachgetestet.
+- 0.0.36: direkte Auswahlpfeile, F2-Diagnose, Fokusverlust und Start-Retry statisch geprüft; erweiterte Laufzeitregression/Export ausstehend. Physische Windows-Abnahme fehlt weiterhin.

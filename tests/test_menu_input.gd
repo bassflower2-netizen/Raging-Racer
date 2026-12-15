@@ -45,6 +45,15 @@ func click_at(point: Vector2) -> void:
 	release.pressed = false
 	root.push_input(release, true)
 
+func key_press(code: Key) -> void:
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.pressed = true
+	root.push_input(event, true)
+	var release := event.duplicate() as InputEventKey
+	release.pressed = false
+	root.push_input(release, true)
+
 func run_tests() -> void:
 	var shell: Shell = ShellScene.instantiate() as Shell
 	root.add_child(shell)
@@ -55,10 +64,24 @@ func run_tests() -> void:
 	check(visible.encloses(start_rect) and start_rect.size.y >= 48.0, "start button fully inside viewport")
 	check(start_rect.end.y < shell.menu.details.get_global_rect().position.y, "start above details")
 	check(root.gui_get_focus_owner() == shell.menu.driver_picker, "initial controller focus")
+	check(shell.menu.previous_buttons.size() == 3 and shell.menu.next_buttons.size() == 3, "three direct mouse selector pairs")
+	for i in range(3):
+		check(visible.encloses(shell.menu.previous_buttons[i].get_global_rect()) and visible.encloses(shell.menu.next_buttons[i].get_global_rect()), "selector arrows visible")
+		click_at(shell.menu.next_buttons[i].get_global_rect().get_center())
+		check([shell.menu.driver_id, shell.menu.vehicle_id, shell.menu.world_id][i] == ["D02", "V02", "P02"][i], "real mouse next changes selected ID")
+		click_at(shell.menu.previous_buttons[i].get_global_rect().get_center())
+		check([shell.menu.driver_id, shell.menu.vehicle_id, shell.menu.world_id][i] == ["D01", "V01", "P01"][i], "real mouse previous restores ID")
+	shell.menu.driver_picker.grab_focus()
+	key_press(KEY_F2)
+	check(shell.menu.diagnostic_label.visible and shell.menu.diagnostic_label.text.contains("D01 / V01 / P01"), "diagnostic shows current IDs")
 	pad(JOY_BUTTON_DPAD_DOWN)
+	check(shell.menu.diagnostic_label.text.contains("D02 / V01 / P01") and shell.menu.diagnostic_label.text.contains("Taste"), "diagnostic follows pad selection")
+	key_press(KEY_F2)
+	check(not shell.menu.diagnostic_label.visible, "diagnostic can be hidden")
 	check(shell.menu.driver_id == "D02", "controller changes driver")
 	pad(JOY_BUTTON_A)
 	check(root.gui_get_focus_owner() == shell.menu.vehicle_picker, "A advances to vehicle")
+	shell.menu.vehicle_picker.release_focus()
 	pad(JOY_BUTTON_DPAD_UP)
 	check(shell.menu.vehicle_id == "V12", "controller wraps vehicle")
 	pad(JOY_BUTTON_DPAD_RIGHT)
@@ -91,6 +114,12 @@ func run_tests() -> void:
 		quit(1)
 		return
 	check(shell.menu.driver_id == "D02" and shell.menu.vehicle_id == "V12" and shell.menu.world_id == "P03", "choices persist")
+	# Invalid request at shell boundary must leave a retryable menu.
+	shell.request_race("INVALID", "P03", "D02")
+	await process_frame
+	await process_frame
+	check(is_instance_valid(shell.menu) and not shell.transition_pending and not shell.menu.launch_pending and not shell.menu.launch_button.disabled, "failed launch is retryable")
+	check(shell.menu.status_label.text.contains("fehlgeschlagen"), "failed launch displays reason")
 	pad(JOY_BUTTON_START)
 	await process_frame
 	await process_frame

@@ -59,3 +59,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.34: Mire-Crusher, Gale-Phantom and Zero-G Striker now have distinct plasma orb prototypes. Five individual weapon profiles; seven remaining placeholders. Same F/X controls, shield/recovery and driver bonuses. Orb size is visual only. New CI pending.
 
 0.0.35 menu hotfix: Race Start button directly below the three pickers. D-pad/left stick left/right selects field, up/down changes value, A advances or confirms Race Start, Start launches from any picker. F5 starts directly on keyboard; mouse dropdowns retained. Esc/View returns from race. Report whether selection and launch work on physical hardware. CI pending. No gameplay changes.
+
+0.0.36: direct previous/next mouse buttons beside all three pickers; controller controls unchanged. F2 toggles local menu diagnostics (connected gamepads, latest button/axis event, selected IDs, launch status). F5 still starts directly. On failure capture a screenshot with F2 enabled. Launch request logged locally. CI pending, physical hardware verification still needed.

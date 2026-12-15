@@ -202,3 +202,7 @@
 - 0.0.34: alle 25 Testgruppen, Windows-Export und Upload bestanden (Run 49429790860).
 - Nutzer meldet auf 0.0.33: keine Rennstartmöglichkeit, Gamepad nur Feldfokus. Startbutton direkt unter Auswahl, expliziter Viewport-Anker, kurze Hinweise, scrollbare Details, Controller-Direktauswahl via D-Pad/Stick, A/Start, F5. Fehlermeldung und erneuter Startversuch.
 - Neue Viewport-Ereignisregression statt ausschließlich programmatischer Signalaufrufe; Skill v0.1.36. CI ausstehend; reale Hardwareursache und Abnahme noch offen. Keine Gameplay-Änderung.
+
+## 0.0.36 — 2026-12-15 — Menü-Fallback und Diagnose
+- 0.0.35: alle 26 Testgruppen, Export und Upload erfolgreich (Run 49430334083). Physische Hardwareabnahme fehlt weiterhin.
+- Direkte Maus-Pfeile an allen drei Feldern, letzter Feldfokus als Rückfall, F2-Menüdiagnose für Geräte/Ereignisse/IDs/Startstatus. Lokale Startprotokollierung. Erweiterte bestehende Eingaberegression für Pfeilklicks, Diagnose, Fokusverlust und ungültigen Start mit Retry. Skill v0.1.37, CI offen. Keine Fahr-/Waffen-/Fahreränderung.

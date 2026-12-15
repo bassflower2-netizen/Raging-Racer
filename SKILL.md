@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.36
+# GameBlamer Game Developer Skill v0.1.37
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -176,3 +176,6 @@
 ## UI-Hardware-Hotfix und Abnahme
 - Nutzer meldet 0.0.33: Rennen nicht startbar und Xbox-Controller fokussiert nur Auswahlfelder. Hardwarebericht hat Vorrang vor grüner CI. Ursache nicht ohne Reproduktion als bewiesen ausgeben. Menü-Root an Viewport ankern, Startaktion vor scrollbaren Details halten, lange technische Hinweise kürzen. Controller-Rohereignisse explizit verarbeiten, nicht allein auf GUI-Popups verlassen; D-Pad/Stick links/rechts Feld, hoch/runter Wert, A weiter/bestätigen, Start direkt, F5 direkt. Ein Schritt pro Stick-Auslenkung mit Hysterese; kein doppeltes GUI-Ereignis. Maus-Dropdowns und native Tastaturbedienung erhalten. Fehler beim Übergang sichtbar machen, erneuten Versuch ermöglichen.
 - Neue Regression muss echte synthetische Eingabeereignisse über den Viewport schicken, Layoutgrenzen prüfen, die drei Auswahlwerte im gestarteten Rennen prüfen, Rückkehr und erneuten Start testen; direkte Signal-/Methodentests allein reichen nicht. Windows-Controller und Darstellung erst nach Nutzer-Hardwaretest als bestätigt bezeichnen. Keine weiteren Features vor Behebung einer gemeldeten Startblockade.
+
+## Bedienungsdiagnose und Fallback
+- Native Auswahl um sichtbare direkte Vor-/Zurück-Schaltflächen ergänzen; dieselbe ID-/Signal-Logik wie Controller verwenden, kein zweiter Auswahlzustand. Hilfsschaltflächen nicht in Tab-Reihenfolge aufnehmen, letzten gültigen Feldfokus bei Fokusverlust erhalten. F2-Diagnose lokal, zeigt erkannte Geräte und letzte Eingabe sowie Auswahl-IDs; keine Übertragung personenbezogener Daten. Startanforderung lokal protokollieren. Tests für tatsächliche Pfeilklicks, Diagnose, Fokusverlust und Fehler-/Retry-Pfad. Keine neue Gameplay-Funktion vor Hardwareabnahme.
