@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.66
+# GameBlamer Game Developer Skill v0.1.67
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -256,3 +256,5 @@
 - Reine Profiltests durch instanziierte Rennszenen ergänzen: tatsächliche Drive-/Combat-Werte, Gegnerisolation, Modustrennung und erneute Profilanwendung plus Reset prüfen. Szenentest nicht als Hardware-Fahrtest ausgeben.
 
 - Karriererückkehr direkt in geladenen Fortschritt führen, zuvor gewählte IDs nur aus weiterhin gültigen Besitz-/Freischaltlisten übernehmen. Ergebnisverbuchung und Rückkehr in einer Szenenregression prüfen; Sitzungswahl nicht mit dauerhafter Speicherung verwechseln.
+
+- Letzte bestätigte Rennwahl vor Start persistent speichern, mit zentraler Zugangsprüfung und transaktionaler Zustandskopie. Schema-Migration erhält Fortschritt, Auswahl darf keine Freischaltung umgehen. Neustart mit neuer Shell testen.

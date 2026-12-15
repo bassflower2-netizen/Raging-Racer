@@ -412,6 +412,20 @@ func run_tests() -> void:
 	check(shell.career_menu.vehicle_picker.get_item_metadata(shell.career_menu.vehicle_picker.selected) == "V01" and shell.career_menu.world_picker.get_item_metadata(shell.career_menu.world_picker.selected) == "P01", "invalid return choices ignored")
 	root.remove_child(shell)
 	shell.free()
+	var restarted := Shell.new()
+	restarted.career_path = save_path + ".shell"
+	root.add_child(restarted)
+	restarted.show_career_menu()
+	restarted.career_menu.resume()
+	check(restarted.career_menu.driver_picker.get_item_metadata(restarted.career_menu.driver_picker.selected) == "D03", "new shell restores saved driver")
+	check(not restarted.career_menu.access.remember_selection("D03", "V01", "P03"), "locked selection cannot persist")
+	var prior_schema := restarted.career_menu.access.progress.snapshot()
+	prior_schema["schema_version"] = 3
+	prior_schema.erase("last_selection")
+	var migrated := Progress.new()
+	check(migrated.restore_snapshot(prior_schema) and migrated.last_selection()["driver"] == "D01" and migrated.points_for("P01") == 10, "v3 migration defaults selection and retains progress")
+	root.remove_child(restarted)
+	restarted.free()
 	for suffix in ["", ".bak", ".tmp"]:
 		if FileAccess.file_exists(save_path + ".shell" + suffix):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path + ".shell" + suffix))

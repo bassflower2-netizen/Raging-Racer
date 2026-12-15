@@ -132,7 +132,10 @@ func finish_entry(success: bool) -> void:
 	active = success
 	var error := access.last_error
 	refresh()
-	if not success:
+	if success:
+		var choice := access.progress.last_selection()
+		restore_selection(choice["driver"], choice["vehicle"], choice["world"])
+	else:
 		status_label.text += " Fehler: %d" % error
 
 func buy_offer() -> void:

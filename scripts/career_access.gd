@@ -82,3 +82,21 @@ func buy_upgrade(vehicle: String, category: String) -> bool:
 		return false
 	progress = candidate
 	return true
+
+## Persist the last valid race selection before entering a race.
+func remember_selection(driver: String, vehicle: String, world: String) -> bool:
+	if not Rules.can_start(progress, driver, vehicle, world):
+		last_error = ERR_INVALID_PARAMETER
+		return false
+	var candidate := Progress.new()
+	if not candidate.restore_snapshot(progress.snapshot()) or not candidate.remember_selection(driver, vehicle, world):
+		last_error = ERR_INVALID_DATA
+		return false
+	if candidate.last_selection() == progress.last_selection():
+		last_error = OK
+		return true
+	last_error = Save.save_progress(candidate, path)
+	if last_error != OK:
+		return false
+	progress = candidate
+	return true

@@ -1,5 +1,6 @@
 extends RefCounted
 ## Career qualification/wallet with validated snapshot serialization. No file IO yet.
+const Drivers = preload("res://scripts/driver_catalog.gd")
 const Catalog = preload("res://scripts/content_catalog.gd")
 const Points = preload("res://scripts/career_points.gd")
 const Ledger = preload("res://scripts/race_ledger.gd")
@@ -9,6 +10,16 @@ var _credits: int = 0
 var _session_serial: int = 0
 var _owned_vehicles: Array[String] = ["V01"]
 var _upgrades: Dictionary = {}
+var _last_selection: Dictionary = {"driver": "D01", "vehicle": "V01", "world": "P01"}
+
+func last_selection() -> Dictionary:
+	return _last_selection.duplicate()
+
+func remember_selection(driver: String, vehicle: String, world: String) -> bool:
+	if Drivers.driver(driver).is_empty() or not owns_vehicle(vehicle) or Catalog.world(world).is_empty():
+		return false
+	_last_selection = {"driver": driver, "vehicle": vehicle, "world": world}
+	return true
 const UPGRADE_CATEGORIES: Array[String] = ["engine", "traction", "offense", "defense"]
 
 func upgrade_level(vehicle: String, category: String) -> int:
@@ -70,13 +81,13 @@ func spend(amount: int) -> bool:
 
 # Preserve integer types through Godot Variant serialization (not JSON floats).
 func snapshot() -> Dictionary:
-	return {"schema_version": 3, "upgrades": _upgrades.duplicate(true), "owned_vehicles": _owned_vehicles.duplicate(), "world_points": _world_points.duplicate(true),
+	return {"schema_version": 4, "last_selection": _last_selection.duplicate(), "upgrades": _upgrades.duplicate(true), "owned_vehicles": _owned_vehicles.duplicate(), "world_points": _world_points.duplicate(true),
 		"posted_races": _posted_races.duplicate(true), "credits": _credits,
 		"session_serial": _session_serial}
 
 ## Validate all fields before changing any live state.
 func restore_snapshot(data: Dictionary) -> bool:
-	if not data.get("schema_version") is int or data.get("schema_version") not in [1, 2, 3]:
+	if not data.get("schema_version") is int or data.get("schema_version") not in [1, 2, 3, 4]:
 		return false
 	var owned: Variant = data.get("owned_vehicles") if data["schema_version"] >= 2 else ["V01"]
 	if not owned is Array or not "V01" in owned:
@@ -86,7 +97,7 @@ func restore_snapshot(data: Dictionary) -> bool:
 		if not vehicle is String or Catalog.vehicle(vehicle).is_empty() or vehicle in validated_owned:
 			return false
 		validated_owned.append(vehicle)
-	var upgrades: Variant = data.get("upgrades") if data["schema_version"] == 3 else {}
+	var upgrades: Variant = data.get("upgrades") if data["schema_version"] >= 3 else {}
 	if not upgrades is Dictionary:
 		return false
 	for vehicle in upgrades:
@@ -97,6 +108,14 @@ func restore_snapshot(data: Dictionary) -> bool:
 				return false
 			if not upgrades[vehicle][category] is int or upgrades[vehicle][category] != 1:
 				return false
+	var selection: Variant = data.get("last_selection") if data["schema_version"] == 4 else {"driver": "D01", "vehicle": "V01", "world": "P01"}
+	if not selection is Dictionary or selection.size() != 3:
+		return false
+	for key in ["driver", "vehicle", "world"]:
+		if not selection.get(key) is String:
+			return false
+	if Drivers.driver(selection["driver"]).is_empty() or selection["vehicle"] not in validated_owned or Catalog.world(selection["world"]).is_empty():
+		return false
 	var points: Variant = data.get("world_points")
 	var posted: Variant = data.get("posted_races")
 	var credits: Variant = data.get("credits")
@@ -119,6 +138,7 @@ func restore_snapshot(data: Dictionary) -> bool:
 				return false
 			if parts[0].to_int() <= 0 or parts[0].to_int() > serial or parts[1].to_int() <= 0:
 				return false
+	_last_selection = selection.duplicate()
 	_upgrades = upgrades.duplicate(true)
 	_owned_vehicles = validated_owned
 	_world_points = points.duplicate(true)

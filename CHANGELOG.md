@@ -331,3 +331,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.62 — 2026-12-15
 - 0.0.61 CI 49451518048 bestanden.
 - Nach Karriererennen direkt zur geladenen Garage zurück, letzte Fahrer-/Fahrzeug-/Weltwahl innerhalb der Spielsitzung wiederherstellen, sofern weiterhin erlaubt. Gespeichertes Ergebnis erneut laden; ungültige Auswahl ignorieren. Szenenregression mit injiziertem Finish ergänzt. Auswahl noch nicht über Programmneustart persistent; Hardwaretest offen. CI ausstehend.
+
+## 0.0.63 — 2026-12-15
+- 0.0.62 CI 49451949141 bestanden.
+- Save-Schema 4 speichert letzte gültige Rennwahl vor Start; Fortsetzen stellt sie auch nach Neustart wieder her. Migration 1–3 mit Starterauswahl ohne Verlust von Fortschritt. Nicht freigeschaltete Rennwahl blockiert, Schreibfehler verhindert Start. Tests mit neuer Shell und Migration; CI offen. Ungestartete Menüauswahl wird nicht gespeichert, Hardwaretest offen.
