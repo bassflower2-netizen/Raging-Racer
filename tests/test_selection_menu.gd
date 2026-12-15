@@ -15,7 +15,13 @@ func _initialize() -> void:
 
 func run_tests() -> void:
 	var shell: Shell = ShellScene.instantiate() as Shell
+	shell.start_in_development = true
 	root.add_child(shell)
+	if not is_instance_valid(shell.menu):
+		printerr("FAIL: development fixture did not open menu")
+		shell.queue_free()
+		quit(1)
+		return
 	check(shell.menu.vehicle_picker.item_count == 12 and shell.menu.world_picker.item_count == 12, "all catalog entries selectable")
 	check(shell.menu.driver_picker.item_count == 12, "all drivers selectable")
 	check(shell.menu.select_driver("D04"), "GameBlamer selectable")

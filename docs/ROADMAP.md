@@ -167,3 +167,5 @@
 - [x] 0.0.67: Menü-Konfliktbehandlung und explizites Neuladen (CI offen).
 
 - [x] 0.0.68: Fortschrittsbalken und getrennte Transaktionsmeldungen (CI offen).
+
+- [x] 0.0.69: Entwicklungsfixtures und CI-Zeitlimits korrigiert (CI offen).

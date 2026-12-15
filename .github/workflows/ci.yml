@@ -27,7 +27,8 @@ jobs:
         run: |
           set -euo pipefail
           run_checked() {
-            "$GODOT" --headless --path . "$@" 2>&1 | tee "$RUNNER_TEMP/godot.log"
+            echo "Running Godot: $*"
+            timeout --kill-after=10s 120s "$GODOT" --headless --path . "$@" 2>&1 | tee "$RUNNER_TEMP/godot.log"
             if grep -Eq 'SCRIPT ERROR:|(^|[[:space:]])ERROR:|Parse Error:|FAIL:' "$RUNNER_TEMP/godot.log"; then return 1; fi
           }
           run_checked --editor --import
@@ -119,7 +120,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/windows
-          "$GODOT" --headless --path . --export-release "Windows Desktop" "$PWD/build/windows/RagingRacer.exe" 2>&1 | tee "$RUNNER_TEMP/export.log"
+          timeout --kill-after=10s 180s "$GODOT" --headless --path . --export-release "Windows Desktop" "$PWD/build/windows/RagingRacer.exe" 2>&1 | tee "$RUNNER_TEMP/export.log"
           if grep -Eq 'SCRIPT ERROR:|(^|[[:space:]])ERROR:|Parse Error:' "$RUNNER_TEMP/export.log"; then exit 1; fi
           test -s build/windows/RagingRacer.exe
           test -s build/windows/RagingRacer.pck

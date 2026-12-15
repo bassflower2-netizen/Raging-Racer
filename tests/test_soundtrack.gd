@@ -44,7 +44,13 @@ func run_tests() -> void:
 	empty.free()
 	var shell: Shell = ShellScene.instantiate() as Shell
 	shell.music_folder_override = folder
+	shell.start_in_development = true
 	root.add_child(shell)
+	if not is_instance_valid(shell.menu):
+		printerr("FAIL: development fixture did not open menu")
+		shell.queue_free()
+		quit(1)
+		return
 	var library := shell.music
 	check(library.tracks.size() == 2, "scan MP3 case insensitive, skip empty and nonmusic")
 	check(library.current_track == "01 First" and library.player.stream is AudioStreamMP3, "runtime load first track")
