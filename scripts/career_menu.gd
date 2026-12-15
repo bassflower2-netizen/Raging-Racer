@@ -251,3 +251,18 @@ func _input(event: InputEvent) -> void:
 			change_value(direction)
 		else:
 			move_field(direction)
+
+## Restore only choices still present in the validated owned/unlocked lists.
+func restore_selection(driver: String, vehicle: String, world: String) -> void:
+	if not active:
+		return
+	select_id(driver_picker, driver)
+	select_id(vehicle_picker, vehicle)
+	select_id(world_picker, world)
+	refresh_upgrade()
+
+func select_id(picker: OptionButton, id: String) -> void:
+	for i in range(picker.item_count):
+		if picker.get_item_metadata(i) == id:
+			picker.select(i)
+			return

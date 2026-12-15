@@ -327,3 +327,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.61 — 2026-12-15
 - 0.0.60 CI 49451108281 bestanden.
 - Szenenbasierte Upgrade-Regression: tatsächliche Renninstanz prüft Tempo, Beschleunigung, Grip, Schaden und Schild, unveränderte Gegner und Entwicklungsmodus sowie erneute Profilanwendung/Reset ohne Stapelung. Kein gefahrener Hardwaretest; CI offen.
+
+## 0.0.62 — 2026-12-15
+- 0.0.61 CI 49451518048 bestanden.
+- Nach Karriererennen direkt zur geladenen Garage zurück, letzte Fahrer-/Fahrzeug-/Weltwahl innerhalb der Spielsitzung wiederherstellen, sofern weiterhin erlaubt. Gespeichertes Ergebnis erneut laden; ungültige Auswahl ignorieren. Szenenregression mit injiziertem Finish ergänzt. Auswahl noch nicht über Programmneustart persistent; Hardwaretest offen. CI ausstehend.

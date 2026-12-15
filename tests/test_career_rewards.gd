@@ -1,4 +1,5 @@
 extends SceneTree
+const Shell = preload("res://scripts/game_shell.gd")
 const Race = preload("res://scripts/main.gd")
 const RaceScene = preload("res://scenes/main.tscn")
 const Director = preload("res://scripts/race_director.gd")
@@ -394,6 +395,26 @@ func run_tests() -> void:
 	check(is_equal_approx(untuned_race.drive.road_speed, float(expected_drive["speed"])) and untuned_race.combat.parameters(0) == expected_combat, "development race unaffected")
 	root.remove_child(untuned_race)
 	untuned_race.free()
+	var shell := Shell.new()
+	shell.career_path = save_path + ".shell"
+	root.add_child(shell)
+	shell.show_career_menu()
+	shell.career_menu.begin_new()
+	shell.start_career_race("P01", "D03", "V01")
+	check(shell.career_race and is_instance_valid(shell.race), "shell career launched")
+	shell.race.director.finish_order.assign([0])
+	shell.race.director.phase = Director.Phase.PLAYER_FINISHED
+	check(shell.race.settle_finished_race(), "shell race result saved")
+	shell.show_career_menu()
+	check(shell.career_menu.active and shell.career_menu.access.progress.points_for("P01") == 10, "return resumes saved career directly")
+	check(shell.career_menu.driver_picker.get_item_metadata(shell.career_menu.driver_picker.selected) == "D03", "return preserves selected driver")
+	shell.career_menu.restore_selection("INVALID", "V02", "P03")
+	check(shell.career_menu.vehicle_picker.get_item_metadata(shell.career_menu.vehicle_picker.selected) == "V01" and shell.career_menu.world_picker.get_item_metadata(shell.career_menu.world_picker.selected) == "P01", "invalid return choices ignored")
+	root.remove_child(shell)
+	shell.free()
+	for suffix in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(save_path + ".shell" + suffix):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path + ".shell" + suffix))
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)

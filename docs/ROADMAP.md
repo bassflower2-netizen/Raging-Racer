@@ -152,4 +152,6 @@
 
 - [x] 0.0.60: sichtbare Werkstatt mit Upgrade-Kauf (CI bestanden).
 
-- [x] 0.0.61: Szenenregression für Upgrade-Wirkung und Modustrennung (CI offen).
+- [x] 0.0.61: Szenenregression für Upgrade-Wirkung und Modustrennung (CI bestanden).
+
+- [x] 0.0.62: direkte Rückkehr zur Garage und Sitzungs-Auswahl (CI offen).

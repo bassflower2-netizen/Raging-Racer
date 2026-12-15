@@ -83,3 +83,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.60: Werkstatt im Karrieremenü, fahrzeugbezogene Kategorien, installierte Stufen, Testpreise und persistenter Kauf. Controller-Auswahl aktualisiert Angebote; visuelle Hardwareabnahme und endgültige Balance offen.
 
 0.0.61: Szenenbasierte Regression für tatsächliche Upgrade-Werte, Reset und getrennte Gegner-/Entwicklungsprofile ergänzt. Praktische Fahrabnahme weiterhin offen.
+
+0.0.62: nach Rennrückkehr direkt in die geladene Garage; letzte gültige Auswahl innerhalb der Sitzung erhalten, kein erneuter Fortsetzen-Klick. Dauerhafte Auswahl über Neustart und Hardwareabnahme offen.

@@ -10,6 +10,9 @@ const Soundtrack = preload("res://scripts/soundtrack.gd")
 var career_menu: CareerMenu
 var career_path: String = Save.DEFAULT_PATH
 var career_race: bool = false
+var career_driver_id: String = "D01"
+var career_vehicle_id: String = "V01"
+var career_world_id: String = "P01"
 var menu: Menu
 var race: Race
 var driver_id: String = "D01"
@@ -51,6 +54,7 @@ func _input(event: InputEvent) -> void:
 		music.set_muted(not music.muted)
 
 func show_career_menu() -> void:
+	var returning := career_race
 	if is_instance_valid(race):
 		if not race.can_leave_race():
 			transition_pending = false
@@ -68,6 +72,10 @@ func show_career_menu() -> void:
 	career_menu.race_requested.connect(request_career_race)
 	career_menu.development_requested.connect(request_development_menu)
 	add_child(career_menu)
+	if returning:
+		career_menu.resume()
+		if career_menu.active:
+			career_menu.restore_selection(career_driver_id, career_vehicle_id, career_world_id)
 	transition_pending = false
 
 func request_development_menu() -> void:
@@ -92,6 +100,9 @@ func start_career_race(world: String, driver: String, vehicle: String) -> void:
 		transition_pending = false
 		career_menu.status_label.text = "Karrierestart abgelehnt."
 		return
+	career_driver_id = driver
+	career_vehicle_id = vehicle
+	career_world_id = world
 	remove_child(career_menu)
 	career_menu.queue_free()
 	career_menu = null
