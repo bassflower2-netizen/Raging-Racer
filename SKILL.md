@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.47
+# GameBlamer Game Developer Skill v0.1.48
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -218,3 +218,5 @@
 - Bestätigte Zielreihenfolge aus RaceDirector statt Live-Rang zur Verbuchung verwenden. Ledger genau einmal schließen; offene Versuche bei Reset verwerfen, verbuchte Ergebnisse erhalten. Interner Karriere-Kontext ist kein freigegebenes Startmenü: Besitz, Weltfreischaltung und eindeutige Session-ID-Vergabe vor öffentlicher Anbindung prüfen. Injizierter Finish-Zustand ersetzt kein gefahrenes Rennen.
 
 - Modusabhängige HUD-Beschriftung erhalten und bestehende UI-Regression bei Änderungen prüfen: Testcredits müssen explizit als Test ausgewiesen bleiben.
+
+- Karriere-Session-IDs zentral im Fortschrittsobjekt vergeben, nicht durch UI/Aufrufer. Bei Save/Load auch den monotonen Session-Zähler validieren und erhalten; getrennte Renninstanzen mit demselben Fortschritt testen.

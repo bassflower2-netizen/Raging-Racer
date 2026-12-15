@@ -6,6 +6,12 @@ const Ledger = preload("res://scripts/race_ledger.gd")
 var _world_points: Dictionary = {}
 var _posted_races: Dictionary = {}
 var _credits: int = 0
+var _session_serial: int = 0
+
+## Allocate unique session prefixes within this career state; callers cannot reuse them.
+func allocate_session_id() -> String:
+	_session_serial += 1
+	return "career-%d" % _session_serial
 
 func points_for(world_id: String) -> int:
 	return int(_world_points.get(world_id, 0))

@@ -47,3 +47,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.39: tatsächliche Zerstörungen speisen das DEVELOPMENT-Rennledger, HUD zeigt vorläufige Testcredits und Platzierungspunkte-Vorschau. Kein CareerState-Settlement oder Spielstand. Modustrennung bleibt gewahrt.
 
 0.0.43: interne Szenenanbindung an In-Memory-Fortschritt, bestätigter Zielrang und einmalige Verbuchung; Session-ID vom internen Aufrufer. Keine öffentlich erreichbare Karriere, Besitz-/Weltprüfung oder Speicherung. CI offen.
+
+0.0.44: Session-Präfixe werden monoton durch CareerProgress vergeben. Zähler muss im künftigen Save erhalten bleiben. Noch keine Besitz-/Weltvalidierung.

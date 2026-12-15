@@ -255,3 +255,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 
 ### 0.0.43 — HUD regression hotfix
 - CI 49442964867 failed on development-only credit label. Restore explicit test label in development mode, retain career label for internal career context. No economy change; new CI pending.
+
+## 0.0.44 — 2026-12-15
+- 0.0.43 hotfix CI 49443986085 bestanden.
+- Karriereverwaltung vergibt eindeutige Session-Präfixe selbst statt durch Aufrufer; neuer Szenentest für zwei getrennte Renninstanzen mit gemeinsamem Fortschritt. Noch kein Save: Zähler muss künftig persistiert werden. Keine Änderung an Spielwerten oder öffentlicher Menüführung. CI offen.

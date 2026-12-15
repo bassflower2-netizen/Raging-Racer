@@ -73,7 +73,7 @@ func run_tests() -> void:
 	check(p.points_for("P02") == 54 and p.is_qualified("P02") and p.points_for("P03") == 0 and p.total_credits() == 45, "mixed qualification independent of wallet")
 	var live_progress := Progress.new()
 	var scene: Race = RaceScene.instantiate() as Race
-	check(scene.configure_career("V01", "P01", "D01", live_progress, "career-test"), "career context")
+	check(scene.configure_career("V01", "P01", "D01", live_progress), "career context")
 	root.add_child(scene)
 	check(not scene.settle_finished_race(), "countdown cannot settle")
 	check(scene.ledger.record_value_pickup("old", "old-item", 0, 100), "pending attempt")
@@ -90,6 +90,15 @@ func run_tests() -> void:
 	check(live_progress.points_for("P01") == 9, "reset preserves posted result")
 	root.remove_child(scene)
 	scene.free()
+	var second: Race = RaceScene.instantiate() as Race
+	check(second.configure_career("V01", "P01", "D01", live_progress), "second career session")
+	root.add_child(second)
+	second.director.finish_order.assign([0])
+	second.director.phase = Director.Phase.PLAYER_FINISHED
+	check(second.settle_finished_race(), "second scene has unique result ID")
+	check(live_progress.points_for("P01") == 19, "cross-scene result preserved")
+	root.remove_child(second)
+	second.free()
 	if failures == 0:
 		print("PASS: career reward tests")
 	quit(0 if failures == 0 else 1)

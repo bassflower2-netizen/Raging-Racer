@@ -87,11 +87,11 @@ func configure_selection(vehicle_id: String, world_id: String, driver_id: String
 	return true
 
 ## Internal career entry point; no unrestricted career menu is exposed.
-func configure_career(vehicle_id: String, world_id: String, driver_id: String, progress: CareerProgress, session_id: String) -> bool:
-	if progress == null or session_id.strip_edges().is_empty() or driver_id.is_empty() or not configure_selection(vehicle_id, world_id, driver_id):
+func configure_career(vehicle_id: String, world_id: String, driver_id: String, progress: CareerProgress) -> bool:
+	if progress == null or driver_id.is_empty() or not configure_selection(vehicle_id, world_id, driver_id):
 		return false
 	career_progress = progress
-	career_attempt_prefix = session_id
+	career_attempt_prefix = progress.allocate_session_id()
 	return true
 
 func settle_finished_race() -> bool:
@@ -623,7 +623,7 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.43\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.44\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: fire" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | %s: %s | Hits: %d" % [combat.shields[0], combat.weapon_name(0), "EMPTY" if not combat.has_charge(0) else ("READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown), combat.hits]
 	if not selected_world_id.is_empty():
 		var credit_label := "Race credits" if career_progress != null else "Race credits (test)"

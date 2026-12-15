@@ -109,5 +109,7 @@
 - [x] 0.0.42: gezielte KI-Pickup-Strategie (CI bestanden).
 - [ ] Karriere-Kontext und echte Ergebnisverbuchung, anschließend Save/Load.
 
-- [x] 0.0.43: interne Karriere-Ergebnisanbindung (CI offen).
+- [x] 0.0.43: interne Karriere-Ergebnisanbindung (CI bestanden nach HUD-Hotfix).
 - [ ] Besitz-/Weltvalidierung, eindeutige Session-ID-Vergabe durch Karriereverwaltung und Save/Load vor öffentlichem Karrieremenü.
+
+- [x] 0.0.44: eindeutige Session-ID-Vergabe innerhalb einer Karriere (CI offen; Persistenz ausstehend).
