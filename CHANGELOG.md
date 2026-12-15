@@ -172,3 +172,8 @@
 - 0.0.28: alle 19 Testgruppen, Windows-Export und Upload bestanden (Run 49426777046).
 - V06: begrenzter Höhenregler auf allen zwölf Welten, 0,32m über Grund, Baryon 0,16m; vertikaler Kollisionssweep, kein Stapeln mit Sprungimpuls. Dieselbe Regel für Spieler/KI, Wasser-Modusname, HUD, Reset. Keine Änderung der 144 Basisprofile oder 72 Fahrerwerte.
 - Neue Modell-/Szenenregression, Skill v0.1.30. CI ausstehend. Vorläufige Werte, kein freier Flug, keine Abgründe, Geländeabtastung oder Fahrzeugmodelle.
+
+## 0.0.30 — 2026-12-15
+- 0.0.29: alle 20 Testgruppen, Windows-Export und Upload bestanden (Run 49427448374).
+- P01/P02: zwei sichtbare Tiefsand-/Eispassagen je Welt mit chassisabhängigen temporären Motorfaktoren; Cryo-Fang Eistraktion und Dune-Viper Sandtraktion. Eis senkt Bremswirkung und Grip einschließlich Drift; Sand senkt Tempoziel mit begrenzter Verzögerung. Spieler/KI gemeinsamer Motorpfad, Basiswerte unverändert, HUD und Reset.
+- Neue Modell-/Szenenregression, Skill v0.1.31. CI ausstehend. Vorläufige eigene Spielwerte; keine tatsächlichen Dünen, Blizzard-/Sichtmechanik oder neuen Strecken.

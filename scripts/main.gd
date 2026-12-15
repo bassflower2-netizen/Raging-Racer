@@ -10,6 +10,7 @@ const WorldWind = preload("res://scripts/world_wind.gd")
 const WorldGravity = preload("res://scripts/world_gravity.gd")
 const WorldWater = preload("res://scripts/world_water.gd")
 const HoverDrive = preload("res://scripts/hover_drive.gd")
+const WorldTerrain = preload("res://scripts/world_terrain.gd")
 const RivalCombat = preload("res://scripts/rival_combat.gd")
 const Catalog = preload("res://scripts/content_catalog.gd")
 const DriveProfiles = preload("res://scripts/drive_profiles.gd")
@@ -49,6 +50,8 @@ var wind := WorldWind.new()
 var gravity := WorldGravity.new()
 var water := WorldWater.new()
 var hover := HoverDrive.new()
+var terrain := WorldTerrain.new()
+var terrain_markers: Array[MeshInstance3D] = []
 var water_markers: Array[MeshInstance3D] = []
 var jump_markers: Array[MeshInstance3D] = []
 var wind_markers: Array[MeshInstance3D] = []
@@ -115,6 +118,7 @@ func _ready() -> void:
 	configure_gravity()
 	configure_water()
 	configure_hover()
+	configure_terrain()
 	reset_player()
 	camera = Camera3D.new()
 	add_child(camera)
@@ -285,6 +289,32 @@ func configure_hover() -> void:
 	ids.append_array(rival_vehicle_ids)
 	hover.configure(selected_world_id, ids)
 
+func configure_terrain() -> void:
+	var ids: Array[String] = [selected_vehicle_id]
+	ids.append_array(rival_vehicle_ids)
+	terrain.configure(selected_world_id, track, ids)
+	for center in terrain.centers:
+		var marker := MeshInstance3D.new()
+		var mesh := CylinderMesh.new()
+		mesh.top_radius = WorldTerrain.RADIUS
+		mesh.bottom_radius = WorldTerrain.RADIUS
+		mesh.height = 0.035
+		var material := StandardMaterial3D.new()
+		material.albedo_color = terrain.tint()
+		material.roughness = 0.20 if selected_world_id == "P02" else 0.95
+		mesh.material = material
+		marker.mesh = mesh
+		marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(marker)
+		marker.position = center + Vector3.UP * 0.10
+		terrain_markers.append(marker)
+
+func step_motor(id: int, motor: ArcadeDrive, position: Vector3, delta: float, command: RaceInput.Command, on_road: bool) -> Vector2:
+	# World-local surface effects are exclusive; water retains its proven path.
+	if terrain.active():
+		return terrain.step(id, motor, position, delta, command.throttle, command.brake, command.steer, command.handbrake, on_road)
+	return water.step(id, motor, position, delta, command.throttle, command.brake, command.steer, command.handbrake, on_road)
+
 func reset_player() -> void:
 	player.position = track[0] + Vector3.UP * 0.12
 	var tangent := track[1] - track[0]
@@ -298,6 +328,7 @@ func reset_player() -> void:
 	hazards.reset()
 	gravity.reset()
 	water.reset()
+	terrain.reset()
 	sync_combat_status()
 
 func place_rival_on_grid(i: int) -> void:
@@ -346,7 +377,7 @@ func step_race(delta: float, command: RaceInput.Command) -> void:
 		var nearest: float = INF
 		for p in track:
 			nearest = minf(nearest, Vector2(p.x - player.position.x, p.z - player.position.z).length())
-		var displacement := water.step(0, drive, previous, delta, command.throttle, command.brake, command.steer, command.handbrake, nearest < WIDTH * 0.5)
+		var displacement := step_motor(0, drive, previous, delta, command, nearest < WIDTH * 0.5)
 		displacement = apply_wind(drive, previous, selected_vehicle_id, delta, displacement)
 		player.rotation.y = drive.heading
 		var hit := player.move_and_collide(Vector3(displacement.x, 0, displacement.y))
@@ -419,7 +450,7 @@ func step_rival(i: int, delta: float) -> void:
 			obstacles.append(other.position)
 	var previous := rival.position
 	var command := brain.decide(track, previous, motor, obstacles, delta)
-	var displacement := water.step(i + 1, motor, previous, delta, command.throttle, command.brake, command.steer, command.handbrake, brain.on_road)
+	var displacement := step_motor(i + 1, motor, previous, delta, command, brain.on_road)
 	if wind.active():
 		displacement = apply_wind(motor, previous, rival_vehicle_ids[i], delta, displacement)
 	rival.rotation.y = motor.heading
@@ -478,10 +509,13 @@ func update_hud() -> void:
 		positions.append(rival.position)
 	var progress := director.entries[0]
 	var rank := director.rank_for(0, positions)
-	hud.text = "RAGING RACER | Greybox 0.0.29\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
+	hud.text = "RAGING RACER | Greybox 0.0.30\nPosition: %d/4 | Laps: %d/3 | Speed: %d km/h\nTime: %.1f s | Impacts: %d\nWASD / arrows | Space: drift | R: reset\nPad: LS/D-pad steer | RT/LT | A: drift | Start: reset | RB/LB: alternate gas/brake\nF2: controller details | F / X: Arc Pulse" % [rank, progress.laps, roundi(drive.velocity.length() * 3.6), director.elapsed, impact_count]
 	hud.text += "\nShield: %d | Arc Pulse: %s | Hits: %d" % [combat.shields[0], "READY" if combat.cooldown <= 0.0 else "%.1fs" % combat.cooldown, combat.hits]
 	if ai_combat_enabled:
 		hud.text += "\nShots: you %d | rivals %d / %d / %d" % [combat.fired_by[0], combat.fired_by[1], combat.fired_by[2], combat.fired_by[3]]
+	if terrain.active():
+		var f := terrain.factors(selected_vehicle_id)
+		hud.text += "\n%s: %s | Grip: %.0f%% | Brake: %.0f%% | Entries: %d" % [terrain.label(), "EXPOSED" if terrain.inside[0] else "CLEAR", float(f[3]) * 100.0, float(f[2]) * 100.0, terrain.entries[0]]
 	if hover.enabled_for(0):
 		hud.text += "\nANTIGRAV | Height: %.2fm / %.2fm" % [maxf(0.0, player.position.y - HoverDrive.GROUND_Y), hover.target_height(0)]
 	if water.active():

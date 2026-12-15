@@ -1,4 +1,4 @@
-# GameBlamer Game Developer Skill v0.1.30
+# GameBlamer Game Developer Skill v0.1.31
 
 1. Lade AGENTS.md, rules/intellectual_property.md, docs/GAME_DESIGN.md, docs/TECHNICAL_DESIGN.md und die Roadmap.
 2. Wähle eine kleine, messbare Entwicklungsaufgabe mit Akzeptanzkriterien. Priorisiere Fahrgefühl, Lesbarkeit und stabile Rennregeln vor Grafikdetails.
@@ -152,3 +152,7 @@
 ## Chassisgebundene Antigravitation
 - V06-Schweberegler an Fahrzeug-ID binden, nicht Fahrer oder Heimatwelt. Begrenztes Y-Ziel und Änderungsrate, vertikaler Sweep, tatsächliche Körperposition als Zustand. Exklusiver Vertikalmodus statt zusätzlicher Sprungimpulse; horizontale Motorwerte, Sweeps und Tore unverändert. Kein Überqueren von Abgründen oder Leitplanken, keine freie Flugphysik oder Geländeabtastung behaupten.
 - Countdown, Finish und Offline frieren Bewegung; Reset erdet, Wiederanlauf setzt Regler fort. Spieler/KI gleiche Regeln. Alle zwölf Weltprofile mathematisch und ausgewählte Szenen mit fremden Fahrern, Wasser, Baryon, Selene-V, Barriere, Neutralstart und Reset prüfen. Vorläufige Höhenwerte dokumentieren; tatsächliche Schwebestrecken und 3D-Modell separat.
+
+## Lokale Eis- und Tiefsandprofile
+- Wiederverwendbare WorldTerrain-Zonen getrennt von unveränderten Basisprofilen. Eis erhält vor allem reduzierte Bremswirkung und Seitendämpfung (auch Drift-Grip), kein künstlicher Sandwiderstand. Tiefsand erhält reduziertes Tempoziel und begrenzte Drag-Verzögerung; kein Geschwindigkeitssnap. Temporäre Faktoren auf komponierte Werte einmal anwenden und sofort zurücksetzen. Spezialisten anhand Chassis-ID, nicht Fahrer-ID.
+- Lokale Effekte pro Welt exklusiv, bestehender Wasserpfad bleibt unverändert. Default-Motorparameter erhalten exakt bisheriges Verhalten. Modelltests für Tempo, Bremse, Seitenschlupf, Handbremse, Ein-/Austritt, Reset und Szenentests für beide Welten/KI. Keine tatsächliche Dünengeometrie, Reifenverformung, Schneestürme oder endgültige Balance behaupten.

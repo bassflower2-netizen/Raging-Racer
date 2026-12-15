@@ -1,7 +1,7 @@
 # Raging Racer
 Modern 3D arcade combat racing game by GameBlamer.
 
-Version 0.0.29 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
+Version 0.0.30 — eigenständiger Greybox-Prototyp, kein Remake. Windows zuerst, isometrisch orientierte Kamera, eigene Inhalte. Der Name bleibt bis zur Markenprüfung ein Arbeitstitel.
 
 ## Start
 Godot 4.5.1 Standard installieren, project.godot importieren und F5 drücken. WASD/Pfeiltasten zum Fahren; Leertaste für Handbremse/Drift; R für Neustart. Gemappter Xbox-kompatibler Controller: linker Stick oder Steuerkreuz lenkt, RT beschleunigt, LT bremst/fährt rückwärts, A Handbremse, Start Neustart.
@@ -50,3 +50,5 @@ Zwölf unabhängige Fahrer mit dauerhaften Bonus-/Maluswerten, frei mit den zwö
 0.0.27: 18 Testgruppen, Windows-Export und Upload bestanden (Run 49426223360). 0.0.28: zwei Flachwasserzonen auf Pelagia, automatischer Hydro-Dart-Wasserstrahlmodus, fahrzeugabhängige Widerstands-/Handlingwerte, gleiche Motor- und Kollisionsregeln für KI und Spieler. Vorläufige flache Fahrmechanik ohne Auftrieb, Tiefwasser oder neue Strecken. CI ausstehend.
 
 0.0.28: alle 19 Testgruppen, Windows-Export und Upload bestanden (Run 49426777046). 0.0.29: Gale-Phantom V06 besitzt auf allen Welten einen chassisgebundenen begrenzten Höhenregler mit vertikalem Kollisionssweep, 0,32m Normalhöhe und 0,16m auf Baryon. Keine Überlagerung mit Sprungimpulsen, eigener Flachwasser-Modusname. Dieselben Regeln für KI und Spieler, keine freie Flugbewegung oder neue Geometrie. CI ausstehend.
+
+0.0.29: alle 20 Testgruppen, Windows-Export und Upload bestanden (Run 49427448374). 0.0.30: lokale Eis- und Tiefsandzonen auf Glacies/DESERT-01 mit unterschiedlichen Fahrwiderständen, Brems- und Gripfaktoren. Cryo-Fang und Dune-Viper behalten mehr Kontrolle. Gemeinsamer Motorpfad für Spieler/KI, keine Änderung der 144 Basisprofile oder Fahrerwerte. CI ausstehend; keine echten Dünen, Schneefall oder Wettereffekte.

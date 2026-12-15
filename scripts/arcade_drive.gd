@@ -38,7 +38,7 @@ func reset(new_heading: float = 0.0) -> void:
 	heading = new_heading
 	velocity = Vector2.ZERO
 
-func step(delta: float, throttle: float, brake: float, steer: float, handbrake: bool, on_road: bool) -> Vector2:
+func step(delta: float, throttle: float, brake: float, steer: float, handbrake: bool, on_road: bool, drift_grip_factor: float = 1.0) -> Vector2:
 	if delta <= 0.0:
 		return Vector2.ZERO
 	throttle = clampf(throttle, 0.0, 1.0)
@@ -77,7 +77,7 @@ func step(delta: float, throttle: float, brake: float, steer: float, handbrake: 
 		longitudinal = move_toward(longitudinal, signf(longitudinal) * cap, braking * 0.5 * delta)
 	var grip := road_grip if on_road else dirt_grip
 	if handbrake:
-		grip = DRIFT_GRIP
+		grip = DRIFT_GRIP * drift_grip_factor
 		longitudinal = move_toward(longitudinal, 0.0, 7.0 * delta)
 	lateral *= exp(-grip * delta)
 	velocity = axis * longitudinal + side * lateral

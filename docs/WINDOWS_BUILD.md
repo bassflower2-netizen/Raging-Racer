@@ -47,3 +47,5 @@ New in 0.0.9: three physics-driven opponents with different pace, avoidance and 
 0.0.28: two blue shallow-water sections on Pelagia. Hydro-Dart automatically uses a water-jet handling mode; other vehicles wade through with additional resistance. Same controls, collisions and race gates. No buoyancy, deep water or wheel retraction models. HUD shows mode and entries. New CI pending.
 
 0.0.29: Gale-Phantom rises automatically after countdown, on all worlds and with any driver. Baryon has a lower hover height. HUD indicates ANTIGRAV; shallow water uses HOVER WATER mode. Existing track boundaries remain. No free flight, gap crossing, final models or control changes. New CI pending.
+
+0.0.30: two marked ice patches on Glacies and deep-sand patches on DESERT-01. Cryo-Fang retains more braking and grip on ice, Dune-Viper more speed on sand. All driver values and controls unchanged. Same geometry, no actual dunes or blizzards. New CI pending.
