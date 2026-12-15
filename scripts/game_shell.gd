@@ -76,18 +76,18 @@ func request_development_menu() -> void:
 	transition_pending = true
 	call_deferred("show_menu")
 
-func request_career_race(world: String, driver: String) -> void:
+func request_career_race(world: String, driver: String, vehicle: String) -> void:
 	if transition_pending or not is_instance_valid(career_menu):
 		return
 	transition_pending = true
-	call_deferred("start_career_race", world, driver)
+	call_deferred("start_career_race", world, driver, vehicle)
 
-func start_career_race(world: String, driver: String) -> void:
+func start_career_race(world: String, driver: String, vehicle: String) -> void:
 	if not is_instance_valid(career_menu):
 		transition_pending = false
 		return
 	var next_race: Race = RaceScene.instantiate() as Race
-	if not next_race.configure_career(Rules.START_VEHICLE, world, driver, career_menu.access.progress, career_path):
+	if not next_race.configure_career(vehicle, world, driver, career_menu.access.progress, career_path):
 		next_race.free()
 		transition_pending = false
 		career_menu.status_label.text = "Karrierestart abgelehnt."

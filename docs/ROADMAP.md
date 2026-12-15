@@ -139,4 +139,6 @@
 - [x] 0.0.54: persistenter Fahrzeugbesitz und Kauf-Domänenbaustein (CI bestanden).
 - [ ] Händlerangebot und Kauf-/Fahrzeugwahl im Karrieremenü.
 
-- [x] 0.0.55: qualifikationsgebundenes Händlerangebot und persistenter Kauf (CI offen).
+- [x] 0.0.55: qualifikationsgebundenes Händlerangebot und persistenter Kauf (CI bestanden).
+
+- [x] 0.0.56: sichtbare Garage, Händler und Fahrzeugwahl (CI offen).

@@ -303,3 +303,7 @@ Run 49433559113 scheiterte beim GDScript-Parser der neuen Karriere-Testgruppe: T
 ## 0.0.55 — 2026-12-15
 - 0.0.54 CI 49448627300 bestanden.
 - Zentraler Testhändler: V02 erst nach P01-Qualifikation, vorläufig 100 Credits. Kauf auf Zustandskopie, Veröffentlichung erst nach erfolgreichem Save; Fehler und Doppelkäufe ohne Abbuchung. Regression für Angebot, Kauf und Persistenz. Preis nicht final, sichtbares Händlermenü und Fahrzeugwahl offen. CI ausstehend.
+
+## 0.0.56 — 2026-12-15
+- 0.0.55 CI 49449030414 bestanden.
+- Sichtbare Garage und Testhändler im Karrieremenü, Kauf mit Save und Fehleranzeige, Auswahl ausschließlich eigener Fahrzeuge; gewähltes Fahrzeug an Rennstart übergeben. Controller-Fokus und Regression für Besitzwahl ergänzt. Testangebot und Preise vorläufig; Hardwareabnahme offen. CI ausstehend.

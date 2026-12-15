@@ -220,7 +220,7 @@ func run_tests() -> void:
 	entry_menu.begin_new()
 	check(entry_menu.active and entry_menu.world_picker.item_count == 1, "restricted career menu")
 	var launches: Array[String] = []
-	entry_menu.race_requested.connect(func(world: String, _driver: String): launches.append(world))
+	entry_menu.race_requested.connect(func(world: String, _driver: String, _vehicle: String): launches.append(world))
 	entry_menu.driver_picker.grab_focus()
 	var original_driver := entry_menu.driver_picker.selected
 	entry_menu.change_value(1)
@@ -228,7 +228,9 @@ func run_tests() -> void:
 	entry_menu.move_field(1)
 	check(root.gui_get_focus_owner() == entry_menu.world_picker, "controller moves to world")
 	entry_menu.move_field(1)
-	check(root.gui_get_focus_owner() == entry_menu.launch_button, "controller reaches launch")
+	check(root.gui_get_focus_owner() == entry_menu.vehicle_picker, "controller reaches garage")
+	entry_menu.move_field(1)
+	check(root.gui_get_focus_owner() == entry_menu.launch_button, "controller skips unavailable offer")
 	entry_menu.confirm_field()
 	check(launches == ["P01"], "career menu emits allowed race")
 	root.remove_child(entry_menu)
@@ -276,6 +278,18 @@ func run_tests() -> void:
 	check(not dealer.buy_vehicle("V02") and dealer.progress.total_credits() == 50, "dealer duplicate denied")
 	var buyer := Progress.new()
 	check(Save.load_progress(buyer, dealer.path) == OK and buyer.owns_vehicle("V02") and buyer.total_credits() == 50, "dealer ownership and debit on disk")
+	var garage_menu := CareerMenu.new()
+	garage_menu.access.path = dealer.path
+	root.add_child(garage_menu)
+	garage_menu.resume()
+	check(garage_menu.vehicle_picker.item_count == 2 and garage_menu.buy_button.disabled, "garage lists only owned vehicles")
+	garage_menu.vehicle_picker.select(1)
+	var selected_cars: Array[String] = []
+	garage_menu.race_requested.connect(func(_world: String, _driver: String, vehicle: String): selected_cars.append(vehicle))
+	garage_menu.launch()
+	check(selected_cars == ["V02"], "owned vehicle passed to race")
+	root.remove_child(garage_menu)
+	garage_menu.free()
 	for suffix in ["", ".bak", ".tmp"]:
 		if FileAccess.file_exists(dealer.path + suffix):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(dealer.path + suffix))

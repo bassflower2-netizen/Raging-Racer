@@ -4,7 +4,7 @@ const Access = preload("res://scripts/career_access.gd")
 const Rules = preload("res://scripts/career_rules.gd")
 const Catalog = preload("res://scripts/content_catalog.gd")
 const Drivers = preload("res://scripts/driver_catalog.gd")
-signal race_requested(world: String, driver: String)
+signal race_requested(world: String, driver: String, vehicle: String)
 signal development_requested
 var access := Access.new()
 var status_label: Label
@@ -15,6 +15,8 @@ var development_button: Button
 var launch_button: Button
 var driver_picker: OptionButton
 var world_picker: OptionButton
+var vehicle_picker: OptionButton
+var buy_button: Button
 var active: bool = false
 var stick_latches: Dictionary = {}
 
@@ -49,6 +51,9 @@ func _ready() -> void:
 		driver_picker.set_item_metadata(driver_picker.item_count - 1, driver["id"])
 	world_picker = OptionButton.new()
 	column.add_child(world_picker)
+	vehicle_picker = OptionButton.new()
+	column.add_child(vehicle_picker)
+	buy_button = add_action(column, "Fahrzeug kaufen", buy_offer)
 	launch_button = add_action(column, "Karriererennen starten", launch)
 	development_button = add_action(column, "Freies Entwicklungsmenü", func(): development_requested.emit())
 	refresh()
@@ -69,6 +74,8 @@ func refresh() -> void:
 	driver_picker.visible = active
 	world_picker.visible = active
 	launch_button.visible = active
+	vehicle_picker.visible = active
+	buy_button.visible = active
 	if not active:
 		status_label.text = ["Keine Karriere vorhanden.", "Spielstand bereit.", "Sicherung verfügbar. Wiederherstellung kann Fortschritt zurücksetzen.", "Spielstand blockiert. Dateien bleiben erhalten."][state]
 		if not new_button.disabled:
@@ -80,12 +87,19 @@ func refresh() -> void:
 		else:
 			development_button.grab_focus()
 		return
-	status_label.text = "Testkarriere | Starterfahrzeug V01 | Credits: %d | P01: %d/50 Punkte" % [access.progress.total_credits(), access.progress.points_for("P01")]
+	status_label.text = "Testkarriere | Garage | Credits: %d | P01: %d/50 Punkte" % [access.progress.total_credits(), access.progress.points_for("P01")]
 	world_picker.clear()
 	for id in Rules.unlocked_worlds(access.progress):
 		world_picker.add_item(Catalog.world(id)["name"])
 		world_picker.set_item_metadata(world_picker.item_count - 1, id)
-	launch_button.disabled = driver_picker.item_count == 0 or world_picker.item_count == 0
+	vehicle_picker.clear()
+	for id in access.progress.owned_vehicles():
+		vehicle_picker.add_item(Catalog.vehicle(id)["name"])
+		vehicle_picker.set_item_metadata(vehicle_picker.item_count - 1, id)
+	var price := Rules.dealer_price(access.progress, "V02")
+	buy_button.text = "%s kaufen — %d Credits (Testpreis)" % [Catalog.vehicle("V02")["name"], price] if price > 0 else "Kein weiteres Händlerangebot"
+	buy_button.disabled = price <= 0 or access.progress.total_credits() < price
+	launch_button.disabled = driver_picker.item_count == 0 or world_picker.item_count == 0 or vehicle_picker.item_count == 0
 	driver_picker.grab_focus()
 
 func begin_new() -> void:
@@ -104,17 +118,29 @@ func finish_entry(success: bool) -> void:
 	if not success:
 		status_label.text += " Fehler: %d" % error
 
+func buy_offer() -> void:
+	if not active or buy_button.disabled:
+		return
+	if access.buy_vehicle("V02"):
+		refresh()
+		status_label.text += " | Fahrzeug gekauft und gespeichert."
+		vehicle_picker.select(vehicle_picker.item_count - 1)
+		vehicle_picker.grab_focus()
+	else:
+		status_label.text += " | Kauf fehlgeschlagen: %d" % access.last_error
+
 func launch() -> void:
-	if not active or driver_picker.selected < 0 or world_picker.selected < 0:
+	if not active or driver_picker.selected < 0 or world_picker.selected < 0 or vehicle_picker.selected < 0:
 		return
 	var driver: String = driver_picker.get_item_metadata(driver_picker.selected)
 	var world: String = world_picker.get_item_metadata(world_picker.selected)
-	if Rules.can_start(access.progress, driver, Rules.START_VEHICLE, world):
-		race_requested.emit(world, driver)
+	var vehicle: String = vehicle_picker.get_item_metadata(vehicle_picker.selected)
+	if Rules.can_start(access.progress, driver, vehicle, world):
+		race_requested.emit(world, driver, vehicle)
 
 func available_controls() -> Array[Control]:
 	var result: Array[Control] = []
-	for control in [new_button, continue_button, recover_button, driver_picker, world_picker, launch_button, development_button]:
+	for control in [new_button, continue_button, recover_button, driver_picker, world_picker, vehicle_picker, buy_button, launch_button, development_button]:
 		if control.visible and not control.disabled:
 			result.append(control)
 	return result

@@ -71,3 +71,5 @@ Offen: konkrete Reihenfolge der zwölf Planeten, Starterangebot, Qualifikationss
 0.0.54: Schema 2 speichert Fahrzeugbesitz, Schema 1 migriert auf V01. Kauf-Domänenbaustein validiert ID, Nichtbesitz und Budget; Händlerangebot und Preisvalidierung müssen vor UI-Anbindung ergänzt werden. Keine endgültigen Preise.
 
 0.0.55: vorläufiges Testangebot V02 für 100 Credits nach P01-Qualifikation. Persistenter Kauf über CareerAccess, Zustandskopie bei Schreibfehler unveröffentlicht. Keine finale Preisentscheidung; UI offen.
+
+0.0.56: Garage und Testhändler sichtbar, Kauf über persistente Transaktion, Rennstart mit ausgewähltem eigenen Fahrzeug. Keine endgültige Preisgestaltung oder Hardwareabnahme.
